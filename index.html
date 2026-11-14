@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Révisions DS Maths 3e</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout : une "copie double" sur papier à petits carreaux — marge rouge, numéros d'exercice dans la marge, corrections au stylo rouge. */
+:root{
+  --paper:#f6f8fc; --grid:#e3e8f2; --card:#ffffff; --ink:#1b2232; --muted:#5a6479; --rule:#d5dbe7;
+  --blue:#2443c4; --blue-soft:#e8edff; --red:#c8352b; --red-soft:#fdeceb;
+  --green:#1d7f47; --green-soft:#e3f5ea; --amber:#a86a0c; --amber-soft:#fbf1df;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-hand:"Caveat", "Segoe Print", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11151d; --grid:#1b2130; --card:#181e2a; --ink:#e6e9f1; --muted:#9aa3b7; --rule:#2b3344;
+  --blue:#93a6ff; --blue-soft:#1f2747; --red:#ff7f72; --red-soft:#3a1f1f;
+  --green:#62d498; --green-soft:#16301f; --amber:#f2b552; --amber-soft:#33270f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151d; --grid:#1b2130; --card:#181e2a; --ink:#e6e9f1; --muted:#9aa3b7; --rule:#2b3344;
+  --blue:#93a6ff; --blue-soft:#1f2747; --red:#ff7f72; --red-soft:#3a1f1f;
+  --green:#62d498; --green-soft:#16301f; --amber:#f2b552; --amber-soft:#33270f; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand span{color:var(--red)}
+.prog{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:6px}
+.btn{border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+
+main{padding-block:24px 64px}
+
+/* home */
+.hero{display:grid;gap:10px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;font-family:var(--f-hand);color:var(--red);font-size:1.15em;font-weight:700}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.twocol>*{min-width:0}
+.panel h3{font-size:16px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:3px 0}
+.hand{font-family:var(--f-hand);font-size:1.35em;line-height:1;color:var(--red);font-weight:700}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--blue)}
+.tile .n{grid-row:span 3;font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--blue);line-height:1;min-width:1.2em}
+.tile .t{font-weight:700;font-size:17px}
+.tile .d{font-size:14px;color:var(--muted)}
+.tile .s{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:4px;gap:8px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.mid{background:var(--amber-soft);color:var(--amber)}
+.pill.ko{background:var(--red-soft);color:var(--red)}
+.pill.todo{background:var(--grid);color:var(--muted)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.section-title h2{font-size:22px}
+.small{font-size:14px;color:var(--muted)}
+
+/* section page */
+.crumb{font-size:14px;margin-bottom:10px;display:inline-block}
+.sechead{display:grid;gap:6px;margin-bottom:16px}
+.sechead h1{font-size:clamp(26px,5vw,36px);font-weight:800}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+details.lesson{background:var(--card);border:1.5px solid var(--blue);border-radius:10px;margin-bottom:18px}
+details.lesson>summary{cursor:pointer;padding:12px 18px;font-weight:700;color:var(--blue);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.lesson>summary::-webkit-details-marker{display:none}
+details.lesson>summary::after{content:"Ouvrir";font-weight:400;font-size:14px;color:var(--muted)}
+details.lesson[open]>summary::after{content:"Fermer"}
+.lessonbody{padding:0 18px 16px;display:grid;gap:12px}
+.lessonbody p{margin:0}
+.rule{background:var(--blue-soft);border-radius:8px;padding:10px 14px}
+.rule b:first-child{display:block;font-family:var(--f-display);margin-bottom:2px}
+.trap{background:var(--red-soft);border-radius:8px;padding:10px 14px}
+.trap .hand{display:block;font-size:1.4em;margin-bottom:2px}
+.ex{border-left:2px dashed var(--rule);padding-left:12px}
+
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:46px;border-left:1.5px solid var(--red);opacity:.55}
+.sheet::after{content:"";position:absolute;top:0;bottom:0;left:50px;border-left:1.5px solid var(--red);opacity:.35}
+.q{display:grid;grid-template-columns:46px 1fr;gap:0 16px;padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:0}
+.q .num{font-family:var(--f-display);font-weight:800;color:var(--blue);text-align:center;font-size:18px;padding-top:1px}
+.q .body{min-width:0;display:grid;gap:10px}
+.q .pts{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q .prompt p{margin:0 0 6px}
+.q .prompt p:last-child{margin:0}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.field{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field .pre{font-weight:700}
+.field input{font:inherit;font-variant-numeric:tabular-nums;width:9em;max-width:100%;padding:6px 10px;border:1.5px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--blue);font-weight:700}
+.field input.wide{width:min(22em,70vw)}
+.field input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+.field input:disabled{opacity:1}
+.field.good input{border-color:var(--green);background:var(--green-soft)}
+.field.half input{border-color:var(--amber);background:var(--amber-soft)}
+.field.bad input{border-color:var(--red);background:var(--red-soft);text-decoration:line-through;text-decoration-color:var(--red)}
+.mark{font-family:var(--f-hand);font-size:24px;line-height:1;font-weight:700}
+.mark.good{color:var(--green)} .mark.bad,.mark.half{color:var(--red)}
+.expected{font-size:15px;color:var(--red)}
+.keys{display:flex;gap:6px;flex-wrap:wrap}
+.keys button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:15px;min-width:36px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.opt.good{border-color:var(--green)!important;background:var(--green-soft)!important}
+.opt.bad{border-color:var(--red)!important;background:var(--red-soft)!important}
+textarea{font:inherit;width:100%;min-height:90px;padding:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--blue)}
+.note{font-size:15px;color:var(--amber);font-weight:700}
+.corr{border-top:1.5px dashed var(--red);padding-top:10px;display:grid;gap:6px}
+.corr .hand{font-size:1.5em}
+.corr p{margin:0}
+.rubric{display:grid;gap:6px;background:var(--amber-soft);border-radius:8px;padding:10px 12px}
+.rubric label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.rubric input{margin-top:5px;accent-color:var(--green);width:18px;height:18px}
+.rubric .small{color:var(--amber);font-weight:700}
+figure{margin:0;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+.fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.fig-par{stroke:var(--blue);stroke-width:2.5;fill:none}
+.fig-lbl{fill:var(--ink);font:700 16px var(--f-body)}
+.fig-val{fill:var(--red);font:700 14px var(--f-body)}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--muted);stroke-width:1.5}
+.gt{fill:var(--muted);font:12px var(--f-body)}
+.curve{stroke:var(--blue);stroke-width:2.5;fill:none}
+.prog-tbl{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prog-tbl td,.prog-tbl th{border:1px solid var(--rule);padding:4px 12px;text-align:center}
+.prog-tbl th{background:var(--grid)}
+.tblwrap{overflow-x:auto}
+.box{border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;display:inline-block}
+.box div{margin:1px 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.warn{color:var(--red);font-weight:700;font-size:15px}
+.result{display:flex;gap:18px;align-items:center;background:var(--card);border:1.5px solid var(--red);border-radius:10px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.score{font-family:var(--f-hand);color:var(--red);font-weight:700;font-size:44px;line-height:1;border:2.5px solid var(--red);border-radius:50%;padding:12px 16px;transform:rotate(-4deg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result .txt{min-width:0;flex:1 1 220px}
+.result .txt p{margin:2px 0}
+
+/* bilan */
+.bigscore{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.bigscore .score{font-size:64px;padding:18px 24px}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.barrow .nm{font-weight:700}
+.bar{height:12px;background:var(--grid);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px}
+.barrow .links{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.barrow .tip{grid-column:1/-1;font-size:15px;color:var(--muted);margin:0}
+@media (max-width:640px){
+  .twocol{grid-template-columns:1fr}
+  .barrow{grid-template-columns:1fr auto}
+  .barrow .bar{grid-column:1/-1;grid-row:2}
+  .q{grid-template-columns:34px 1fr;gap:0 12px;padding-right:12px}
+  .sheet::before{left:34px}.sheet::after{left:38px}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:no-preference){.tile,.btn{transition:border-color .15s, filter .15s}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil">Révisions DS <span>· 3e</span></a>
+  <span class="prog" id="prog"></span>
+  <nav class="nav"><a class="btn ghost" href="#accueil">Parties</a><a class="btn" href="#bilan">Bilan</a></nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+/* ---------- helpers d'affichage ---------- */
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>{let s=(Math.round(v*1e6)/1e6).toString();return s.replace('.',',').replace('-','−')};
+
+/* ---------- figures ---------- */
+function figThalesEmb(){return `<figure><svg viewBox="0 0 340 230" width="340" role="img" aria-label="Triangle ABC avec M sur [AB], N sur [AC], (MN) parallèle à (BC)">
+<polygon points="60,22 20,205 310,205" class="fig-line"/>
+<line x1="44" y1="95" x2="160" y2="95" class="fig-par"/>
+<line x1="20" y1="205" x2="310" y2="205" class="fig-par"/>
+<text x="54" y="16" class="fig-lbl">A</text><text x="4" y="222" class="fig-lbl">B</text><text x="314" y="222" class="fig-lbl">C</text>
+<text x="24" y="99" class="fig-lbl">M</text><text x="166" y="99" class="fig-lbl">N</text>
+</svg></figure>`}
+function figThalesPap(){return `<figure><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Configuration papillon : droites (AC) et (BD) sécantes en O, (AB) parallèle à (CD)">
+<line x1="100" y1="60" x2="300" y2="210" class="fig-line"/>
+<line x1="110" y1="170" x2="285" y2="45" class="fig-line"/>
+<line x1="100" y1="60" x2="110" y2="170" class="fig-par"/>
+<line x1="300" y1="210" x2="285" y2="45" class="fig-par"/>
+<text x="84" y="56" class="fig-lbl">A</text><text x="92" y="186" class="fig-lbl">B</text>
+<text x="306" y="222" class="fig-lbl">C</text><text x="290" y="40" class="fig-lbl">D</text>
+<text x="176" y="146" class="fig-lbl">O</text>
+</svg></figure>`}
+function graph(f,o){const u=30,p=26,W=(o.xmax-o.xmin)*u+p*2,H=(o.ymax-o.ymin)*u+p*2;
+  const X=x=>p+(x-o.xmin)*u,Y=y=>p+(o.ymax-y)*u;let g='';
+  for(let x=o.xmin;x<=o.xmax;x++)g+=`<line x1="${X(x)}" y1="${Y(o.ymin)}" x2="${X(x)}" y2="${Y(o.ymax)}" class="gl"/>`;
+  for(let y=o.ymin;y<=o.ymax;y++)g+=`<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" class="gl"/>`;
+  g+=`<line x1="${X(o.xmin)}" y1="${Y(0)}" x2="${X(o.xmax)}" y2="${Y(0)}" class="ax"/><line x1="${X(0)}" y1="${Y(o.ymin)}" x2="${X(0)}" y2="${Y(o.ymax)}" class="ax"/>`;
+  for(let x=o.xmin;x<=o.xmax;x++)if(x)g+=`<text x="${X(x)}" y="${Y(0)+15}" text-anchor="middle" class="gt">${String(x).replace('-','−')}</text>`;
+  for(let y=o.ymin;y<=o.ymax;y++)if(y)g+=`<text x="${X(0)-6}" y="${Y(y)+4}" text-anchor="end" class="gt">${String(y).replace('-','−')}</text>`;
+  g+=`<text x="${X(0)-6}" y="${Y(0)+15}" text-anchor="end" class="gt">0</text>`;
+  let d='';for(let x=o.dom[0];x<=o.dom[1]+1e-9;x+=0.05){d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+  g+=`<path d="${d}" class="curve"/><text x="${X(o.dom[1])-4}" y="${Y(f(o.dom[1]))-6}" text-anchor="end" class="fig-lbl" style="fill:var(--blue)">𝒞f</text>`;
+  return `<figure><svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Courbe de la fonction f">${g}</svg></figure>`}
+
+/* ---------- contenu ---------- */
+const SECTIONS=[
+{id:'fractions',title:'Calculer avec les fractions',time:15,short:'Opérations, priorités, fraction irréductible',
+tip:'Refais les questions ratées en te répétant : « × : en haut × en haut, en bas × en bas » et « + ou − : même dénominateur d’abord ».',
+lesson:`
+<div class="rule"><b>Additionner ou soustraire</b>On met d’abord au <b>même dénominateur</b>, puis on additionne les numérateurs.<br>
+${fr(7,12)} − ${fr(5,8)} = ${fr(14,24)} − ${fr(15,24)} = ${fr('−1',24)}</div>
+<div class="rule"><b>Multiplier</b>Numérateur × numérateur et dénominateur × dénominateur. <b>Jamais de dénominateur commun pour multiplier.</b><br>
+${fr(4,9)} × ${fr(3,4)} = ${fr('4 × 3','9 × 4')} = ${fr(12,36)} = ${fr(1,3)}</div>
+<div class="rule"><b>Diviser</b>Diviser par une fraction, c’est multiplier par son inverse.<br>
+${fr(3,5)} ÷ ${fr(9,10)} = ${fr(3,5)} × ${fr(10,9)} = ${fr(30,45)} = ${fr(2,3)}</div>
+<div class="rule"><b>Fraction irréductible</b>On divise le numérateur et le dénominateur par leur plus grand diviseur commun. On peut décomposer en facteurs premiers :<br>
+84 = 2 × 2 × 3 × 7 et 126 = 2 × 3 × 3 × 7, donc ${fr(84,126)} = ${fr('2 × 2 × 3 × 7','2 × 3 × 3 × 7')} = ${fr(2,3)}.<br>Avec la calculatrice : tape la fraction, elle la simplifie toute seule. Sers-t’en pour vérifier !</div>
+<div class="rule"><b>Priorités</b>Parenthèses d’abord, puis × et ÷, puis + et −. Un entier s’écrit comme une fraction : 3 = ${fr(12,4)}.</div>
+<div class="trap"><span class="hand">Piège de ton DS n°1</span>Pour ${fr(3,4)} × (${fr(1,5)} − ${fr(6,5)}), tu avais remis au même dénominateur avant de multiplier. Il suffisait de faire : ${fr(1,5)} − ${fr(6,5)} = ${fr('−5',5)} = −1, donc ${fr(3,4)} × (−1) = ${fr('−3',4)}.</div>`,
+qs:[
+{id:'f1',type:'frac',pts:1,label:'A =',ans:[-5,6],prompt:`<p>Calcule et donne le résultat sous forme d’une fraction irréductible ou d’un entier :</p><p>A = ${fr(5,6)} × ( ${fr(2,5)} − ${fr(7,5)} )</p>`,
+ sol:`<p>Parenthèses d’abord : ${fr(2,5)} − ${fr(7,5)} = ${fr('−5',5)} = −1.</p><p>A = ${fr(5,6)} × (−1) = <b>${fr('−5',6)}</b></p>`},
+{id:'f2',type:'frac',pts:1,label:'B =',ans:[1,3],prompt:`<p>B = ${fr(4,9)} × ( ${fr(15,4)} − 3 )</p>`,
+ sol:`<p>3 = ${fr(12,4)}, donc ${fr(15,4)} − ${fr(12,4)} = ${fr(3,4)}.</p><p>B = ${fr(4,9)} × ${fr(3,4)} = ${fr(12,36)} = <b>${fr(1,3)}</b> (on divise en haut et en bas par 12).</p>`},
+{id:'f3',type:'frac',pts:1.5,label:'C =',ans:[5,1],prompt:`<p>C = ( ${fr(7,2)} + 1 ) × ( ${fr(4,3)} − ${fr(2,9)} )</p>`,
+ sol:`<p>${fr(7,2)} + 1 = ${fr(7,2)} + ${fr(2,2)} = ${fr(9,2)}</p><p>${fr(4,3)} − ${fr(2,9)} = ${fr(12,9)} − ${fr(2,9)} = ${fr(10,9)}</p><p>C = ${fr(9,2)} × ${fr(10,9)} = ${fr(90,18)} = <b>5</b></p>`},
+{id:'f4',type:'frac',pts:1,label:'D =',ans:[-1,24],prompt:`<p>D = ${fr(7,12)} − ${fr(5,8)}</p>`,
+ sol:`<p>Dénominateur commun 24 : ${fr(7,12)} = ${fr(14,24)} et ${fr(5,8)} = ${fr(15,24)}.</p><p>D = ${fr(14,24)} − ${fr(15,24)} = <b>${fr('−1',24)}</b></p>`},
+{id:'f5',type:'frac',pts:1,label:'E =',ans:[2,3],prompt:`<p>E = ${fr(3,5)} ÷ ${fr(9,10)}</p>`,
+ sol:`<p>On multiplie par l’inverse : E = ${fr(3,5)} × ${fr(10,9)} = ${fr(30,45)} = <b>${fr(2,3)}</b></p>`},
+{id:'f6',type:'frac',pts:1,label:'',ans:[2,3],prompt:`<p>Donne la forme irréductible de ${fr(84,126)}.</p>`,
+ sol:`<p>84 = 2 × 2 × 3 × 7 et 126 = 2 × 3 × 3 × 7. Le plus grand diviseur commun est 2 × 3 × 7 = 42.</p><p>${fr(84,126)} = ${fr('84 ÷ 42','126 ÷ 42')} = <b>${fr(2,3)}</b></p>`},
+{id:'f7',type:'qcm',pts:1,prompt:`<p>Pour calculer ${fr(2,3)} × ${fr(5,7)}, il faut :</p>`,
+ opts:['mettre les deux fractions au même dénominateur, puis multiplier les numérateurs','multiplier les numérateurs entre eux et les dénominateurs entre eux','additionner les numérateurs et multiplier les dénominateurs'],ok:1,
+ sol:`<p>${fr(2,3)} × ${fr(5,7)} = ${fr('2 × 5','3 × 7')} = ${fr(10,21)}. Le dénominateur commun, c’est seulement pour + et −.</p>`},
+{id:'f8',type:'frac',pts:1,label:'Flore :',ans:[7,50],prompt:`<p>Candice mange ${fr(3,10)} d’un gâteau. Flore mange ensuite ${fr(1,5)} <b>du reste</b>.</p><p>a) Quelle fraction du gâteau Flore a-t-elle mangée ?</p>`,
+ sol:`<p>Le reste vaut 1 − ${fr(3,10)} = ${fr(7,10)} du gâteau.</p><p>« ${fr(1,5)} du reste » = ${fr(1,5)} × ${fr(7,10)} = <b>${fr(7,50)}</b> du gâteau.</p>`},
+{id:'f9',type:'frac',pts:1,label:'Reste :',ans:[14,25],prompt:`<p>b) Quelle fraction du gâteau reste-t-il à la fin ?</p>`,
+ sol:`<p>1 − ${fr(3,10)} − ${fr(7,50)} = ${fr(50,50)} − ${fr(15,50)} − ${fr(7,50)} = ${fr(28,50)} = <b>${fr(14,25)}</b></p>`},
+]},
+
+{id:'puissances',title:'Puissances et écriture scientifique',time:12,short:'Règles de calcul, puissances de 10, notation a × 10ⁿ',
+tip:'Révise les trois règles (on ajoute, on soustrait, on multiplie les exposants) et refais l’écriture scientifique : 1 ≤ a < 10.',
+lesson:`
+<div class="rule"><b>Définitions</b>aⁿ = a × a × … × a (n facteurs) ; a⁰ = 1 ; a⁻ⁿ = ${fr(1,'aⁿ')}. Exemple : 5⁻² = ${fr(1,25)} = 0,04.</div>
+<div class="rule"><b>Règles</b>aⁿ × aᵖ = aⁿ⁺ᵖ &nbsp;·&nbsp; ${fr('aⁿ','aᵖ')} = aⁿ⁻ᵖ &nbsp;·&nbsp; (aⁿ)ᵖ = aⁿˣᵖ<br>Exemple : ${fr('10⁵ × 10⁻⁸','10⁻²')} = ${fr('10⁻³','10⁻²')} = 10⁻³⁻⁽⁻²⁾ = 10⁻¹</div>
+<div class="rule"><b>Puissances de 10</b>× 10ⁿ : la virgule se décale de n rangs vers la <b>droite</b> ; × 10⁻ⁿ : vers la <b>gauche</b>.<br>25,1 × 10⁵ = 2 510 000 &nbsp;·&nbsp; 25,1 × 10⁻⁵ = 0,000 251</div>
+<div class="rule"><b>Écriture scientifique</b>a × 10ⁿ avec <b>1 ≤ a &lt; 10</b>. 0,000 028 = 2,8 × 10⁻⁵ &nbsp;·&nbsp; 35 × 10⁻¹⁵ = 3,5 × 10⁻¹⁴<br>Pour calculer : on regroupe les nombres d’un côté, les puissances de 10 de l’autre.</div>
+<div class="trap"><span class="hand">Attention aux signes</span>(−3)⁴ = 81 mais −3⁴ = −81 : sans parenthèses, la puissance ne s’applique qu’au 3.</div>
+<div class="trap"><span class="hand">Erreur vue dans ton cahier</span>25,1 × 10⁵, ce n’est pas « 25,100000 ». On décale la virgule : 2 510 000.</div>`,
+qs:[
+{id:'p1',type:'num',pts:1.5,prompt:`<p>Calcule (donne une valeur décimale ou une fraction) :</p>`,
+ fields:[{label:'(−2)⁴ =',ans:16},{label:'−2⁴ =',ans:-16},{label:'5⁻² =',ans:0.04,show:'0,04 (ou 1/25)'}],
+ sol:`<p>(−2)⁴ = (−2)×(−2)×(−2)×(−2) = <b>16</b> ; −2⁴ = −(2×2×2×2) = <b>−16</b> ; 5⁻² = ${fr(1,'5²')} = ${fr(1,25)} = <b>0,04</b></p>`},
+{id:'p2',type:'num',pts:1,prompt:`<p>Écris sous la forme 10ⁿ : &nbsp; ${fr('10⁵ × 10⁻⁸','10⁻²')}</p>`,fields:[{label:'n =',ans:-1}],
+ sol:`<p>Numérateur : 10⁵⁺⁽⁻⁸⁾ = 10⁻³. Puis 10⁻³⁻⁽⁻²⁾ = 10⁻³⁺² = <b>10⁻¹</b></p>`},
+{id:'p3',type:'num',pts:1,prompt:`<p>Écris sous la forme 2ⁿ : &nbsp; ${fr('(2⁵)³ × 2³','2⁴ × 2⁷')}</p>`,fields:[{label:'n =',ans:7}],
+ sol:`<p>(2⁵)³ = 2¹⁵, donc le numérateur vaut 2¹⁵⁺³ = 2¹⁸. Le dénominateur vaut 2¹¹. Résultat : 2¹⁸⁻¹¹ = <b>2⁷</b></p>`},
+{id:'p4',type:'num',pts:1,prompt:`<p>Donne l’écriture décimale de 25,1 × 10⁵.</p>`,fields:[{label:'',ans:2510000,show:'2 510 000'}],
+ sol:`<p>On décale la virgule de 5 rangs vers la droite : 25,1 → 2 510 000. Réponse : <b>2 510 000</b></p>`},
+{id:'p5',type:'num',pts:1,prompt:`<p>Donne l’écriture scientifique de 0,000 045 6 sous la forme a × 10ⁿ.</p>`,fields:[{label:'a =',ans:4.56},{label:'n =',ans:-5}],
+ sol:`<p>On veut 1 ≤ a &lt; 10 : a = 4,56. On a décalé la virgule de 5 rangs vers la droite, donc n = −5 : <b>4,56 × 10⁻⁵</b></p>`},
+{id:'p6',type:'num',pts:1.5,prompt:`<p>Donne l’écriture scientifique de B = ${fr('14 × 10⁻³³ × 5 × 10⁶²','2 × 10⁴⁴')}</p>`,fields:[{label:'a =',ans:3.5},{label:'n =',ans:-14}],
+ sol:`<p>Les nombres : ${fr('14 × 5','2')} = 35. Les puissances : 10⁻³³⁺⁶²⁻⁴⁴ = 10⁻¹⁵.</p><p>B = 35 × 10⁻¹⁵ = 3,5 × 10¹ × 10⁻¹⁵ = <b>3,5 × 10⁻¹⁴</b></p>`},
+{id:'p7',type:'num',pts:1,prompt:`<p>Calcule K = ${fr('3³ + 3','(3 − 1)²')}</p>`,fields:[{label:'K =',ans:7.5,show:'7,5'}],
+ sol:`<p>3³ + 3 = 27 + 3 = 30 et (3 − 1)² = 2² = 4. K = ${fr(30,4)} = <b>7,5</b></p>`},
+{id:'p8',type:'num',pts:1,prompt:`<p>La lumière parcourt 3 × 10⁵ km par seconde. Le Soleil est à 1,5 × 10⁸ km de la Terre. Combien de secondes la lumière du Soleil met-elle pour nous parvenir ?</p>`,fields:[{label:'',ans:500,unit:'s'}],
+ sol:`<p>Temps = distance ÷ vitesse = ${fr('1,5 × 10⁸','3 × 10⁵')} = 0,5 × 10³ = <b>500 s</b> (soit 8 min 20 s).</p>`},
+{id:'p9',type:'qcm',pts:0.5,prompt:`<p>Laquelle de ces écritures est une écriture scientifique ?</p>`,opts:['0,24 × 10⁻⁵','25,7 × 10⁶','2,5 × 10⁵','2 × 3¹⁰'],ok:2,
+ sol:`<p>Il faut 1 ≤ a &lt; 10 <b>et</b> une puissance de 10 : seul 2,5 × 10⁵ convient.</p>`},
+]},
+
+{id:'litteral',title:'Développer, réduire, factoriser',time:15,short:'Distributivité, identités remarquables, facteur commun',
+tip:'Écris toujours les étapes : signe devant la parenthèse, puis chaque produit, puis regroupe les x², les x et les nombres.',
+lesson:`
+<p class="small">Pour taper tes réponses : x² s’écrit <b>x^2</b> ou avec le bouton ². Exemple : 12x^2-7x+5</p>
+<div class="rule"><b>Moins devant une parenthèse</b>On enlève la parenthèse et on change tous les signes à l’intérieur : −(x − 5) = −x + 5.</div>
+<div class="rule"><b>Développer</b>k(a + b) = ka + kb &nbsp;·&nbsp; (a + b)(c + d) = ac + ad + bc + bd<br>(3x − 2)(4x + 5) = 12x² + 15x − 8x − 10 = 12x² + 7x − 10</div>
+<div class="rule"><b>Identités remarquables</b>(a + b)² = a² + 2ab + b² &nbsp;·&nbsp; (a − b)² = a² − 2ab + b² &nbsp;·&nbsp; (a + b)(a − b) = a² − b²<br>(5x − 3)² = (5x)² − 2 × 5x × 3 + 3² = 25x² − 30x + 9</div>
+<div class="rule"><b>Factoriser</b>On repère le facteur commun et on l’écrit devant : (2x + 1)(x − 3) + (2x + 1)(4x + 5) = (2x + 1)[(x − 3) + (4x + 5)] = (2x + 1)(5x + 2)<br>Différence de deux carrés : 9x² − 25 = (3x)² − 5² = (3x − 5)(3x + 5)</div>
+<div class="trap"><span class="hand">Pièges vus dans ton cahier et tes DS</span>(8x)² = 64x², et non 8x². −3m × (−4m) = <b>+</b>12m². 28 + 7x ne fait pas 35x. Quand c’est fini, ne rajoute pas de ligne en plus (au DS n°2 tu as perdu des points à cause de « H = 3x(−4 + 4) »).</div>`,
+qs:[
+{id:'c1',type:'expr',mode:'dev',pts:1,label:'A =',ans:'10x^2-10x+1',show:'10x² − 10x + 1',prompt:`<p>Développe et réduis : A = −2x(3 − 5x) − (4x − 1)</p>`,
+ sol:`<p>A = −6x + 10x² − 4x + 1 = <b>10x² − 10x + 1</b></p><p>Attention : −2x × (−5x) = +10x² et −(4x − 1) = −4x + 1.</p>`},
+{id:'c2',type:'expr',mode:'dev',pts:1,label:'B =',ans:'12x^2+7x-10',show:'12x² + 7x − 10',prompt:`<p>Développe et réduis : B = (3x − 2)(4x + 5)</p>`,
+ sol:`<p>B = 3x × 4x + 3x × 5 − 2 × 4x − 2 × 5 = 12x² + 15x − 8x − 10 = <b>12x² + 7x − 10</b></p>`},
+{id:'c3',type:'expr',mode:'dev',pts:1,label:'C =',ans:'25x^2-30x+9',show:'25x² − 30x + 9',prompt:`<p>Développe : C = (5x − 3)²</p>`,
+ sol:`<p>(a − b)² avec a = 5x et b = 3 : C = (5x)² − 2 × 5x × 3 + 3² = <b>25x² − 30x + 9</b></p>`},
+{id:'c4',type:'expr',mode:'dev',pts:1,label:'D =',ans:'4x^2-49',show:'4x² − 49',prompt:`<p>Développe : D = (2x + 7)(2x − 7)</p>`,
+ sol:`<p>(a + b)(a − b) = a² − b² : D = (2x)² − 7² = <b>4x² − 49</b></p>`},
+{id:'c5',type:'expr',mode:'dev',pts:1.5,label:'E =',ans:'x^2+x-7',show:'x² + x − 7',prompt:`<p>Développe et réduis : E = (x + 4)(2x − 3) − (x − 1)(x + 5)</p>`,
+ sol:`<p>(x + 4)(2x − 3) = 2x² − 3x + 8x − 12 = 2x² + 5x − 12</p><p>(x − 1)(x + 5) = x² + 5x − x − 5 = x² + 4x − 5</p><p>E = 2x² + 5x − 12 <b>− (</b>x² + 4x − 5<b>)</b> = 2x² + 5x − 12 − x² − 4x + 5 = <b>x² + x − 7</b></p>`},
+{id:'c6',type:'expr',mode:'fact',pts:1,label:'F =',ans:'3x(2x-5)',show:'3x(2x − 5)',prompt:`<p>Factorise : F = 6x² − 15x</p>`,
+ sol:`<p>6x² = 3x × 2x et 15x = 3x × 5. Le facteur commun est 3x : F = <b>3x(2x − 5)</b></p>`},
+{id:'c7',type:'expr',mode:'fact',pts:1.5,label:'G =',ans:'(2x+1)(5x+2)',show:'(2x + 1)(5x + 2)',prompt:`<p>Factorise : G = (2x + 1)(x − 3) + (2x + 1)(4x + 5)</p>`,
+ sol:`<p>Facteur commun : (2x + 1). G = (2x + 1)[(x − 3) + (4x + 5)] = <b>(2x + 1)(5x + 2)</b></p>`},
+{id:'c8',type:'expr',mode:'fact',pts:1,label:'H =',ans:'(3x-5)(3x+5)',show:'(3x − 5)(3x + 5)',prompt:`<p>Factorise : H = 9x² − 25</p>`,
+ sol:`<p>9x² = (3x)² et 25 = 5². a² − b² = (a − b)(a + b), donc H = <b>(3x − 5)(3x + 5)</b></p>`},
+{id:'c9',type:'qcm',pts:0.5,prompt:`<p>(4x)² est égal à :</p>`,opts:['4x²','8x²','16x²'],ok:2,
+ sol:`<p>(4x)² = 4x × 4x = <b>16x²</b>. Le carré s’applique au 4 <b>et</b> au x.</p>`},
+]},
+
+{id:'equations',title:'Équations',time:18,short:'1er degré, fractions, produit nul, x² = a, problèmes',
+tip:'Pense à vérifier ta solution en la remplaçant dans l’équation, et à écrire la phrase de conclusion.',
+lesson:`
+<div class="rule"><b>Méthode</b>1. Développer et réduire chaque membre. 2. Mettre les x d’un côté, les nombres de l’autre. 3. Diviser par le nombre devant x. 4. <b>Phrase de conclusion</b> : « La solution de l’équation est … ».</div>
+<div class="ex">5 − 3x = 2x + 30 → −3x − 2x = 30 − 5 → −5x = 25 → x = ${fr(25,'−5')} = −5</div>
+<div class="rule"><b>Équation avec des fractions</b>On multiplie tout par le dénominateur commun. ${fr('x − 1',3)} − ${fr('x + 2',4)} = ${fr(1,6)} : on multiplie par 12 et on obtient 4(x − 1) − 3(x + 2) = 2.</div>
+<div class="rule"><b>Équation produit nul</b>Un produit est nul si l’un de ses facteurs est nul. (2x − 6)(5x + 4) = 0 ⇔ 2x − 6 = 0 ou 5x + 4 = 0 ⇔ x = 3 ou x = −0,8.<br>Si ce n’est pas un produit, on <b>factorise d’abord</b> : (2x + 1)² − 25 = (2x + 1 − 5)(2x + 1 + 5).</div>
+<div class="rule"><b>x² = a</b>Si a &gt; 0 : deux solutions √a et −√a. Si a = 0 : une solution, 0. Si a &lt; 0 : aucune solution.</div>
+<div class="rule"><b>Mettre un problème en équation</b>Choisir l’inconnue (« soit x le nombre de … »), écrire l’équation, la résoudre, répondre à la question par une phrase.</div>
+<div class="trap"><span class="hand">Pièges de ton DS n°2</span>Le prof a écrit « phrase ? » : il manquait la conclusion. Et pour −2x = −19, on divise par −2 : x = ${fr('−19','−2')} = <b>+9,5</b>. Moins divisé par moins donne plus.</div>`,
+qs:[
+{id:'e1',type:'num',pts:1,prompt:`<p>Résous : 3(2x − 5) = 4x − (2 − x)</p>`,fields:[{label:'x =',ans:13}],
+ sol:`<p>6x − 15 = 4x − 2 + x &nbsp;→&nbsp; 6x − 15 = 5x − 2 &nbsp;→&nbsp; 6x − 5x = −2 + 15 &nbsp;→&nbsp; <b>x = 13</b></p>`},
+{id:'e2',type:'num',pts:1,prompt:`<p>Résous : 5 − 3x = 2x + 30</p>`,fields:[{label:'x =',ans:-5}],
+ sol:`<p>−3x − 2x = 30 − 5 → −5x = 25 → x = ${fr(25,'−5')} = <b>−5</b>. Vérification : 5 + 15 = 20 et −10 + 30 = 20.</p>`},
+{id:'e3',type:'num',pts:1.5,prompt:`<p>Résous : (x + 3)² = x(x + 4)</p>`,fields:[{label:'x =',ans:-4.5,show:'−4,5'}],
+ sol:`<p>x² + 6x + 9 = x² + 4x. Les x² s’éliminent : 6x − 4x = −9 → 2x = −9 → <b>x = −4,5</b></p>`},
+{id:'e4',type:'num',pts:1.5,prompt:`<p>Résous : ${fr('x − 1',3)} − ${fr('x + 2',4)} = ${fr(1,6)}</p>`,fields:[{label:'x =',ans:12}],
+ sol:`<p>On multiplie tout par 12 : 4(x − 1) − 3(x + 2) = 2</p><p>4x − 4 − 3x − 6 = 2 → x − 10 = 2 → <b>x = 12</b></p>`},
+{id:'e5',type:'set',pts:1,ans:[3,-0.8],labels:['x =','ou x ='],show:'3 et −0,8',prompt:`<p>Résous l’équation produit : (2x − 6)(5x + 4) = 0</p>`,
+ sol:`<p>2x − 6 = 0 → x = 3 &nbsp; ou &nbsp; 5x + 4 = 0 → x = ${fr('−4',5)} = −0,8. Les solutions sont <b>3 et −0,8</b>.</p>`},
+{id:'e6',type:'set',pts:1.5,ans:[2,-3],labels:['x =','ou x ='],show:'2 et −3',prompt:`<p>Factorise puis résous : (2x + 1)² − 25 = 0</p>`,
+ sol:`<p>a² − b² avec a = 2x + 1 et b = 5 : (2x + 1 − 5)(2x + 1 + 5) = (2x − 4)(2x + 6) = 0</p><p>2x − 4 = 0 → x = 2 &nbsp; ou &nbsp; 2x + 6 = 0 → x = −3. Solutions : <b>2 et −3</b></p>`},
+{id:'e7',type:'qcm',pts:0.5,prompt:`<p>L’équation x² = −16 a :</p>`,opts:['deux solutions, 4 et −4','une seule solution, −4','aucune solution'],ok:2,
+ sol:`<p>Un carré est toujours positif ou nul : il ne peut pas valoir −16. <b>Aucune solution.</b></p>`},
+{id:'e8',type:'set',pts:0.5,ans:[7,-7],labels:['x =','ou x ='],show:'7 et −7',prompt:`<p>Résous : x² = 49</p>`,sol:`<p>49 &gt; 0 : deux solutions, √49 = <b>7</b> et <b>−7</b>.</p>`},
+{id:'e9',type:'num',pts:1.5,prompt:`<p>Chez Vitprint, une cartouche d’encre coûte 17,30 € et la livraison est gratuite. Chez Inkmag, la cartouche coûte 14,80 € et la livraison coûte 15 €.</p><p>Pour combien de cartouches les deux prix sont-ils égaux ?</p>`,fields:[{label:'',ans:6,unit:'cartouches'}],
+ sol:`<p>Soit x le nombre de cartouches. Vitprint : 17,3x ; Inkmag : 14,8x + 15.</p><p>17,3x = 14,8x + 15 → 2,5x = 15 → x = 6. <b>Pour 6 cartouches</b>, les deux prix sont égaux (103,80 €).</p>`},
+{id:'e10',type:'num',pts:1,prompt:`<p>Nina a 11 ans et Tom a 49 ans. Dans combien d’années Tom aura-t-il le triple de l’âge de Nina ?</p>`,fields:[{label:'',ans:8,unit:'ans'}],
+ sol:`<p>Dans n années : 49 + n = 3(11 + n) → 49 + n = 33 + 3n → 16 = 2n → n = 8. <b>Dans 8 ans</b> (Nina aura 19 ans et Tom 57 ans = 3 × 19).</p>`},
+{id:'e11',type:'self',pts:1.5,prompt:`<p><b>Rédaction.</b> Sur ta feuille, rédige entièrement la résolution de la question 4, comme au DS. Puis valide la partie et coche ce que tu as bien fait.</p>`,
+ rubric:['J’ai multiplié par 12 (ou mis au même dénominateur 12)','J’ai écrit −3(x + 2) = −3x − 6, sans erreur de signe','J’ai isolé x étape par étape','J’ai écrit la phrase « La solution de l’équation est 12 »','J’ai vérifié en remplaçant x par 12'],
+ sol:`<p>${fr('x − 1',3)} − ${fr('x + 2',4)} = ${fr(1,6)}</p><p>${fr('4(x − 1)',12)} − ${fr('3(x + 2)',12)} = ${fr(2,12)}</p><p>4x − 4 − 3x − 6 = 2</p><p>x − 10 = 2</p><p>x = 12</p><p><b>La solution de l’équation est 12.</b></p>`},
+]},
+
+{id:'fonctions',title:'Fonctions et programmes de calcul',time:15,short:'Image, antécédent, tableau, courbe, expression en x',
+tip:'Retiens la phrase-clé : f(3) = −2 veut dire « l’image de 3 est −2 » et « 3 est un antécédent de −2 ». Image : je remplace x. Antécédent : je résous.',
+lesson:`
+<div class="rule"><b>Vocabulaire</b>f(3) = −2 se lit « f de 3 égale −2 ». On dit que <b>−2 est l’image de 3</b> et que <b>3 est un antécédent de −2</b>. Un nombre a une seule image, mais peut avoir plusieurs antécédents.</div>
+<div class="rule"><b>Calculer une image</b>On remplace x : f(x) = 2x² − 3, donc f(−2) = 2 × (−2)² − 3 = 2 × 4 − 3 = 5.</div>
+<div class="rule"><b>Trouver un antécédent</b>On résout une équation. Antécédent(s) de 15 : 2x² − 3 = 15 → 2x² = 18 → x² = 9 → x = 3 ou x = −3.</div>
+<div class="rule"><b>Lire sur une courbe</b>Image de a : on part de a sur l’axe horizontal (abscisses), on monte ou descend jusqu’à la courbe, on lit l’ordonnée. Antécédents de b : on trace la droite horizontale à la hauteur b, on lit les abscisses des points de la courbe.</div>
+<div class="rule"><b>Programme de calcul</b>Chaque étape s’applique à <b>tout</b> le résultat précédent : il faut des parenthèses.<br>« Choisir x, ajouter 1, mettre au carré, soustraire le carré du nombre de départ » donne (x + 1)² − x² = 2x + 1.</div>
+<div class="trap"><span class="hand">Pièges vus dans tes copies</span>Au DS n°2, tu avais écrit P = x² − x² = 0 au lieu de (x + 1)² − x². Dans ton cahier, tu avais écrit « l’antécédent de 4 est 47 » alors que 47 est l’<b>image</b> de 4.</div>`,
+qs:[
+{id:'g1',type:'num',pts:1,prompt:`<p>Voici un programme de calcul :</p><div class="box"><div>• Choisir un nombre.</div><div>• Lui soustraire 2.</div><div>• Élever le résultat au carré.</div><div>• Soustraire le carré du nombre de départ.</div></div><p>Quel résultat obtient-on en partant de 5 ? Et en partant de −1 ?</p>`,
+ fields:[{label:'Départ 5 :',ans:-16},{label:'Départ −1 :',ans:8}],
+ sol:`<p>5 → 5 − 2 = 3 → 3² = 9 → 9 − 5² = 9 − 25 = <b>−16</b></p><p>−1 → −1 − 2 = −3 → (−3)² = 9 → 9 − (−1)² = 9 − 1 = <b>8</b></p>`},
+{id:'g2',type:'expr',mode:'dev',pts:1.5,label:'P =',ans:'-4x+4',show:'−4x + 4',prompt:`<p>On part de x. Écris le résultat P en fonction de x, puis développe et réduis.</p>`,
+ sol:`<p>P = (x − 2)² − x² = x² − 4x + 4 − x² = <b>−4x + 4</b></p><p>Les parenthèses sont obligatoires : c’est tout « x − 2 » qu’on met au carré.</p>`},
+{id:'g3',type:'num',pts:1,prompt:`<p>Quel nombre de départ faut-il choisir pour obtenir 0 ?</p>`,fields:[{label:'',ans:1}],
+ sol:`<p>−4x + 4 = 0 → −4x = −4 → <b>x = 1</b>. Vérification : (1 − 2)² − 1² = 1 − 1 = 0.</p>`},
+{id:'g4',type:'num',pts:1,prompt:`<p>On considère la fonction f : x ↦ 2x² − 3. Calcule l’image de −2.</p>`,fields:[{label:'f(−2) =',ans:5}],
+ sol:`<p>f(−2) = 2 × (−2)² − 3 = 2 × 4 − 3 = <b>5</b>. Attention : (−2)² = 4, c’est positif.</p>`},
+{id:'g5',type:'set',pts:1,ans:[3,-3],labels:['x =','ou x ='],show:'3 et −3',prompt:`<p>Toujours avec f(x) = 2x² − 3 : trouve les antécédents de 15.</p>`,
+ sol:`<p>2x² − 3 = 15 → 2x² = 18 → x² = 9 → <b>x = 3 ou x = −3</b>.</p>`},
+{id:'g6',type:'num',pts:1,prompt:`<p>g est la fonction définie par g(x) = −4x + 7. Trouve l’antécédent de −5.</p>`,fields:[{label:'x =',ans:3}],
+ sol:`<p>−4x + 7 = −5 → −4x = −12 → x = 3. L’antécédent de −5 est <b>3</b>.</p>`},
+{id:'g7',type:'qcm',pts:1,prompt:`<p>On sait que h(3) = −2. Quelle phrase est juste ?</p>`,opts:['3 est l’image de −2 par h','−2 est l’image de 3 par h','−2 est un antécédent de 3 par h'],ok:1,
+ sol:`<p>Dans h(3) = −2, le nombre de départ (antécédent) est 3, et le résultat (image) est −2.</p>`},
+{id:'g8',type:'num',pts:1,figure:()=>graph(x=>x*x-2*x-3,{xmin:-3,xmax:5,ymin:-5,ymax:6,dom:[-2,4]}),prompt:`<p>Voici la courbe d’une fonction f. Lis sur le graphique :</p>`,
+ fields:[{label:'f(0) =',ans:-3},{label:'f(1) =',ans:-4}],
+ sol:`<p>On part de l’abscisse 0 : la courbe est à l’ordonnée −3, donc <b>f(0) = −3</b>. Pour 1, on lit <b>f(1) = −4</b> (le point le plus bas).</p>`},
+{id:'g9',type:'set',pts:1,ans:[-1,3],labels:['x =','et x ='],show:'−1 et 3',prompt:`<p>Avec la même courbe : quels sont les antécédents de 0 ?</p>`,
+ sol:`<p>On regarde où la courbe coupe l’axe horizontal (ordonnée 0) : en <b>−1 et 3</b>.</p>`},
+{id:'g10',type:'set',pts:1,ans:[-2,4],labels:['x =','et x ='],show:'−2 et 4',prompt:`<p>Avec la même courbe : quels sont les antécédents de 5 ?</p>`,
+ sol:`<p>On trace la droite horizontale à la hauteur 5 : elle coupe la courbe aux abscisses <b>−2 et 4</b>.</p>`},
+{id:'g11',type:'qcm',pts:0.5,prompt:`<p>Le point A(−3 ; 10) est-il sur la courbe de la fonction k(x) = x² + 1 ?</p>`,opts:['Oui','Non'],ok:0,
+ sol:`<p>k(−3) = (−3)² + 1 = 9 + 1 = 10. C’est bien l’ordonnée de A : <b>oui</b>.</p>`},
+]},
+
+{id:'pythagore',title:'Théorème de Pythagore',time:12,short:'Calcul de longueur, réciproque, contraposée, aire et hauteur',
+tip:'Revois la rédaction-type et écris toujours « AB² = … » tant que tu n’as pas pris la racine carrée.',
+lesson:`
+<div class="rule"><b>Théorème</b>Si ABC est rectangle en A, alors BC² = AB² + AC² ([BC] est l’hypoténuse, le côté opposé à l’angle droit, le plus long).</div>
+<div class="ex"><b>Rédaction-type :</b> Le triangle RST est rectangle en S. D’après le théorème de Pythagore : RT² = RS² + ST², donc 9² = 5² + ST², ST² = 81 − 25 = 56, ST = √56 ≈ 7,5 cm.</div>
+<div class="rule"><b>Réciproque</b>On calcule séparément le carré du plus grand côté et la somme des carrés des deux autres. S’ils sont égaux, d’après la réciproque du théorème de Pythagore, le triangle est rectangle (en le sommet opposé au plus grand côté).</div>
+<div class="rule"><b>Contraposée</b>S’ils sont différents, d’après la contraposée du théorème de Pythagore, le triangle n’est pas rectangle.</div>
+<div class="rule"><b>Aire et hauteur</b>Aire d’un triangle = ${fr('base × hauteur',2)}. Dans un triangle rectangle, on peut prendre les deux côtés de l’angle droit. Pour trouver une hauteur, on résout : ${fr('AB × CH',2)} = aire.</div>
+<div class="trap"><span class="hand">Pièges de tes deux DS</span>Tu écris « AB = 104 » au lieu de « AB² = 104 ». Et au DS n°1 tu avais trouvé CH = 5 au hasard : il fallait résoudre ${fr('10 × CH',2)} = 24, donc CH = ${fr(48,10)} = 4,8 km.</div>`,
+qs:[
+{id:'y1',type:'num',pts:1,prompt:`<p>Une échelle de 6,5 m est posée contre un mur vertical. Son pied est à 2,5 m du mur. À quelle hauteur arrive le haut de l’échelle ?</p>`,fields:[{label:'',ans:6,unit:'m'}],
+ sol:`<p>Le triangle est rectangle au pied du mur, et l’échelle est l’hypoténuse : 6,5² = 2,5² + h², donc h² = 42,25 − 6,25 = 36 et h = √36 = <b>6 m</b>.</p>`},
+{id:'y2',type:'num',pts:1,prompt:`<p>Un rectangle mesure 1,6 m sur 3 m. Calcule la longueur de sa diagonale.</p>`,fields:[{label:'',ans:3.4,tol:0.001,unit:'m'}],
+ sol:`<p>d² = 1,6² + 3² = 2,56 + 9 = 11,56, donc d = √11,56 = <b>3,4 m</b>.</p>`},
+{id:'y3',type:'num',pts:1,prompt:`<p>RST est rectangle en S, avec RS = 5 cm et RT = 9 cm. Calcule ST, arrondi au millimètre (0,1 cm).</p>`,fields:[{label:'ST ≈',ans:7.5,tol:0.051,unit:'cm'}],
+ sol:`<p>L’hypoténuse est [RT]. RT² = RS² + ST², donc ST² = 81 − 25 = 56 et ST = √56 ≈ <b>7,5 cm</b>.</p>`},
+{id:'y4',type:'qcm',pts:1,prompt:`<p>Le triangle EFG a pour côtés EF = 7,5 cm, FG = 10 cm et EG = 12,5 cm. Est-il rectangle ?</p>`,
+ opts:['Oui, rectangle en E','Oui, rectangle en F','Oui, rectangle en G','Non, il n’est pas rectangle'],ok:1,
+ sol:`<p>Plus grand côté : [EG]. EG² = 12,5² = 156,25 et EF² + FG² = 56,25 + 100 = 156,25. Égalité : le triangle est rectangle en <b>F</b>, le sommet opposé à [EG].</p>`},
+{id:'y5',type:'self',pts:1.5,prompt:`<p><b>Rédaction.</b> Rédige sur ta feuille la justification complète de la question 4, puis coche après correction.</p>`,
+ rubric:['J’ai dit que [EG] est le plus grand côté','J’ai calculé EG² d’un côté et EF² + FG² de l’autre, séparément','J’ai cité « d’après la réciproque du théorème de Pythagore »','J’ai conclu « EFG est rectangle en F » (avec la lettre !)'],
+ sol:`<p>Dans le triangle EFG, le plus grand côté est [EG].</p><p>D’une part : EG² = 12,5² = 156,25.</p><p>D’autre part : EF² + FG² = 7,5² + 10² = 56,25 + 100 = 156,25.</p><p>Donc EG² = EF² + FG². D’après la réciproque du théorème de Pythagore, <b>le triangle EFG est rectangle en F</b>.</p>`},
+{id:'y6',type:'qcm',pts:1,prompt:`<p>Le triangle IJK a pour côtés IJ = 5 cm, JK = 7 cm et IK = 9 cm. Que peut-on dire ?</p>`,
+ opts:['Il est rectangle en J','Il n’est pas rectangle, d’après la contraposée du théorème de Pythagore','On ne peut pas savoir sans le tracer'],ok:1,
+ sol:`<p>IK² = 81 et IJ² + JK² = 25 + 49 = 74. 81 ≠ 74, donc d’après la contraposée, <b>IJK n’est pas rectangle</b>.</p>`},
+{id:'y7',type:'num',pts:2,prompt:`<p>Le triangle ABC est rectangle en C, avec AC = 9 km et BC = 12 km. H est le pied de la hauteur issue de C.</p><p>Calcule AB, puis l’aire de ABC, puis la longueur CH.</p>`,
+ fields:[{label:'AB =',ans:15,unit:'km'},{label:'Aire =',ans:54,unit:'km²'},{label:'CH =',ans:7.2,tol:0.001,unit:'km',show:'7,2'}],
+ sol:`<p>AB² = 9² + 12² = 81 + 144 = 225, donc AB = <b>15 km</b>.</p><p>Aire = ${fr('AC × BC',2)} = ${fr('9 × 12',2)} = <b>54 km²</b>.</p><p>On a aussi Aire = ${fr('AB × CH',2)}, donc ${fr('15 × CH',2)} = 54, 15 × CH = 108, CH = ${fr(108,15)} = <b>7,2 km</b>.</p>`},
+]},
+
+{id:'thales',title:'Théorème de Thalès',time:15,short:'Calcul de longueurs, réciproque, contraposée',
+tip:'Reprends la méthode en 3 temps : conditions (alignés + parallèles), égalité des 3 rapports, produit en croix. Puis relis la question : on ne demande pas toujours la longueur que tu viens de trouver.',
+lesson:`
+<div class="rule"><b>Théorème</b>Si A, M, B sont alignés, si A, N, C sont alignés et si (MN) // (BC), alors ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}.<br>En haut : le petit triangle AMN. En bas : le grand triangle ABC. Cela marche aussi en configuration « papillon ».</div>
+<div class="ex"><b>Rédaction-type :</b> Les points A, M, B sont alignés, ainsi que A, N, C, et (MN) // (BC). D’après le théorème de Thalès : ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}. Donc ${fr(3,7.5)} = ${fr(2.4,'AC')}, et par produit en croix AC = ${fr('2,4 × 7,5',3)} = 6 cm.</div>
+<div class="rule"><b>Réciproque</b>Si les points sont alignés <b>dans le même ordre</b> et si ${fr('AM','AB')} = ${fr('AN','AC')}, alors (MN) // (BC). On compare avec des valeurs exactes ou un produit en croix, <b>jamais avec des arrondis</b>.</div>
+<div class="rule"><b>Contraposée</b>Si ${fr('AM','AB')} ≠ ${fr('AN','AC')}, alors (MN) et (BC) ne sont pas parallèles.</div>
+<div class="trap"><span class="hand">Pièges vus dans ton cahier</span>Tu avais calculé BF alors qu’on demandait FE = BF − BE : relis toujours la question. Et pour la réciproque, il faut les rapports « petit sur grand » qui partent du même sommet (CR / CE et CP / CD), pas RE / CR.</div>`,
+qs:[
+{id:'t1',type:'num',pts:2,figure:figThalesEmb,prompt:`<p>Sur la figure, (MN) // (BC). On donne AM = 3 cm, AB = 7,5 cm, AN = 2,4 cm et BC = 6 cm.</p><p>Calcule AC, MN, puis NC.</p>`,
+ fields:[{label:'AC =',ans:6,unit:'cm'},{label:'MN =',ans:2.4,tol:0.001,unit:'cm',show:'2,4'},{label:'NC =',ans:3.6,tol:0.001,unit:'cm',show:'3,6'}],
+ sol:`<p>D’après le théorème de Thalès : ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}, soit ${fr(3,'7,5')} = ${fr('2,4','AC')} = ${fr('MN',6)}.</p><p>AC = ${fr('2,4 × 7,5',3)} = <b>6 cm</b> &nbsp;·&nbsp; MN = ${fr('3 × 6','7,5')} = <b>2,4 cm</b> &nbsp;·&nbsp; NC = AC − AN = 6 − 2,4 = <b>3,6 cm</b></p>`},
+{id:'t2',type:'self',pts:1,prompt:`<p><b>Rédaction.</b> Rédige sur ta feuille le calcul de AC (question 1), puis coche après correction.</p>`,
+ rubric:['J’ai écrit les conditions : points alignés et droites parallèles','J’ai écrit l’égalité des trois rapports avec les lettres','J’ai fait le produit en croix et donné l’unité'],
+ sol:`<p>Les points A, M, B sont alignés, ainsi que A, N, C, et (MN) // (BC).</p><p>D’après le théorème de Thalès : ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}</p><p>${fr(3,'7,5')} = ${fr('2,4','AC')}, donc AC = ${fr('2,4 × 7,5',3)} = 6. <b>AC mesure 6 cm.</b></p>`},
+{id:'t3',type:'num',pts:2,figure:figThalesPap,prompt:`<p>Les droites (AC) et (BD) se coupent en O et (AB) // (CD). On donne OA = 4 cm, OC = 6 cm, AB = 5 cm et OD = 9 cm.</p><p>Calcule CD et OB.</p>`,
+ fields:[{label:'CD =',ans:7.5,tol:0.001,unit:'cm',show:'7,5'},{label:'OB =',ans:6,unit:'cm'}],
+ sol:`<p>Configuration papillon. D’après le théorème de Thalès : ${fr('OA','OC')} = ${fr('OB','OD')} = ${fr('AB','CD')}, soit ${fr(4,6)} = ${fr('OB',9)} = ${fr(5,'CD')}.</p><p>CD = ${fr('5 × 6',4)} = <b>7,5 cm</b> &nbsp;·&nbsp; OB = ${fr('4 × 9',6)} = <b>6 cm</b></p>`},
+{id:'t4',type:'qcm',pts:1,prompt:`<p>Les points O, M, A sont alignés dans cet ordre, ainsi que O, N, B. On a OM = 2,8 cm, OA = 7 cm, ON = 3,6 cm et OB = 9 cm.</p><p>Les droites (MN) et (AB) sont-elles parallèles ?</p>`,
+ opts:['Oui, d’après la réciproque du théorème de Thalès','Non, d’après la contraposée du théorème de Thalès'],ok:0,
+ sol:`<p>${fr('OM','OA')} = ${fr('2,8',7)} et ${fr('ON','OB')} = ${fr('3,6',9)}. Produits en croix : 2,8 × 9 = 25,2 et 7 × 3,6 = 25,2. Égaux (les deux rapports valent 0,4) et les points sont dans le même ordre, donc <b>(MN) // (AB)</b>.</p>`},
+{id:'t5',type:'qcm',pts:1,prompt:`<p>Même figure avec OM = 3 cm, OA = 8 cm, ON = 4 cm et OB = 10 cm. Les droites (MN) et (AB) sont-elles parallèles ?</p>`,
+ opts:['Oui, d’après la réciproque du théorème de Thalès','Non, d’après la contraposée du théorème de Thalès'],ok:1,
+ sol:`<p>${fr(3,8)} = 0,375 et ${fr(4,10)} = 0,4. Produits en croix : 3 × 10 = 30 ≠ 8 × 4 = 32. D’après la contraposée, <b>elles ne sont pas parallèles</b>.</p>`},
+{id:'t6',type:'qcm',pts:1,prompt:`<p>Lucas calcule deux rapports, les arrondit au dixième, trouve 0,6 et 0,6, et conclut que les droites sont parallèles. A-t-il raison ?</p>`,
+ opts:['Oui, les deux rapports sont égaux','Non : des arrondis égaux ne prouvent pas que les rapports sont égaux, il faut des valeurs exactes ou un produit en croix'],ok:1,
+ sol:`<p>Par exemple ${fr(5,8)} = 0,625 et ${fr(3,5)} = 0,6 s’arrondissent tous les deux à 0,6, mais ne sont pas égaux.</p>`},
+{id:'t7',type:'num',pts:1,prompt:`<p>Au même moment, un bâton vertical de 1,8 m a une ombre de 2,4 m, et un arbre a une ombre de 12 m. Les rayons du soleil sont parallèles. Quelle est la hauteur de l’arbre ?</p>`,fields:[{label:'',ans:9,unit:'m'}],
+ sol:`<p>On a une configuration de Thalès : ${fr('1,8','h')} = ${fr('2,4',12)}, donc h = ${fr('1,8 × 12','2,4')} = <b>9 m</b>.</p>`},
+]},
+
+{id:'semblables',title:'Triangles semblables',time:8,short:'Angles égaux, côtés proportionnels, rapport k',
+tip:'Pour les côtés, range-les toujours du plus petit au plus grand dans chaque triangle avant de faire les quotients.',
+lesson:`
+<div class="rule"><b>Définition</b>Deux triangles sont semblables quand leurs angles sont égaux deux à deux. <b>Deux paires d’angles égaux suffisent</b>, car la somme des angles fait 180°.</div>
+<div class="rule"><b>Côtés proportionnels</b>Si deux triangles sont semblables, leurs côtés sont proportionnels, et réciproquement. On range les côtés de chaque triangle du plus petit au plus grand et on calcule les quotients : s’ils sont tous égaux à k, les triangles sont semblables.</div>
+<div class="rule"><b>Rapport k</b>k &gt; 1 : agrandissement. k &lt; 1 : réduction. Exemple : DF = 10,8 et AB = 7,2 donnent k = ${fr('10,8','7,2')} = 1,5.</div>
+<div class="ex">Exemple : angles 82° et 64° d’un côté, 64° et 34° de l’autre. Troisième angle du 1er triangle : 180 − 82 − 64 = 34°. Les deux triangles ont 64° et 34° : ils sont semblables.</div>`,
+qs:[
+{id:'s1',type:'qcm',pts:1,prompt:`<p>Le triangle ABC a deux angles de 47° et 68°. Le triangle DEF a deux angles de 68° et 65°. Sont-ils semblables ?</p>`,opts:['Oui','Non','On ne peut pas savoir'],ok:0,
+ sol:`<p>Troisième angle de ABC : 180 − 47 − 68 = 65°. Les deux triangles ont des angles de 68° et 65° : <b>ils sont semblables</b>.</p>`},
+{id:'s2',type:'num',pts:1,prompt:`<p>Un triangle a pour côtés 4 cm, 6 cm et 7 cm, un autre 6 cm, 9 cm et 10,5 cm. Ils sont semblables. Quel est le coefficient d’agrandissement k qui fait passer du petit au grand ?</p>`,fields:[{label:'k =',ans:1.5,tol:0.001,show:'1,5'}],
+ sol:`<p>${fr(6,4)} = 1,5 ; ${fr(9,6)} = 1,5 ; ${fr('10,5',7)} = 1,5. Donc <b>k = 1,5</b>.</p>`},
+{id:'s3',type:'qcm',pts:1,prompt:`<p>Un triangle de côtés 3 cm, 4 cm et 6 cm et un triangle de côtés 4,5 cm, 6 cm et 8 cm sont-ils semblables ?</p>`,opts:['Oui','Non'],ok:1,
+ sol:`<p>${fr('4,5',3)} = 1,5 et ${fr(6,4)} = 1,5, mais ${fr(8,6)} ≈ 1,33. Les quotients ne sont pas tous égaux : <b>non</b>.</p>`},
+{id:'s4',type:'num',pts:1.5,prompt:`<p>Le triangle LES a pour côtés 10 cm, 15 cm et 20 cm. Le triangle MON est une réduction de LES de rapport k = 0,4. Calcule les côtés de MON.</p>`,
+ fields:[{label:'',ans:4,unit:'cm'},{label:'',ans:6,unit:'cm'},{label:'',ans:8,unit:'cm'}],
+ sol:`<p>On multiplie chaque côté par 0,4 : 10 × 0,4 = <b>4</b>, 15 × 0,4 = <b>6</b>, 20 × 0,4 = <b>8</b> (en cm).</p>`},
+]},
+
+{id:'trigo',title:'Trigonométrie',time:10,short:'Cosinus, sinus, tangente : SOH CAH TOA',
+tip:'Apprends SOH CAH TOA et vérifie que ta calculatrice est en degrés (un D ou DEG en haut de l’écran).',
+lesson:`
+<p class="small">Cette partie est dans ton manuel (chapitre 12). Si vous ne l’avez pas encore faite en classe, tu peux la passer.</p>
+<div class="rule"><b>SOH CAH TOA</b>Dans un triangle rectangle, pour un angle aigu :<br>sin = ${fr('Opposé','Hypoténuse')} &nbsp;·&nbsp; cos = ${fr('Adjacent','Hypoténuse')} &nbsp;·&nbsp; tan = ${fr('Opposé','Adjacent')}</div>
+<div class="rule"><b>Calculer une longueur</b>ABC rectangle en A, BC = 8 cm, angle B = 35°. AB est le côté adjacent à B : cos 35° = ${fr('AB',8)}, donc AB = 8 × cos 35° ≈ 6,6 cm.</div>
+<div class="rule"><b>Calculer un angle</b>On utilise les touches arccos, arcsin ou arctan (souvent « 2nde » + cos). tan E = ${fr(12,5)}, donc E = arctan(12 ÷ 5) ≈ 67°.</div>
+<div class="rule"><b>À savoir</b>Le cosinus et le sinus d’un angle aigu sont toujours compris entre 0 et 1.</div>`,
+qs:[
+{id:'r1',type:'qcm',pts:1,prompt:`<p>ABC est rectangle en A. Que vaut cos B ?</p>`,opts:[`${fr('AB','BC')}`,`${fr('AC','BC')}`,`${fr('AC','AB')}`],ok:0,
+ sol:`<p>Pour l’angle B : l’hypoténuse est [BC] et le côté adjacent est [AB]. cos B = ${fr('AB','BC')}.</p>`},
+{id:'r2',type:'num',pts:1,prompt:`<p>ABC est rectangle en A, avec BC = 8 cm et l’angle B = 35°. Calcule AB, arrondi au millimètre.</p>`,fields:[{label:'AB ≈',ans:6.6,tol:0.051,unit:'cm',show:'6,6'}],
+ sol:`<p>cos 35° = ${fr('AB',8)}, donc AB = 8 × cos 35° ≈ 6,553 ≈ <b>6,6 cm</b>.</p>`},
+{id:'r3',type:'num',pts:1,prompt:`<p>Même triangle : calcule AC, arrondi au millimètre.</p>`,fields:[{label:'AC ≈',ans:4.6,tol:0.051,unit:'cm',show:'4,6'}],
+ sol:`<p>[AC] est le côté opposé à B : sin 35° = ${fr('AC',8)}, donc AC = 8 × sin 35° ≈ 4,589 ≈ <b>4,6 cm</b>.</p>`},
+{id:'r4',type:'num',pts:1,prompt:`<p>DEF est rectangle en D, avec DE = 5 cm et DF = 12 cm. Calcule l’angle E, arrondi au degré.</p>`,fields:[{label:'Angle E ≈',ans:67,tol:0.51,unit:'°'}],
+ sol:`<p>Pour l’angle E : DF est le côté opposé et DE le côté adjacent. tan E = ${fr(12,5)} = 2,4, donc E = arctan(2,4) ≈ 67,4°, soit <b>67°</b>.</p>`},
+{id:'r5',type:'qcm',pts:1,prompt:`<p>Laquelle de ces valeurs est impossible pour un angle aigu ?</p>`,opts:['cos A = 1,2','sin B = 0,7','tan C = 2,3'],ok:0,
+ sol:`<p>Le cosinus est toujours entre 0 et 1, car le côté adjacent est plus court que l’hypoténuse. <b>cos A = 1,2 est impossible</b>. Une tangente, elle, peut dépasser 1.</p>`},
+]},
+];
+
+/* ---------- état ---------- */
+const KEY='revision-ds-3e-v1';
+let state={ans:{},self:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)state=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------- lecture des réponses ---------- */
+function norm(s){return String(s??'').trim().replace(/[−–—]/g,'-').replace(/[×·*]/g,'*').replace(/[÷:]/g,'/').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/\[/g,'(').replace(/\]/g,')').replace(/X/g,'x').replace(/\s+/g,'').replace(/,/g,'.').replace(/x([23])/g,'x^$1')}
+function parse(str){const s=norm(str);let i=0;if(!s)throw 0;const pk=()=>s[i];
+  function expr(){let n=term();while(pk()==='+'||pk()==='-'){const op=s[i++];n={op,a:n,b:term()}}return n}
+  function term(){let n=unary();for(;;){const c=pk();if(c==='*'||c==='/'){i++;n={op:c,a:n,b:unary()}}else if(c&&/[0-9.x(]/.test(c)){n={op:'*',a:n,b:power()}}else break}return n}
+  function unary(){if(pk()==='-'){i++;return{op:'neg',a:unary()}}if(pk()==='+'){i++;return unary()}return power()}
+  function power(){const b=prim();if(pk()==='^'){i++;return{op:'^',a:b,b:unary()}}return b}
+  function prim(){const c=pk();if(c==='('){i++;const n=expr();if(pk()!==')')throw 0;i++;return n}
+    if(c==='x'){i++;return{op:'x'}}const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(m){i+=m[0].length;return{op:'n',v:parseFloat(m[0])}}throw 0}
+  const n=expr();if(i!==s.length)throw 0;return n}
+function ev(n,x){switch(n.op){case'n':return n.v;case'x':return x;case'neg':return-ev(n.a,x);case'+':return ev(n.a,x)+ev(n.b,x);case'-':return ev(n.a,x)-ev(n.b,x);
+  case'*':return ev(n.a,x)*ev(n.b,x);case'/':return ev(n.a,x)/ev(n.b,x);case'^':return Math.pow(ev(n.a,x),ev(n.b,x))}}
+function val(s){try{return ev(parse(s),NaN)}catch(e){return NaN}}
+const XS=[-2.3,-0.7,0.4,1.9,3.1];
+const near=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
+function terms(n,sign=1,out=[]){if(n.op==='+'){terms(n.a,sign,out);terms(n.b,sign,out)}else if(n.op==='-'){terms(n.a,sign,out);terms(n.b,-sign,out)}else out.push(n);return out}
+function isReduced(tree){const ks=[];for(const t of terms(tree)){const v1=ev(t,1.7),v2=ev(t,3.4);if(!v1)continue;const k=Math.round(Math.log(Math.abs(v2/v1))/Math.log(2));if(ks.includes(k))return false;ks.push(k)}return true}
+function isProduct(tree){let t=tree;while(t.op==='neg')t=t.a;return t.op==='*'}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+
+/* note : share entre 0 et 1, marks[] par champ : 'good' | 'half' | 'bad', msg = remarque */
+function grade(q){const a=state.ans[q.id]||[];
+  if(q.type==='qcm'){const ok=a[0]!==undefined&&a[0]!==''&&+a[0]===q.ok;return{share:ok?1:0,marks:[ok?'good':'bad']}}
+  if(q.type==='self'){const c=state.self[q.id]||[];return{share:c.filter(Boolean).length/q.rubric.length,marks:[]}}
+  if(q.type==='num'){const marks=q.fields.map((f,k)=>{const v=val(a[k]);return isFinite(v)&&Math.abs(v-f.ans)<=(f.tol??1e-6)?'good':'bad'});
+    return{share:marks.filter(m=>m==='good').length/marks.length,marks}}
+  if(q.type==='set'){const used=q.ans.map(()=>false);const marks=q.ans.map((_,k)=>{const v=val(a[k]);const j=q.ans.findIndex((t,jj)=>!used[jj]&&isFinite(v)&&Math.abs(v-t)<=1e-6);if(j>=0){used[j]=true;return'good'}return'bad'});
+    return{share:marks.filter(m=>m==='good').length/marks.length,marks}}
+  if(q.type==='frac'){const raw=norm(a[0]);const target=q.ans[0]/q.ans[1];const v=val(a[0]);
+    if(!isFinite(v)||!raw)return{share:0,marks:['bad']};
+    if(near(v,target)){const m=raw.match(/^\(?(-?\d+)\)?\/\(?(-?\d+)\)?$/)||raw.match(/^-\(?(\d+)\)?\/\(?(-?\d+)\)?$/);
+      if(m&&gcd(+m[1],+m[2])!==1)return{share:.5,marks:['half'],msg:'Valeur juste, mais la fraction n’est pas irréductible : simplifie-la.'};
+      if(!m&&!/^-?\d+$/.test(raw)&&!Number.isInteger(target))return{share:1,marks:['good']};
+      return{share:1,marks:['good']}}
+    if(Math.abs(v-target)<0.01)return{share:.5,marks:['half'],msg:'C’est une valeur approchée : on attend la fraction exacte.'};
+    return{share:0,marks:['bad']}}
+  if(q.type==='expr'){let tree,ref;try{tree=parse(a[0]);ref=parse(q.ans)}catch(e){return{share:0,marks:['bad'],msg:a[0]?'Écriture non reconnue (exemple : 3x^2-5x+1).':''}}
+    if(!XS.every(x=>near(ev(tree,x),ev(ref,x))))return{share:0,marks:['bad']};
+    const s=norm(a[0]);
+    if(q.mode==='dev'){if(s.includes('('))return{share:.5,marks:['half'],msg:'Égal, mais pas complètement développé : il reste des parenthèses.'};
+      if(!isReduced(tree))return{share:.5,marks:['half'],msg:'Égal, mais pas réduit : regroupe les termes de même degré.'}}
+    if(q.mode==='fact'&&(!isProduct(tree)||!s.includes('(')))return{share:.5,marks:['half'],msg:'Égal, mais ce n’est pas une forme factorisée (un produit).'};
+    return{share:1,marks:['good']}}
+  return{share:0,marks:[]}}
+
+const secMax=sec=>sec.qs.reduce((t,q)=>t+q.pts,0);
+const secScore=sec=>sec.qs.reduce((t,q)=>t+q.pts*grade(q).share,0);
+const r2=v=>Math.round(v*2)/2;
+const pctStatus=p=>p>=.8?['ok','Maîtrisé']:p>=.55?['mid','Presque']:['ko','À revoir'];
+
+/* ---------- rendu ---------- */
+const app=document.getElementById('app');
+function updProg(){const d=SECTIONS.filter(s=>state.done[s.id]).length;document.getElementById('prog').textContent=`${d}/${SECTIONS.length} parties faites`}
+
+function renderHome(){
+  const tiles=SECTIONS.map((s,k)=>{let st='<span class="pill todo">À faire</span>',sc='';
+    if(state.done[s.id]){const p=secScore(s)/secMax(s);const [c,l]=pctStatus(p);st=`<span class="pill ${c}">${l}</span>`;sc=`<span class="small">${fmt(r2(secScore(s)))} / ${fmt(secMax(s))} pts</span>`}
+    return `<a class="tile" href="#${s.id}"><span class="n">${k+1}</span><span class="t">${s.title}</span><span class="d">${s.short} · ${s.time} min</span><span class="s">${st}${sc}</span></a>`}).join('');
+  app.innerHTML=`
+  <section class="hero"><h1>Objectif DS de lundi <em>2 h de révision</em></h1>
+  <p class="lead">Neuf parties, une par notion vue depuis la rentrée. Fais-les dans l’ordre, avec ta calculatrice et une feuille de brouillon comme le jour du DS. À la fin de chaque partie, tu valides : tu as ta note, la correction de chaque question et la leçon à revoir. Le bilan te donne une note sur 20 et ce qu’il te reste à travailler.</p></section>
+  <div class="twocol">
+    <div class="panel"><h3>Ce que tes DS montrent</h3><ul>
+      <li><b>Bien :</b> Pythagore, réciproque et contraposée, développer, identités remarquables, image et antécédent.</li>
+      <li><b>À surveiller :</b> les fractions (0/4 au DS n°1), les signes, la phrase de conclusion, les programmes de calcul, « AB² = » et non « AB = ».</li></ul></div>
+    <div class="panel"><h3>Comment travailler</h3><ul>
+      <li>Essaie d’abord <b>sans</b> ouvrir la leçon, comme au DS.</li>
+      <li>Les questions « Rédaction » se font sur ta feuille ; tu t’auto-corriges ensuite honnêtement.</li>
+      <li>Une réponse fausse ? Lis la correction et refais le calcul toi-même.</li>
+      <li>Tes réponses restent enregistrées dans ce navigateur.</li></ul></div>
+  </div>
+  <div class="section-title"><h2>Les parties</h2><span class="small">Ordre conseillé · environ 2 h au total</span></div>
+  <div class="parts">${tiles}</div>
+  <div class="actions"><a class="btn primary" href="#${(SECTIONS.find(s=>!state.done[s.id])||SECTIONS[0]).id}">${Object.keys(state.done).length?'Continuer':'Commencer'}</a><a class="btn" href="#bilan">Voir mon bilan</a></div>`;
+}
+
+function fieldHTML(q,k,f,done,mark,expected){
+  const a=(state.ans[q.id]||[])[k]??'';const id=`${q.id}_${k}`;const wide=q.type==='expr'?' wide':'';
+  return `<label class="field ${done?mark:''}" for="${id}"><span class="pre">${f.label||''}</span><input id="${id}" class="${wide}" data-q="${q.id}" data-k="${k}" value="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.type==='expr'?'':'inputmode="text"'} ${done?'disabled':''} placeholder="${q.type==='expr'?'ta réponse':'…'}"><span>${f.unit||''}</span>${done?`<span class="mark ${mark}">${mark==='good'?'✓':'✗'}</span>`:''}${done&&mark!=='good'&&expected!==undefined?`<span class="expected">attendu : ${expected}</span>`:''}</label>`}
+
+function qHTML(sec,q,idx,done){
+  const g=done?grade(q):null;const a=state.ans[q.id]||[];let inner='';
+  if(q.type==='qcm'){inner=`<div class="opts" role="radiogroup">${q.opts.map((o,k)=>{let cls='';if(done){if(k===q.ok)cls='good';else if(+a[0]===k&&a[0]!==undefined&&a[0]!=='')cls='bad'}
+    return `<label class="opt ${cls}" for="${q.id}_o${k}"><input type="radio" name="${q.id}" id="${q.id}_o${k}" value="${k}" data-q="${q.id}" data-k="0" ${a[0]!==undefined&&a[0]!==''&&+a[0]===k?'checked':''} ${done?'disabled':''}><span>${o}</span></label>`}).join('')}</div>`}
+  else if(q.type==='self'){inner=done?'':`<textarea id="${q.id}_0" data-q="${q.id}" data-k="0" placeholder="Brouillon facultatif : tu peux rédiger ici ou sur ta feuille">${esc(a[0]||'')}</textarea>`}
+  else if(q.type==='num'){inner=`<div class="fields">${q.fields.map((f,k)=>fieldHTML(q,k,f,done,g&&g.marks[k],f.show??fmt(f.ans))).join('')}</div>`}
+  else if(q.type==='set'){inner=`<div class="fields">${q.ans.map((t,k)=>fieldHTML(q,k,{label:q.labels[k]},done,g&&g.marks[k])).join('')}</div>${done&&g.share<1?`<span class="expected">attendu : ${q.show}</span>`:''}`}
+  else if(q.type==='frac'){inner=`<div class="fields">${fieldHTML(q,0,{label:q.label},done,g&&g.marks[0],(q.ans[1]===1?fmt(q.ans[0]):fmt(q.ans[0])+'/'+q.ans[1]))}</div><p class="small" style="margin:0">Écris une fraction comme 5/6 ou −5/6.</p>`}
+  else if(q.type==='expr'){inner=`<div class="fields">${fieldHTML(q,0,{label:q.label},done,g&&g.marks[0],q.show)}</div>${done?'':`<div class="keys" data-for="${q.id}_0"><button type="button" data-ins="x">x</button><button type="button" data-ins="²">x²</button><button type="button" data-ins="(">(</button><button type="button" data-ins=")">)</button><button type="button" data-ins="−">−</button></div>`}`}
+  let after='';
+  if(done){
+    if(g.msg)after+=`<p class="note">${g.msg}</p>`;
+    if(q.type==='self'){const c=state.self[q.id]||[];after+=`<div class="rubric"><span class="small">Compare avec la correction ci-dessous, puis coche ce que tu as vraiment fait sur ta feuille :</span>${q.rubric.map((r,k)=>`<label for="${q.id}_r${k}"><input type="checkbox" id="${q.id}_r${k}" data-self="${q.id}" data-k="${k}" ${c[k]?'checked':''}><span>${r}</span></label>`).join('')}</div>`}
+    after+=`<div class="corr"><span class="hand">Correction</span>${q.sol}</div>`}
+  const ptsTxt=done?`${fmt(r2(q.pts*g.share))} / ${fmt(q.pts)} pt`:`${fmt(q.pts)} pt`;
+  return `<article class="q" id="q-${q.id}"><div class="num">${idx+1}</div><div class="body"><div class="pts" data-pts="${q.id}">${ptsTxt}</div><div class="prompt">${q.prompt}</div>${q.figure?q.figure():''}${inner}${after}</div></article>`}
+
+function renderSection(id){
+  const k=SECTIONS.findIndex(s=>s.id===id),sec=SECTIONS[k],done=!!state.done[id];const next=SECTIONS[k+1];
+  let res='';
+  if(done){const sc=secScore(sec),mx=secMax(sec),p=sc/mx;const [c,l]=pctStatus(p);
+    res=`<div class="result"><div class="score" id="secscore">${fmt(r2(sc))}/${fmt(mx)}</div><div class="txt"><p><span class="pill ${c}">${l}</span> &nbsp;${Math.round(p*100)} % des points</p><p>${p<.8?sec.tip:'Très bien, cette notion est en place. Relis quand même les corrections des questions ratées.'}</p>${sec.qs.some(q=>q.type==='self')?'<p class="small">N’oublie pas de cocher ton auto-correction pour les questions « Rédaction » : la note se met à jour.</p>':''}</div></div>`}
+  app.innerHTML=`<a class="crumb" href="#accueil">← Toutes les parties</a>
+  <div class="sechead"><span class="small">Partie ${k+1} sur ${SECTIONS.length}</span><h1>${sec.title}</h1><div class="meta"><span>Temps conseillé : ${sec.time} min</span><span>${sec.qs.length} questions · ${fmt(secMax(sec))} points</span><span>Calculatrice autorisée</span></div></div>
+  ${res}
+  <details class="lesson" id="lesson" ${done&&secScore(sec)/secMax(sec)<.8?'open':''}><summary>Leçon : l’essentiel à savoir ${done?'':'<span class="small" style="font-weight:400">(essaie d’abord sans)</span>'}</summary><div class="lessonbody">${sec.lesson}</div></details>
+  <div class="sheet">${sec.qs.map((q,i)=>qHTML(sec,q,i,done)).join('')}</div>
+  <div class="actions" id="actions">${done?`<button class="btn" id="redo" type="button">Refaire cette partie</button>${next?`<a class="btn primary" href="#${next.id}">Partie suivante : ${next.title}</a>`:`<a class="btn primary" href="#bilan">Voir mon bilan</a>`}`
+   :`<button class="btn primary" id="validate" type="button">Valider et corriger cette partie</button><span class="warn" id="warn" hidden></span>`}</div>`;
+  bindSection(sec);
+}
+
+function bindSection(sec){
+  app.querySelectorAll('[data-q]').forEach(el=>{const h=()=>{const q=el.dataset.q,k=+el.dataset.k;if(el.type==='radio'&&!el.checked)return;(state.ans[q]=state.ans[q]||[])[k]=el.value;save()};el.addEventListener('input',h);el.addEventListener('change',h)});
+  app.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{const inp=document.getElementById(b.parentElement.dataset.for);const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;
+    inp.value=inp.value.slice(0,s)+b.dataset.ins+inp.value.slice(e);inp.focus();const p=s+b.dataset.ins.length;inp.setSelectionRange(p,p);inp.dispatchEvent(new Event('input'))}));
+  app.querySelectorAll('[data-self]').forEach(cb=>cb.addEventListener('change',()=>{const q=cb.dataset.self;(state.self[q]=state.self[q]||[])[+cb.dataset.k]=cb.checked;save();
+    const qq=sec.qs.find(x=>x.id===q);document.querySelector(`[data-pts="${q}"]`).textContent=`${fmt(r2(qq.pts*grade(qq).share))} / ${fmt(qq.pts)} pt`;
+    const s=document.getElementById('secscore');if(s)s.textContent=`${fmt(r2(secScore(sec)))}/${fmt(secMax(sec))}`;updProg()}));
+  const v=document.getElementById('validate');let armed=false;
+  if(v)v.addEventListener('click',()=>{const empty=sec.qs.filter(q=>q.type!=='self').filter(q=>{const a=state.ans[q.id]||[];const n=q.type==='num'?q.fields.length:q.type==='set'?q.ans.length:1;for(let i=0;i<n;i++)if(a[i]===undefined||String(a[i]).trim()==='')return true;return false}).length;
+    if(empty&&!armed){armed=true;const w=document.getElementById('warn');w.hidden=false;w.textContent=`Il reste ${empty} question${empty>1?'s':''} sans réponse. Clique encore une fois pour valider quand même.`;v.textContent='Valider quand même';return}
+    state.done[sec.id]=true;save();renderSection(sec.id);updProg();window.scrollTo({top:0})});
+  const r=document.getElementById('redo');
+  if(r)r.addEventListener('click',()=>{sec.qs.forEach(q=>{delete state.ans[q.id];delete state.self[q.id]});delete state.done[sec.id];save();renderSection(sec.id);updProg();window.scrollTo({top:0})});
+}
+
+function renderBilan(){
+  const done=SECTIONS.filter(s=>state.done[s.id]);
+  const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
+  const note=mx?Math.round(tot/mx*20*2)/2:null;
+  const rows=SECTIONS.map((s,k)=>{if(!state.done[s.id])return `<div class="barrow"><span class="nm">${k+1}. ${s.title}</span><div class="bar"><i style="width:0"></i></div><span class="pill todo">Pas encore fait</span><div class="links"><a href="#${s.id}">Faire cette partie</a></div></div>`;
+    const p=secScore(s)/secMax(s);const [c,l]=pctStatus(p);const col=c==='ok'?'var(--green)':c==='mid'?'var(--amber)':'var(--red)';
+    return `<div class="barrow"><span class="nm">${k+1}. ${s.title}</span><div class="bar" role="img" aria-label="${Math.round(p*100)} %"><i style="width:${Math.max(3,p*100)}%;background:${col}"></i></div><span class="pill ${c}">${l} · ${Math.round(p*100)} %</span>${p<.8?`<p class="tip">${s.tip}</p>`:''}<div class="links"><a href="#${s.id}">Revoir la leçon et les corrections</a></div></div>`}).join('');
+  const weak=done.filter(s=>secScore(s)/secMax(s)<.55);
+  app.innerHTML=`<a class="crumb" href="#accueil">← Toutes les parties</a>
+  <div class="sechead"><h1>Mon bilan</h1><p class="lead">${done.length===SECTIONS.length?'Toutes les parties sont faites.':done.length?`${done.length} partie${done.length>1?'s':''} sur ${SECTIONS.length} faite${done.length>1?'s':''}. La note est calculée sur ce que tu as déjà fait.`:'Tu n’as encore validé aucune partie.'}</p></div>
+  ${mx?`<div class="bigscore"><div class="score">${fmt(note)}/20</div><div><p style="margin:0 0 6px"><b>${fmt(r2(tot))} points sur ${fmt(mx)}</b></p><p style="margin:0" class="small">${note>=16?'Excellent travail, tu es prêt pour lundi.':note>=12?'C’est solide. Revois les notions en orange et en rouge ce week-end.':'Il reste du travail : reprends les leçons des notions en rouge, puis refais ces parties.'}</p></div></div>`:''}
+  ${weak.length?`<div class="panel" style="margin-bottom:16px"><h3>À revoir en priorité</h3><ul>${weak.map(s=>`<li><a href="#${s.id}">${s.title}</a> : ${s.tip}</li>`).join('')}</ul></div>`:''}
+  <div class="bars">${rows}</div>
+  <div class="actions">${mx?'<button class="btn primary" id="copy" type="button">Copier le bilan pour l’envoyer</button>':''}<a class="btn" href="#accueil">Retour aux parties</a><button class="btn ghost" id="reset" type="button">Tout effacer</button><span class="warn" id="msg" hidden></span></div>`;
+  const c=document.getElementById('copy');
+  if(c)c.addEventListener('click',()=>{const txt=`Bilan révisions DS maths 3e : ${fmt(note)}/20 (${done.length}/${SECTIONS.length} parties)\n`+SECTIONS.map(s=>state.done[s.id]?`- ${s.title} : ${fmt(r2(secScore(s)))}/${fmt(secMax(s))} pts (${Math.round(secScore(s)/secMax(s)*100)} %) ${pctStatus(secScore(s)/secMax(s))[1]}`:`- ${s.title} : pas fait`).join('\n');
+    const m=document.getElementById('msg');const ok=()=>{m.hidden=false;m.style.color='var(--green)';m.textContent='Bilan copié.'};
+    const fb=()=>{m.hidden=false;m.style.color='var(--ink)';m.innerHTML=`<textarea readonly style="min-height:160px">${esc(txt)}</textarea>`;const t=m.querySelector('textarea');t.focus();t.select()};
+    try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}});
+  let armed=false;const r=document.getElementById('reset');
+  r.addEventListener('click',()=>{if(!armed){armed=true;r.textContent='Confirmer : tout effacer';const m=document.getElementById('msg');m.hidden=false;m.style.color='var(--red)';m.textContent='Toutes tes réponses seront effacées.';return}
+    state={ans:{},self:{},done:{}};save();updProg();renderBilan()});
+}
+
+function route(){const h=location.hash.slice(1);
+  if(h==='bilan')renderBilan();else if(SECTIONS.some(s=>s.id===h))renderSection(h);else renderHome();
+  updProg();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+</script>
