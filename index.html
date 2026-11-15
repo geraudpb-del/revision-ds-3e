@@ -635,6 +635,27 @@ function bindSection(sec){
   if(r)r.addEventListener('click',()=>{sec.qs.forEach(q=>{delete state.ans[q.id];delete state.self[q.id]});delete state.done[sec.id];save();renderSection(sec.id);updProg();window.scrollTo({top:0})});
 }
 
+/* export détaillé de toutes les réponses, pour analyse par un adulte ou par Claude */
+function plain(h){return String(h??'').replace(/<figure[\s\S]*?<\/figure>/g,' [figure] ').replace(/<span class="fr"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/g,(_,a,b)=>{const w=s=>/^[\w,.⁰-⁹⁻]+$/.test(s.trim())?s.trim():'('+s.trim()+')';return w(a)+'/'+w(b)})
+  .replace(/<br\s*\/?>|<\/p>|<\/li>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
+function exportDetail(){
+  const L=[`EXPORT DÉTAILLÉ — Révisions DS maths 3e — ${new Date().toLocaleString('fr-FR')}`];
+  const done=SECTIONS.filter(s=>state.done[s.id]);const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
+  L.push(mx?`Note : ${fmt(Math.round(tot/mx*40)/2)}/20 sur ${done.length}/${SECTIONS.length} parties validées`:'Aucune partie validée');
+  SECTIONS.forEach(sec=>{const isDone=!!state.done[sec.id];const any=sec.qs.some(q=>(state.ans[q.id]||[]).some(v=>v!==undefined&&v!==''));
+    L.push('',`=== ${sec.title} — ${isDone?`validée : ${fmt(r2(secScore(sec)))}/${fmt(secMax(sec))} pts (${Math.round(secScore(sec)/secMax(sec)*100)} %)`:any?'commencée, pas encore validée':'pas faite'} ===`);
+    if(!isDone&&!any)return;
+    sec.qs.forEach((q,i)=>{const a=state.ans[q.id]||[];const g=grade(q);const rep=v=>v===undefined||v===''?'(vide)':String(v);let r='',e='';
+      if(q.type==='qcm'){r=a[0]===undefined||a[0]===''?'(vide)':plain(q.opts[+a[0]]);e=plain(q.opts[q.ok])}
+      else if(q.type==='num'){r=q.fields.map((f,k)=>`${f.label||''} ${rep(a[k])}`).join(' ; ');e=q.fields.map(f=>`${f.label||''} ${f.show??fmt(f.ans)}`).join(' ; ')}
+      else if(q.type==='set'){r=q.ans.map((_,k)=>rep(a[k])).join(' ; ');e=plain(q.show)}
+      else if(q.type==='frac'){r=rep(a[0]);e=q.ans[1]===1?fmt(q.ans[0]):fmt(q.ans[0])+'/'+q.ans[1]}
+      else if(q.type==='expr'){r=rep(a[0]);e=plain(q.show)}
+      else if(q.type==='self'){const c=state.self[q.id]||[];r=(a[0]?`brouillon : « ${a[0]} » ; `:'')+'auto-évaluation : '+q.rubric.map((x,k)=>`[${c[k]?'x':' '}] ${plain(x)}`).join(' | ');e='rédaction sur papier'}
+      L.push(`Q${i+1} [${q.id}] (${fmt(q.pts)} pt) ${plain(q.prompt).slice(0,260)}`,
+        `   Réponse : ${r}`,`   Attendu : ${e}`,`   ${isDone?`Points : ${fmt(r2(q.pts*g.share))}/${fmt(q.pts)}${g.msg?' — '+g.msg:''}`:'(partie non validée)'}`)})});
+  return L.join('\n')}
+
 function renderBilan(){
   const done=SECTIONS.filter(s=>state.done[s.id]);
   const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
@@ -648,12 +669,15 @@ function renderBilan(){
   ${mx?`<div class="bigscore"><div class="score">${fmt(note)}/20</div><div><p style="margin:0 0 6px"><b>${fmt(r2(tot))} points sur ${fmt(mx)}</b></p><p style="margin:0" class="small">${note>=16?'Excellent travail, tu es prêt pour lundi.':note>=12?'C’est solide. Revois les notions en orange et en rouge ce week-end.':'Il reste du travail : reprends les leçons des notions en rouge, puis refais ces parties.'}</p></div></div>`:''}
   ${weak.length?`<div class="panel" style="margin-bottom:16px"><h3>À revoir en priorité</h3><ul>${weak.map(s=>`<li><a href="#${s.id}">${s.title}</a> : ${s.tip}</li>`).join('')}</ul></div>`:''}
   <div class="bars">${rows}</div>
-  <div class="actions">${mx?'<button class="btn primary" id="copy" type="button">Copier le bilan pour l’envoyer</button>':''}<a class="btn" href="#accueil">Retour aux parties</a><button class="btn ghost" id="reset" type="button">Tout effacer</button><span class="warn" id="msg" hidden></span></div>`;
+  <div class="actions">${mx?'<button class="btn primary" id="copy" type="button">Copier le bilan pour l’envoyer</button>':''}<button class="btn" id="copyall" type="button">Copier toutes mes réponses (analyse détaillée)</button><a class="btn" href="#accueil">Retour aux parties</a><button class="btn ghost" id="reset" type="button">Tout effacer</button><span class="warn" id="msg" hidden></span></div>`;
   const c=document.getElementById('copy');
   if(c)c.addEventListener('click',()=>{const txt=`Bilan révisions DS maths 3e : ${fmt(note)}/20 (${done.length}/${SECTIONS.length} parties)\n`+SECTIONS.map(s=>state.done[s.id]?`- ${s.title} : ${fmt(r2(secScore(s)))}/${fmt(secMax(s))} pts (${Math.round(secScore(s)/secMax(s)*100)} %) ${pctStatus(secScore(s)/secMax(s))[1]}`:`- ${s.title} : pas fait`).join('\n');
     const m=document.getElementById('msg');const ok=()=>{m.hidden=false;m.style.color='var(--green)';m.textContent='Bilan copié.'};
     const fb=()=>{m.hidden=false;m.style.color='var(--ink)';m.innerHTML=`<textarea readonly style="min-height:160px">${esc(txt)}</textarea>`;const t=m.querySelector('textarea');t.focus();t.select()};
     try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}});
+  document.getElementById('copyall').addEventListener('click',()=>{const txt=exportDetail();const m=document.getElementById('msg');
+    const show=ok=>{m.hidden=false;m.style.color=ok?'var(--green)':'var(--ink)';m.innerHTML=(ok?'Toutes les réponses sont copiées : colle-les dans un message.':'Sélectionne tout le texte ci-dessous et copie-le :')+`<textarea readonly style="min-height:200px;margin-top:8px">${esc(txt)}</textarea>`;if(!ok){const t=m.querySelector('textarea');t.focus();t.select()}};
+    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}});
   let armed=false;const r=document.getElementById('reset');
   r.addEventListener('click',()=>{if(!armed){armed=true;r.textContent='Confirmer : tout effacer';const m=document.getElementById('msg');m.hidden=false;m.style.color='var(--red)';m.textContent='Toutes tes réponses seront effacées.';return}
     state={ans:{},self:{},done:{}};save();updProg();renderBilan()});
