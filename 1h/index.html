@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Révision ciblée 1 h</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout : une "copie double" sur papier à petits carreaux — marge rouge, numéros d'exercice dans la marge, corrections au stylo rouge. */
+:root{
+  --paper:#f6f8fc; --grid:#e3e8f2; --card:#ffffff; --ink:#1b2232; --muted:#5a6479; --rule:#d5dbe7;
+  --blue:#2443c4; --blue-soft:#e8edff; --red:#c8352b; --red-soft:#fdeceb;
+  --green:#1d7f47; --green-soft:#e3f5ea; --amber:#a86a0c; --amber-soft:#fbf1df;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-hand:"Caveat", "Segoe Print", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11151d; --grid:#1b2130; --card:#181e2a; --ink:#e6e9f1; --muted:#9aa3b7; --rule:#2b3344;
+  --blue:#93a6ff; --blue-soft:#1f2747; --red:#ff7f72; --red-soft:#3a1f1f;
+  --green:#62d498; --green-soft:#16301f; --amber:#f2b552; --amber-soft:#33270f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151d; --grid:#1b2130; --card:#181e2a; --ink:#e6e9f1; --muted:#9aa3b7; --rule:#2b3344;
+  --blue:#93a6ff; --blue-soft:#1f2747; --red:#ff7f72; --red-soft:#3a1f1f;
+  --green:#62d498; --green-soft:#16301f; --amber:#f2b552; --amber-soft:#33270f; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand span{color:var(--red)}
+.prog{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:6px}
+.btn{border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+
+main{padding-block:24px 64px}
+
+/* home */
+.hero{display:grid;gap:10px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;font-family:var(--f-hand);color:var(--red);font-size:1.15em;font-weight:700}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.twocol>*{min-width:0}
+.panel h3{font-size:16px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:3px 0}
+.hand{font-family:var(--f-hand);font-size:1.35em;line-height:1;color:var(--red);font-weight:700}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--blue)}
+.tile .n{grid-row:span 3;font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--blue);line-height:1;min-width:1.2em}
+.tile .t{font-weight:700;font-size:17px}
+.tile .d{font-size:14px;color:var(--muted)}
+.tile .s{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:4px;gap:8px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.mid{background:var(--amber-soft);color:var(--amber)}
+.pill.ko{background:var(--red-soft);color:var(--red)}
+.pill.todo{background:var(--grid);color:var(--muted)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.section-title h2{font-size:22px}
+.small{font-size:14px;color:var(--muted)}
+
+/* section page */
+.crumb{font-size:14px;margin-bottom:10px;display:inline-block}
+.sechead{display:grid;gap:6px;margin-bottom:16px}
+.sechead h1{font-size:clamp(26px,5vw,36px);font-weight:800}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+details.lesson{background:var(--card);border:1.5px solid var(--blue);border-radius:10px;margin-bottom:18px}
+details.lesson>summary{cursor:pointer;padding:12px 18px;font-weight:700;color:var(--blue);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.lesson>summary::-webkit-details-marker{display:none}
+details.lesson>summary::after{content:"Ouvrir";font-weight:400;font-size:14px;color:var(--muted)}
+details.lesson[open]>summary::after{content:"Fermer"}
+.lessonbody{padding:0 18px 16px;display:grid;gap:12px}
+.lessonbody p{margin:0}
+.rule{background:var(--blue-soft);border-radius:8px;padding:10px 14px}
+.rule b:first-child{display:block;font-family:var(--f-display);margin-bottom:2px}
+.trap{background:var(--red-soft);border-radius:8px;padding:10px 14px}
+.trap .hand{display:block;font-size:1.4em;margin-bottom:2px}
+.ex{border-left:2px dashed var(--rule);padding-left:12px}
+
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:46px;border-left:1.5px solid var(--red);opacity:.55}
+.sheet::after{content:"";position:absolute;top:0;bottom:0;left:50px;border-left:1.5px solid var(--red);opacity:.35}
+.q{display:grid;grid-template-columns:46px 1fr;gap:0 16px;padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:0}
+.q .num{font-family:var(--f-display);font-weight:800;color:var(--blue);text-align:center;font-size:18px;padding-top:1px}
+.q .body{min-width:0;display:grid;gap:10px}
+.q .pts{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q .prompt p{margin:0 0 6px}
+.q .prompt p:last-child{margin:0}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.field{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field .pre{font-weight:700}
+.field input{font:inherit;font-variant-numeric:tabular-nums;width:9em;max-width:100%;padding:6px 10px;border:1.5px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--blue);font-weight:700}
+.field input.wide{width:min(22em,70vw)}
+.field input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+.field input:disabled{opacity:1}
+.field.good input{border-color:var(--green);background:var(--green-soft)}
+.field.half input{border-color:var(--amber);background:var(--amber-soft)}
+.field.bad input{border-color:var(--red);background:var(--red-soft);text-decoration:line-through;text-decoration-color:var(--red)}
+.mark{font-family:var(--f-hand);font-size:24px;line-height:1;font-weight:700}
+.mark.good{color:var(--green)} .mark.bad,.mark.half{color:var(--red)}
+.expected{font-size:15px;color:var(--red)}
+.keys{display:flex;gap:6px;flex-wrap:wrap}
+.keys button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:15px;min-width:36px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1.5px solid var(--rule);border-radius:8px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.opt.good{border-color:var(--green)!important;background:var(--green-soft)!important}
+.opt.bad{border-color:var(--red)!important;background:var(--red-soft)!important}
+textarea{font:inherit;width:100%;min-height:90px;padding:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--blue)}
+.note{font-size:15px;color:var(--amber);font-weight:700}
+.corr{border-top:1.5px dashed var(--red);padding-top:10px;display:grid;gap:6px}
+.corr .hand{font-size:1.5em}
+.corr p{margin:0}
+.rubric{display:grid;gap:6px;background:var(--amber-soft);border-radius:8px;padding:10px 12px}
+.rubric label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.rubric input{margin-top:5px;accent-color:var(--green);width:18px;height:18px}
+.rubric .small{color:var(--amber);font-weight:700}
+figure{margin:0;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto}
+.fig-line{stroke:var(--ink);stroke-width:2;fill:none}
+.fig-par{stroke:var(--blue);stroke-width:2.5;fill:none}
+.fig-lbl{fill:var(--ink);font:700 16px var(--f-body)}
+.fig-val{fill:var(--red);font:700 14px var(--f-body)}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--muted);stroke-width:1.5}
+.gt{fill:var(--muted);font:12px var(--f-body)}
+.curve{stroke:var(--blue);stroke-width:2.5;fill:none}
+.prog-tbl{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prog-tbl td,.prog-tbl th{border:1px solid var(--rule);padding:4px 12px;text-align:center}
+.prog-tbl th{background:var(--grid)}
+.tblwrap{overflow-x:auto}
+.box{border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;display:inline-block}
+.box div{margin:1px 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.warn{color:var(--red);font-weight:700;font-size:15px}
+.result{display:flex;gap:18px;align-items:center;background:var(--card);border:1.5px solid var(--red);border-radius:10px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.score{font-family:var(--f-hand);color:var(--red);font-weight:700;font-size:44px;line-height:1;border:2.5px solid var(--red);border-radius:50%;padding:12px 16px;transform:rotate(-4deg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result .txt{min-width:0;flex:1 1 220px}
+.result .txt p{margin:2px 0}
+
+/* bilan */
+.bigscore{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.bigscore .score{font-size:64px;padding:18px 24px}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.barrow .nm{font-weight:700}
+.bar{height:12px;background:var(--grid);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px}
+.barrow .links{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.barrow .tip{grid-column:1/-1;font-size:15px;color:var(--muted);margin:0}
+@media (max-width:640px){
+  .twocol{grid-template-columns:1fr}
+  .barrow{grid-template-columns:1fr auto}
+  .barrow .bar{grid-column:1/-1;grid-row:2}
+  .q{grid-template-columns:34px 1fr;gap:0 12px;padding-right:12px}
+  .sheet::before{left:34px}.sheet::after{left:38px}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:no-preference){.tile,.btn{transition:border-color .15s, filter .15s}}
+
+/* diagnostic + entraînement */
+.diag{display:grid;gap:8px}
+.diag-h{margin:18px 0 4px;font-family:var(--f-head);font-size:17px}
+.skrow{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;display:grid;gap:6px}
+.sk-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.sk-n{font-weight:700}
+.sk-q{display:flex;gap:4px;flex-wrap:wrap}
+.qd{font-size:13px;border-radius:5px;padding:1px 6px;border:1px solid var(--rule)}
+.qd.g{color:var(--green);background:var(--green-soft);border-color:transparent}.qd.h{color:var(--amber);background:var(--amber-soft);border-color:transparent}.qd.b{color:var(--red);background:var(--red-soft);border-color:transparent}
+.sk-why{margin:0;padding-left:20px;font-size:15px;color:var(--ink)}
+.sk-why li{margin:2px 0}
+.sk-act{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;align-items:center}
+.diag-err{margin-bottom:14px}
+.diag-err details{border-top:1px solid var(--rule);padding:8px 0}
+.diag-err summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.diag-err ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.tres{font-weight:700;font-size:18px;margin:4px 0}.tres.ok{color:var(--green)}.tres.ko{color:var(--red)}
+.pgm{border:1.5px solid var(--rule);border-radius:8px;padding:6px 12px;display:inline-block}.pgm p{margin:2px 0}
+.nav{flex-wrap:wrap}
+.sendbox{border:2px solid var(--green);margin:0 0 16px}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil">Révision ciblée <span>· 1 h</span></a>
+  <span class="prog" id="prog"></span>
+  <nav class="nav"><a class="btn ghost" href="#accueil">Parties</a><a class="btn" href="#bilan">Bilan</a><a class="btn" href="#entrainement">S’entraîner</a></nav>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+/* ---------- helpers d'affichage ---------- */
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>{let s=(Math.round(v*1e6)/1e6).toString();return s.replace('.',',').replace('-','−')};
+
+/* ---------- figures ---------- */
+function figThalesEmb(){return `<figure><svg viewBox="0 0 340 230" width="340" role="img" aria-label="Triangle ABC avec M sur [AB], N sur [AC], (MN) parallèle à (BC)">
+<polygon points="60,22 20,205 310,205" class="fig-line"/>
+<line x1="44" y1="95" x2="160" y2="95" class="fig-par"/>
+<line x1="20" y1="205" x2="310" y2="205" class="fig-par"/>
+<text x="54" y="16" class="fig-lbl">A</text><text x="4" y="222" class="fig-lbl">B</text><text x="314" y="222" class="fig-lbl">C</text>
+<text x="24" y="99" class="fig-lbl">M</text><text x="166" y="99" class="fig-lbl">N</text>
+</svg></figure>`}
+function figThalesPap(){return `<figure><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Configuration papillon : droites (AC) et (BD) sécantes en O, (AB) parallèle à (CD)">
+<line x1="100" y1="60" x2="300" y2="210" class="fig-line"/>
+<line x1="110" y1="170" x2="285" y2="45" class="fig-line"/>
+<line x1="100" y1="60" x2="110" y2="170" class="fig-par"/>
+<line x1="300" y1="210" x2="285" y2="45" class="fig-par"/>
+<text x="84" y="56" class="fig-lbl">A</text><text x="92" y="186" class="fig-lbl">B</text>
+<text x="306" y="222" class="fig-lbl">C</text><text x="290" y="40" class="fig-lbl">D</text>
+<text x="176" y="146" class="fig-lbl">O</text>
+</svg></figure>`}
+function graph(f,o){const u=30,p=26,W=(o.xmax-o.xmin)*u+p*2,H=(o.ymax-o.ymin)*u+p*2;
+  const X=x=>p+(x-o.xmin)*u,Y=y=>p+(o.ymax-y)*u;let g='';
+  for(let x=o.xmin;x<=o.xmax;x++)g+=`<line x1="${X(x)}" y1="${Y(o.ymin)}" x2="${X(x)}" y2="${Y(o.ymax)}" class="gl"/>`;
+  for(let y=o.ymin;y<=o.ymax;y++)g+=`<line x1="${X(o.xmin)}" y1="${Y(y)}" x2="${X(o.xmax)}" y2="${Y(y)}" class="gl"/>`;
+  g+=`<line x1="${X(o.xmin)}" y1="${Y(0)}" x2="${X(o.xmax)}" y2="${Y(0)}" class="ax"/><line x1="${X(0)}" y1="${Y(o.ymin)}" x2="${X(0)}" y2="${Y(o.ymax)}" class="ax"/>`;
+  for(let x=o.xmin;x<=o.xmax;x++)if(x)g+=`<text x="${X(x)}" y="${Y(0)+15}" text-anchor="middle" class="gt">${String(x).replace('-','−')}</text>`;
+  for(let y=o.ymin;y<=o.ymax;y++)if(y)g+=`<text x="${X(0)-6}" y="${Y(y)+4}" text-anchor="end" class="gt">${String(y).replace('-','−')}</text>`;
+  g+=`<text x="${X(0)-6}" y="${Y(0)+15}" text-anchor="end" class="gt">0</text>`;
+  let d='';for(let x=o.dom[0];x<=o.dom[1]+1e-9;x+=0.05){d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}
+  g+=`<path d="${d}" class="curve"/><text x="${X(o.dom[1])-4}" y="${Y(f(o.dom[1]))-6}" text-anchor="end" class="fig-lbl" style="fill:var(--blue)">𝒞f</text>`;
+  return `<figure><svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Courbe de la fonction f">${g}</svg></figure>`}
+
+/* ---------- contenu ---------- */
+const SECTIONS=[
+{id:'eqfrac',title:'Équations avec des fractions',time:12,short:'Ta plus grosse perte au test (0/3 pts)',
+tip:'Multiplie TOUS les termes par le même nombre, garde les parenthèses, puis vérifie en remplaçant x par ta solution.',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>Pour ${fr('x − 1',3)} − ${fr('x + 2',4)} = ${fr(1,6)}, tu as trouvé x = 0 et la rédaction n’était pas faite. Vérifions : avec x = 0, on obtient ${fr('−1',3)} − ${fr(2,4)} = ${fr('−5',6)}, pas ${fr(1,6)}. La bonne réponse était x = 12.</div>
+<div class="rule"><b>Méthode en 5 étapes</b>
+1. On multiplie <b>chaque terme</b> par le dénominateur commun (ici 12), y compris celui de droite.<br>
+2. On garde des <b>parenthèses</b> autour de chaque numérateur : 4(x − 1) − 3(x + 2) = 2.<br>
+3. On développe, en faisant attention au moins : −3(x + 2) = −3x − 6.<br>
+4. On isole x : 4x − 4 − 3x − 6 = 2, puis x − 10 = 2, donc x = 12.<br>
+5. On conclut par une phrase : « La solution de l’équation est 12. »</div>
+<div class="rule"><b>Vérifier, ça prend 30 secondes</b>On remplace x par sa valeur dans l’équation de départ (la calculatrice fait le calcul). Si on ne retombe pas sur le même nombre des deux côtés, il y a une erreur.</div>`,
+qs:[
+{id:'h1',type:'qcm',pts:1,prompt:`<p>Pour résoudre ${fr('x − 1',3)} − ${fr('x + 2',4)} = ${fr(1,6)}, on multiplie tout par 12. On obtient :</p>`,
+ opts:['4(x − 1) − 3(x + 2) = 2','4(x − 1) − 3x + 2 = 2','(x − 1) − (x + 2) = 1','4x − 1 − 3x + 2 = 2'],ok:0,
+ why:{1:['signe','Il faut garder la parenthèse : −3(x + 2) = −3x − 6, le moins multiplie les deux termes.'],2:['methode','Il faut multiplier chaque fraction par 12 : 12 × (x − 1)/3 = 4(x − 1).'],3:['methode','4 multiplie tout le numérateur : 4(x − 1) = 4x − 4, pas 4x − 1.']},
+ sol:`<p>12 × ${fr('x − 1',3)} = 4(x − 1) ; 12 × ${fr('x + 2',4)} = 3(x + 2) ; 12 × ${fr(1,6)} = 2.</p><p>Donc <b>4(x − 1) − 3(x + 2) = 2</b>, avec les parenthèses.</p>`},
+{id:'h2',type:'num',pts:1.5,prompt:`<p>Résous : ${fr('x + 1',2)} − ${fr('x − 3',5)} = 2</p>`,fields:[{label:'x =',ans:3}],
+ traps:[{v:7,cat:'signe',why:'−2(x − 3) = −2x + 6 : le moins change le signe des deux termes.'}],
+ sol:`<p>On multiplie tout par 10 : 5(x + 1) − 2(x − 3) = 20</p><p>5x + 5 − 2x + 6 = 20</p><p>3x + 11 = 20, donc 3x = 9 et x = 3.</p><p><b>La solution de l’équation est 3.</b> Vérification : ${fr(4,2)} − ${fr(0,5)} = 2. ✓</p>`},
+{id:'h3',type:'num',pts:1.5,prompt:`<p>Résous : ${fr('x',3)} + ${fr('x − 2',4)} = 3</p>`,fields:[{label:'x =',ans:6}],
+ traps:[{v:38/7,cat:'methode',why:'3(x − 2) = 3x − 6 : on multiplie tout le numérateur.'},{v:9/7,cat:'methode',why:'Le 3 de droite doit aussi être multiplié par 12 : 3 × 12 = 36.'}],
+ sol:`<p>On multiplie tout par 12 : 4x + 3(x − 2) = 36</p><p>4x + 3x − 6 = 36</p><p>7x = 42, donc x = 6.</p><p><b>La solution de l’équation est 6.</b></p>`},
+{id:'h4',type:'num',pts:1.5,prompt:`<p>Résous : ${fr('2x − 1',3)} − ${fr('x + 4',2)} = ${fr(1,6)}</p>`,fields:[{label:'x =',ans:15}],
+ traps:[{v:-9,cat:'signe',why:'−3(x + 4) = −3x − 12 : n’oublie pas le moins sur le 4.'}],
+ sol:`<p>On multiplie tout par 6 : 2(2x − 1) − 3(x + 4) = 1</p><p>4x − 2 − 3x − 12 = 1</p><p>x − 14 = 1, donc x = 15.</p><p><b>La solution de l’équation est 15.</b></p>`},
+{id:'h5',type:'self',pts:2,prompt:`<p><b>Rédaction sur ta feuille</b>, comme au DS : résous ${fr('x − 3',4)} − ${fr('x − 5',6)} = 1. Rédige toutes les étapes, puis valide la partie et coche honnêtement ce que tu as fait.</p>`,
+ rubric:['J’ai multiplié TOUS les termes par 12, y compris le 1 de droite','J’ai écrit 3(x − 3) − 2(x − 5) = 12, avec les parenthèses','J’ai développé −2(x − 5) = −2x + 10 sans erreur de signe','J’ai trouvé x = 11','J’ai écrit la phrase « La solution de l’équation est 11 »'],
+ sol:`<p>${fr('x − 3',4)} − ${fr('x − 5',6)} = 1</p><p>3(x − 3) − 2(x − 5) = 12</p><p>3x − 9 − 2x + 10 = 12</p><p>x + 1 = 12</p><p>x = 11</p><p><b>La solution de l’équation est 11.</b></p>`}]},
+
+{id:'signes',title:'Les signes',time:10,short:'4 erreurs au test : −×−, (−1)², soustraire un négatif',
+tip:'Avant chaque calcul avec un moins, écris le signe à part : « moins par moins = plus ».',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• −2x(3 − 5x) − (4x − 1) : tu as écrit −10x² au lieu de <b>+10x²</b>, car −2x × (−5x) = +10x².<br>
+• Programme en partant de −1 : tu as trouvé 10 au lieu de 8. (−1 − 2)² − (−1)² = 9 − 1 = 8 : on soustrait (−1)², qui vaut +1.<br>
+• (10⁵ × 10⁻⁸) ÷ 10⁻² : tu as trouvé n = −5 au lieu de −1. Diviser par 10⁻², c’est soustraire −2, donc ajouter 2 : 5 − 8 + 2 = −1.<br>
+• (2x − 6)(5x + 4) = 0 : tu as écrit 0,8 au lieu de <b>−0,8</b>. 5x + 4 = 0 donne 5x = −4, donc x = −0,8.</div>
+<div class="rule"><b>Les 4 règles</b>
+• Moins par moins = plus : −3 × (−4) = +12.<br>
+• Un carré est toujours positif : (−3)² = 9. Mais −3² = −9 (seul le 3 est au carré).<br>
+• Soustraire un négatif = ajouter : 5 − (−2) = 7.<br>
+• Quand un nombre change de côté du =, il change de signe : 5x + 4 = 0 → 5x = −4.</div>`,
+qs:[
+{id:'n1',type:'expr',mode:'dev',pts:1,label:'A =',ans:'12x^2-6x',show:'12x² − 6x',prompt:`<p>Développe et réduis : A = −3x(2 − 4x)</p>`,
+ traps:[{e:'-12x^2-6x',cat:'signe',why:'−3x × (−4x) = +12x² : moins par moins donne plus (c’était déjà l’erreur de ton DS n°1).'},{e:'-12x^2+6x',cat:'signe',why:'−3x × 2 = −6x et −3x × (−4x) = +12x².'}],
+ sol:`<p>−3x × 2 = −6x et −3x × (−4x) = +12x².</p><p>A = <b>12x² − 6x</b></p>`},
+{id:'n2',type:'expr',mode:'dev',pts:1.5,label:'B =',ans:'-2x^2+x+4',show:'−2x² + x + 4',prompt:`<p>Développe et réduis : B = −2x(x − 3) − (5x − 4)</p>`,
+ traps:[{e:'-2x^2+x-4',cat:'signe',why:'−(5x − 4) = −5x + 4 : le moins change le signe des DEUX termes.'},{e:'-2x^2-11x+4',cat:'signe',why:'−2x × (−3) = +6x.'},{e:'2x^2+x+4',cat:'signe',why:'−2x × x = −2x².'}],
+ sol:`<p>−2x(x − 3) = −2x² + 6x ; −(5x − 4) = −5x + 4.</p><p>B = −2x² + 6x − 5x + 4 = <b>−2x² + x + 4</b></p>`},
+{id:'n3',type:'num',pts:1,prompt:`<p>Calcule :</p>`,fields:[{label:'A = (−4)² − (−3)² =',ans:7},{label:'B = 5 − (−3)² =',ans:-4},{label:'C = −2 × (−3)² =',ans:-18}],
+ traps:[{k:0,v:25,cat:'signe',why:'(−3)² = +9, et on le SOUSTRAIT : 16 − 9 = 7.'},{k:1,v:14,cat:'signe',why:'(−3)² = 9, donc 5 − 9 = −4.'},{k:2,v:18,cat:'signe',why:'(−3)² = 9, puis −2 × 9 = −18.'},{k:2,v:36,cat:'carre',why:'On calcule d’abord le carré : (−3)² = 9, puis −2 × 9.'}],
+ sol:`<p>A = 16 − 9 = <b>7</b> ; B = 5 − 9 = <b>−4</b> ; C = −2 × 9 = <b>−18</b>.</p>`},
+{id:'n4',type:'num',pts:1,prompt:`<p>Programme : « Choisir un nombre. Lui soustraire 2. Élever au carré. Soustraire le carré du nombre de départ. » Quel résultat en partant de −3 ?</p>`,fields:[{label:'',ans:16}],
+ traps:[{v:34,cat:'signe',why:'(−3)² = 9, et on le soustrait : 25 − 9 = 16 (même erreur qu’au test avec −1).'},{v:25,cat:'etape',why:'Il manque la dernière étape : soustraire (−3)² = 9.'}],
+ sol:`<p>−3 → −3 − 2 = −5 → (−5)² = 25 → 25 − (−3)² = 25 − 9 = <b>16</b>.</p>`},
+{id:'n5',type:'num',pts:1,prompt:`<p>Écris sous la forme 10ⁿ : ${fr('10³ × 10⁻⁶','10⁻⁴')}</p>`,fields:[{label:'n =',ans:1}],
+ traps:[{v:-7,cat:'signe',why:'Diviser par 10⁻⁴, c’est soustraire −4, donc AJOUTER 4 : 3 − 6 + 4 = 1.'}],
+ sol:`<p>En haut : 10³ × 10⁻⁶ = 10⁻³. Puis 10⁻³ ÷ 10⁻⁴ = 10<sup>−3 − (−4)</sup> = 10<sup>−3 + 4</sup> = <b>10¹</b>, donc n = 1.</p>`},
+{id:'n6',type:'num',pts:1,prompt:`<p>Écris sous la forme 10ⁿ : ${fr('10⁻² × 10⁵','10⁻³')}</p>`,fields:[{label:'n =',ans:6}],
+ traps:[{v:0,cat:'signe',why:'−2 + 5 − (−3) = −2 + 5 + 3 = 6.'}],
+ sol:`<p>−2 + 5 − (−3) = −2 + 5 + 3 = <b>6</b>.</p>`},
+{id:'n7',type:'set',pts:1,ans:[3,-1.5],labels:['x =','ou x ='],show:'3 et −1,5',prompt:`<p>Résous : (3x − 9)(4x + 6) = 0</p>`,
+ sol:`<p>3x − 9 = 0 → 3x = 9 → x = 3 &nbsp; ou &nbsp; 4x + 6 = 0 → 4x = −6 → x = −1,5.</p><p>Les solutions sont <b>3 et −1,5</b>.</p>`},
+{id:'n8',type:'set',pts:1,ans:[-2.5,7],labels:['x =','ou x ='],show:'−2,5 et 7',prompt:`<p>Résous : (2x + 5)(x − 7) = 0</p>`,
+ sol:`<p>2x + 5 = 0 → 2x = −5 → x = −2,5 &nbsp; ou &nbsp; x − 7 = 0 → x = 7.</p><p>Les solutions sont <b>−2,5 et 7</b>.</p>`}]},
+
+{id:'carres',title:'Carrés et identités remarquables',time:8,short:'(5x − 3)² et (4x)² ratés au test',
+tip:'Écris toujours les 3 morceaux : a², puis 2 × a × b, puis b².',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• (5x − 3)² : tu as écrit 25x² + 15x − 9. La bonne réponse est <b>25x² − 30x + 9</b> : le double produit est 2 × 5x × 3 = 30x (avec un moins), et (−3)² = +9.<br>
+• (4x)² : tu as répondu 8x². Mettre au carré, c’est multiplier par lui-même : 4x × 4x = <b>16x²</b>. (Même erreur que (8x)² = 8x² dans ton cahier.)</div>
+<div class="rule"><b>Les 3 identités</b>(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>(a + b)(a − b) = a² − b²</div>
+<div class="rule"><b>Méthode pour (5x − 3)²</b>a = 5x et b = 3.<br>a² = (5x)² = 25x² · 2ab = 2 × 5x × 3 = 30x · b² = 3² = 9<br>Donc (5x − 3)² = 25x² − 30x + 9. Le dernier terme est <b>toujours positif</b>.</div>`,
+qs:[
+{id:'i1',type:'qcm',pts:.5,prompt:`<p>(3x)² est égal à :</p>`,opts:['6x²','3x²','9x²','9x'],ok:2,
+ why:{0:['carre','Mettre au carré n’est pas multiplier par 2 : 3x × 3x = 9x².'],1:['carre','Le 3 aussi est au carré : (3x)² = 9x².'],3:['carre','x aussi est au carré : 3x × 3x = 9x².']},sol:'<p>(3x)² = 3x × 3x = <b>9x²</b>.</p>'},
+{id:'i2',type:'num',pts:1,prompt:`<p>Complète (donne le nombre devant x²) :</p>`,fields:[{label:'(7x)² = … x² :',ans:49},{label:'(−2x)² = … x² :',ans:4},{label:'(0,5x)² = … x² :',ans:.25}],
+ traps:[{k:0,v:14,cat:'carre',why:'7 × 7 = 49, pas 7 × 2.'},{k:1,v:-4,cat:'signe',why:'Un carré est positif : (−2x)² = 4x².'},{k:2,v:1,cat:'carre',why:'0,5 × 0,5 = 0,25.'}],
+ sol:'<p>(7x)² = <b>49</b>x² ; (−2x)² = <b>4</b>x² ; (0,5x)² = <b>0,25</b>x².</p>'},
+{id:'i3',type:'expr',mode:'dev',pts:1,label:'A =',ans:'16x^2-24x+9',show:'16x² − 24x + 9',prompt:`<p>Développe : A = (4x − 3)²</p>`,
+ traps:[{e:'16x^2+9',cat:'carre',why:'Il manque le double produit : −2 × 4x × 3 = −24x.'},{e:'16x^2-9',cat:'carre',why:'Il manque le double produit, et (−3)² = +9.'},{e:'16x^2-12x+9',cat:'carre',why:'Double produit : 2 × 4x × 3 = 24x (pas 12x).'},{e:'16x^2-24x-9',cat:'signe',why:'b² = 3² = +9, toujours positif.'},{e:'4x^2-24x+9',cat:'carre',why:'(4x)² = 16x².'},{e:'16x^2+12x-9',cat:'carre',why:'Même erreur qu’au test : double produit = −24x et b² = +9.'}],
+ sol:`<p>a = 4x, b = 3 : a² = 16x² ; 2ab = 24x ; b² = 9.</p><p>A = <b>16x² − 24x + 9</b></p>`},
+{id:'i4',type:'expr',mode:'dev',pts:1,label:'B =',ans:'4x^2-20x+25',show:'4x² − 20x + 25',prompt:`<p>Développe : B = (2x − 5)²</p>`,
+ traps:[{e:'4x^2+25',cat:'carre',why:'Il manque le double produit −20x.'},{e:'4x^2-25',cat:'carre',why:'Il manque le double produit, et (−5)² = +25.'},{e:'4x^2-10x+25',cat:'carre',why:'Double produit : 2 × 2x × 5 = 20x.'},{e:'4x^2-20x-25',cat:'signe',why:'b² = +25.'},{e:'2x^2-20x+25',cat:'carre',why:'(2x)² = 4x².'}],
+ sol:`<p>a = 2x, b = 5 : 4x² − 2 × 2x × 5 + 25 = <b>4x² − 20x + 25</b></p>`},
+{id:'i5',type:'expr',mode:'dev',pts:1,label:'C =',ans:'9x^2+24x+16',show:'9x² + 24x + 16',prompt:`<p>Développe : C = (3x + 4)²</p>`,
+ traps:[{e:'9x^2+16',cat:'carre',why:'Il manque le double produit : 2 × 3x × 4 = 24x.'},{e:'9x^2+12x+16',cat:'carre',why:'Double produit : 2 × 3x × 4 = 24x.'},{e:'3x^2+24x+16',cat:'carre',why:'(3x)² = 9x².'}],
+ sol:`<p>9x² + 2 × 3x × 4 + 16 = <b>9x² + 24x + 16</b></p>`},
+{id:'i6',type:'expr',mode:'dev',pts:1,label:'D =',ans:'x^2-12x+36',show:'x² − 12x + 36',prompt:`<p>Développe : D = (x − 6)²</p>`,
+ traps:[{e:'x^2+36',cat:'carre',why:'Il manque le double produit −12x.'},{e:'x^2-36',cat:'carre',why:'(x − 6)² n’est pas (x − 6)(x + 6) : il manque −12x, et le dernier terme est +36.'},{e:'x^2-12x-36',cat:'signe',why:'(−6)² = +36.'},{e:'x^2-6x+36',cat:'carre',why:'Double produit : 2 × x × 6 = 12x.'}],
+ sol:`<p>x² − 2 × x × 6 + 6² = <b>x² − 12x + 36</b></p>`}]},
+
+{id:'fracdiv',title:'Fractions : diviser et « du reste »',time:8,short:'3 questions ratées sur 9 au test',
+tip:'Diviser = multiplier par l’inverse. « Du reste » = calcule d’abord le reste, puis multiplie.',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• ${fr(3,5)} ÷ ${fr(9,10)} : tu as répondu 15 au lieu de ${fr(2,3)}.<br>
+• Gâteau : Candice mange ${fr(3,10)}, puis Flore mange ${fr(1,5)} <b>du reste</b>. Tu as répondu ${fr(1,2)} pour Flore, alors que ${fr(1,2)} = ${fr(3,10)} + ${fr(1,5)} : tu as additionné. Et ${fr(1,5)} pour ce qui reste à la fin.</div>
+<div class="rule"><b>Diviser par une fraction</b>On multiplie par son <b>inverse</b> (on retourne la 2ᵉ fraction) :<br>${fr(3,5)} ÷ ${fr(9,10)} = ${fr(3,5)} × ${fr(10,9)} = ${fr(30,45)} = ${fr(2,3)}</div>
+<div class="rule"><b>« Une fraction du reste » : 3 étapes</b>
+1. Reste après Candice : 1 − ${fr(3,10)} = ${fr(7,10)}.<br>
+2. Flore mange ${fr(1,5)} <b>de ce reste</b> : ${fr(1,5)} × ${fr(7,10)} = ${fr(7,50)}.<br>
+3. Il reste à la fin : ${fr(7,10)} − ${fr(7,50)} = ${fr(35,50)} − ${fr(7,50)} = ${fr(28,50)} = ${fr(14,25)}.</div>`,
+qs:[
+{id:'d1',type:'frac',pts:1,label:'=',ans:[6,7],prompt:`<p>Calcule (fraction irréductible) : ${fr(4,7)} ÷ ${fr(2,3)}</p>`,
+ traps:[{v:8/21,cat:'methode',why:'On ne multiplie pas par 2/3 : on multiplie par son INVERSE 3/2.'}],
+ sol:`<p>${fr(4,7)} × ${fr(3,2)} = ${fr(12,14)} = <b>${fr(6,7)}</b></p>`},
+{id:'d2',type:'frac',pts:1,label:'=',ans:[3,4],prompt:`<p>Calcule (fraction irréductible) : ${fr(5,6)} ÷ ${fr(10,9)}</p>`,
+ traps:[{v:50/54,cat:'methode',why:'Multiplie par l’inverse : 9/10.'}],
+ sol:`<p>${fr(5,6)} × ${fr(9,10)} = ${fr(45,60)} = <b>${fr(3,4)}</b></p>`},
+{id:'d3',type:'frac',pts:1,label:'=',ans:[4,1],prompt:`<p>Calcule : 3 ÷ ${fr(3,4)}</p>`,
+ traps:[{v:9/4,cat:'methode',why:'3 ÷ 3/4 = 3 × 4/3.'}],
+ sol:`<p>3 × ${fr(4,3)} = ${fr(12,3)} = <b>4</b>. (Dans 3 gâteaux, il y a 4 parts de trois quarts.)</p>`},
+{id:'d4',type:'frac',pts:1,label:'=',ans:[1,5],prompt:`<p>Paul dépense ${fr(2,5)} de son argent pour un jeu, puis ${fr(1,3)} <b>du reste</b> pour le cinéma.</p><p>a) Quelle fraction de son argent a-t-il dépensée pour le cinéma ?</p>`,
+ traps:[{v:1/3,cat:'methode',why:'C’est 1/3 du RESTE (3/5), pas de tout l’argent : 1/3 × 3/5.'},{v:11/15,cat:'methode',why:'Tu as additionné 2/5 + 1/3 (même erreur qu’au test). Calcule d’abord le reste.'}],
+ sol:`<p>Reste : 1 − ${fr(2,5)} = ${fr(3,5)}. Cinéma : ${fr(1,3)} × ${fr(3,5)} = ${fr(3,15)} = <b>${fr(1,5)}</b>.</p>`},
+{id:'d5',type:'frac',pts:1,label:'=',ans:[2,5],prompt:`<p>b) Quelle fraction de son argent lui reste-t-il à la fin ?</p>`,
+ traps:[{v:4/15,cat:'methode',why:'1 − 2/5 − 1/3 est faux : le 1/3 porte sur le reste.'}],
+ sol:`<p>${fr(3,5)} − ${fr(1,5)} = <b>${fr(2,5)}</b>.</p>`},
+{id:'d6',type:'frac',pts:1,label:'=',ans:[1,2],prompt:`<p>On utilise ${fr(1,4)} de l’eau d’un réservoir le matin, puis ${fr(2,3)} <b>du reste</b> l’après-midi.</p><p>a) Quelle fraction de l’eau a-t-on utilisée l’après-midi ?</p>`,
+ traps:[{v:2/3,cat:'methode',why:'C’est 2/3 du reste (3/4) : 2/3 × 3/4.'},{v:11/12,cat:'methode',why:'Tu as additionné les deux fractions : calcule d’abord le reste.'}],
+ sol:`<p>Reste : 1 − ${fr(1,4)} = ${fr(3,4)}. Après-midi : ${fr(2,3)} × ${fr(3,4)} = ${fr(6,12)} = <b>${fr(1,2)}</b>.</p>`},
+{id:'d7',type:'frac',pts:1,label:'=',ans:[1,4],prompt:`<p>b) Quelle fraction de l’eau reste-t-il à la fin ?</p>`,
+ traps:[{v:1/12,cat:'methode',why:'1 − 1/4 − 2/3 est faux : le 2/3 porte sur le reste.'}],
+ sol:`<p>${fr(3,4)} − ${fr(1,2)} = ${fr(3,4)} − ${fr(2,4)} = <b>${fr(1,4)}</b>.</p>`}]},
+
+{id:'imgant',title:'Image ou antécédent ?',time:6,short:'Vocabulaire et lecture de graphique',
+tip:'Dis la phrase à voix haute : « f(départ) = arrivée ; l’arrivée est l’image, le départ est l’antécédent ».',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• h(3) = −2 : tu as choisi « 3 est l’image de −2 ». C’est l’inverse : <b>−2 est l’image de 3</b>, et 3 est un antécédent de −2.<br>
+• Antécédents de 5 sur la courbe : tu as lu −2 et 3 au lieu de −2 et <b>4</b>. Lis précisément sur le quadrillage.</div>
+<div class="rule"><b>La phrase-clé</b>f(<b>départ</b>) = <b>arrivée</b>.<br>L’arrivée est l’<b>image</b> du départ. Le départ est un <b>antécédent</b> de l’arrivée.</div>
+<div class="rule"><b>Sur un graphique</b>• Image de a : je pars de a sur l’axe <b>horizontal</b>, je monte ou descends jusqu’à la courbe, je lis sur l’axe vertical.<br>
+• Antécédents de b : je pars de b sur l’axe <b>vertical</b>, je trace une horizontale, je lis l’abscisse de <b>chaque</b> point où elle touche la courbe. Vérifie en relisant l’image de chaque réponse.</div>`,
+qs:[
+{id:'a1',type:'qcm',pts:.5,prompt:`<p>On sait que f(5) = 2. Quelle phrase est juste ?</p>`,opts:['2 est l’image de 5 par f','5 est l’image de 2 par f','2 est un antécédent de 5 par f'],ok:0,
+ why:{1:['vocab','f(5) = 2 : 5 est le départ, 2 est l’arrivée (l’image).'],2:['vocab','2 est l’image ; c’est 5 qui est un antécédent de 2.']},sol:'<p>f(5) = 2 : <b>2 est l’image de 5</b>, et 5 est un antécédent de 2.</p>'},
+{id:'a2',type:'qcm',pts:.5,prompt:`<p>On sait que g(−1) = 4. Quelle phrase est juste ?</p>`,opts:['4 est un antécédent de −1 par g','−1 est un antécédent de 4 par g','−1 est l’image de 4 par g'],ok:1,
+ why:{0:['vocab','g(−1) = 4 : −1 est le départ, donc l’antécédent ; 4 est l’image.'],2:['vocab','C’est 4 qui est l’image de −1.']},sol:'<p>g(−1) = 4 : <b>−1 est un antécédent de 4</b>, et 4 est l’image de −1.</p>'},
+{id:'a3',type:'qcm',pts:.5,prompt:`<p>« 2 est un antécédent de 6 par h » s’écrit :</p>`,opts:['h(6) = 2','h(2) = 6','h(2) = h(6)'],ok:1,
+ why:{0:['vocab','L’antécédent est le nombre de départ, entre les parenthèses : h(2) = 6.'],2:['vocab','h(2) = 6 : l’antécédent est dans la parenthèse, l’image après le =.']},sol:'<p>L’antécédent est dans la parenthèse : <b>h(2) = 6</b>.</p>'},
+{id:'a4',type:'num',pts:1,figure:()=>graph(x=>x*x-4,{xmin:-4,xmax:4,ymin:-5,ymax:6,dom:[-3,3]}),prompt:`<p>Voici la courbe d’une fonction f. Lis sur le graphique :</p>`,fields:[{label:'f(1) =',ans:-3},{label:'f(−3) =',ans:5}],
+ traps:[{k:0,v:-1,cat:'vocab',why:'f(1) : on part de 1 sur l’axe horizontal et on lit la hauteur de la courbe.'},{k:0,v:1,cat:'vocab',why:'f(1) : on part de 1 sur l’axe horizontal et on lit la hauteur de la courbe.'}],
+ sol:'<p>f(1) = <b>−3</b> et f(−3) = <b>5</b>.</p>'},
+{id:'a5',type:'set',pts:1,figure:()=>graph(x=>x*x-4,{xmin:-4,xmax:4,ymin:-5,ymax:6,dom:[-3,3]}),ans:[-3,3],labels:['x =','ou x ='],show:'−3 et 3',prompt:`<p>Même courbe : lis les antécédents de 5.</p>`,
+ traps:[{v:21,cat:'vocab',why:'Tu as cherché l’image de 5. Antécédents de 5 : on part de 5 sur l’axe VERTICAL.'}],
+ sol:'<p>La droite horizontale y = 5 coupe la courbe en x = <b>−3 et x = 3</b>.</p>'},
+{id:'a6',type:'set',pts:1,figure:()=>graph(x=>x*x-4,{xmin:-4,xmax:4,ymin:-5,ymax:6,dom:[-3,3]}),ans:[-1,1],labels:['x =','ou x ='],show:'−1 et 1',prompt:`<p>Même courbe : lis les antécédents de −3.</p>`,
+ sol:'<p>La droite horizontale y = −3 coupe la courbe en x = <b>−1 et x = 1</b>.</p>'}]},
+
+{id:'problemes',title:'Problèmes : âges et aire',time:8,short:'Âges (6 au lieu de 8), aire et hauteur du triangle',
+tip:'Âges : écris l’équation (grand + x) = k × (petit + x). Aire d’un triangle rectangle : côté × côté ÷ 2.',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• Nina 11 ans, Tom 49 ans : tu as trouvé 6 ans au lieu de 8. Dans 6 ans : Nina 17, Tom 55, et 3 × 17 = 51 ≠ 55. Avec 8 : 3 × 19 = 57 = 49 + 8 ✓.<br>
+• Triangle rectangle en C avec AC = 9 et BC = 12 : tu as trouvé une aire de 42 au lieu de 54, et CH = 6 au lieu de 7,2.</div>
+<div class="rule"><b>Problème d’âges</b>Dans x années, <b>les deux</b> ont x ans de plus :<br>49 + x = 3(11 + x) → 49 + x = 33 + 3x → 16 = 2x → x = 8.<br>Vérifie toujours avec les vrais âges.</div>
+<div class="rule"><b>Aire d’un triangle rectangle et hauteur</b>Aire = ${fr('côté × côté','2')} avec les deux côtés de l’<b>angle droit</b> : ${fr('9 × 12',2)} = 54.<br>
+Hauteur CH vers l’hypoténuse : aire = ${fr('AB × CH','2')}, donc CH = ${fr('2 × aire','AB')} = ${fr('2 × 54',15)} = 7,2.</div>`,
+qs:[
+{id:'b1',type:'num',pts:1.5,prompt:`<p>Léo a 8 ans et son père 38 ans. Dans combien d’années le père aura-t-il le double de l’âge de Léo ?</p>`,fields:[{label:'',ans:22,unit:'ans'}],
+ traps:[{v:11,cat:'methode',why:'Les DEUX âges augmentent : 38 + x = 2(8 + x).'},{v:30,cat:'methode',why:'Écris l’équation : 38 + x = 2(8 + x).'}],
+ sol:`<p>38 + x = 2(8 + x) → 38 + x = 16 + 2x → x = <b>22</b>.</p><p>Vérification : Léo 30 ans, père 60 ans = 2 × 30 ✓.</p>`},
+{id:'b2',type:'num',pts:1.5,prompt:`<p>Emma a 5 ans et sa mère 33 ans. Dans combien d’années sa mère aura-t-elle le triple de l’âge d’Emma ?</p>`,fields:[{label:'',ans:9,unit:'ans'}],
+ traps:[{v:6,cat:'methode',why:'33 ÷ 3 − 5 ne marche pas : les deux âges augmentent. 33 + x = 3(5 + x).'}],
+ sol:`<p>33 + x = 3(5 + x) → 33 + x = 15 + 3x → 18 = 2x → x = <b>9</b>.</p><p>Vérification : Emma 14 ans, mère 42 ans = 3 × 14 ✓.</p>`},
+{id:'b3',type:'num',pts:2,prompt:`<p>ABC est rectangle en A, avec AB = 6 cm et AC = 8 cm. H est le pied de la hauteur issue de A. Calcule BC, l’aire de ABC, puis AH.</p>`,fields:[{label:'BC =',ans:10,unit:'cm'},{label:'Aire =',ans:24,unit:'cm²'},{label:'AH =',ans:4.8,unit:'cm'}],
+ traps:[{k:1,v:48,cat:'methode',why:'N’oublie pas ÷ 2 : aire = 6 × 8 ÷ 2.'},{k:1,v:40,cat:'methode',why:'On multiplie les deux côtés de l’angle DROIT (AB et AC), pas l’hypoténuse.'},{k:2,v:2.4,cat:'methode',why:'AH = 2 × aire ÷ BC = 48 ÷ 10.'}],
+ sol:`<p>BC² = 6² + 8² = 100, BC = <b>10 cm</b>.</p><p>Aire = ${fr('6 × 8',2)} = <b>24 cm²</b>.</p><p>Aire = ${fr('BC × AH',2)}, donc AH = ${fr('2 × 24',10)} = <b>4,8 cm</b>.</p>`},
+{id:'b4',type:'num',pts:2,prompt:`<p>DEF est rectangle en F, avec DF = 5 cm et EF = 12 cm. K est le pied de la hauteur issue de F. Calcule DE, l’aire de DEF, puis FK (arrondi au dixième).</p>`,fields:[{label:'DE =',ans:13,unit:'cm'},{label:'Aire =',ans:30,unit:'cm²'},{label:'FK ≈',ans:4.6,tol:.051,unit:'cm'}],
+ traps:[{k:1,v:60,cat:'methode',why:'Aire = 5 × 12 ÷ 2.'},{k:2,v:2.3,tol:.06,cat:'methode',why:'FK = 2 × aire ÷ DE = 60 ÷ 13.'}],
+ sol:`<p>DE² = 25 + 144 = 169, DE = <b>13 cm</b>. Aire = ${fr('5 × 12',2)} = <b>30 cm²</b>. FK = ${fr('2 × 30',13)} ≈ <b>4,6 cm</b>.</p>`}]},
+
+{id:'trigoprio',title:'Trigo et priorités',time:6,short:'sin ou cos ? et (3³ + 3) ÷ 4',
+tip:'Trigo : repère d’abord hypoténuse, opposé, adjacent par rapport à l’angle. Puissances : calcule le haut et le bas séparément.',
+lesson:`
+<div class="trap"><span class="hand">Ce que tu as fait au test</span>
+• BC = 8 cm, angle B = 35°, calcule AC : tu as trouvé 5,4 au lieu de 4,6. [AC] est <b>opposé</b> à B, donc on utilise le sinus : AC = 8 × sin 35° ≈ 4,6.<br>
+• K = (3³ + 3) ÷ (3 − 1)² : tu as trouvé ${fr(5,2)} au lieu de 7,5. 3³ = 27, donc K = ${fr('27 + 3','2²')} = ${fr(30,4)} = 7,5.</div>
+<div class="rule"><b>SOH CAH TOA</b>Pour l’angle B : l’<b>hypoténuse</b> est en face de l’angle droit, le côté <b>opposé</b> est en face de B, le côté <b>adjacent</b> touche B (et n’est pas l’hypoténuse).<br>
+sin = ${fr('opposé','hypoténuse')} · cos = ${fr('adjacent','hypoténuse')} · tan = ${fr('opposé','adjacent')}</div>
+<div class="rule"><b>Puissances et trait de fraction</b>On calcule le numérateur, puis le dénominateur, puis on divise. 2⁴ = 2 × 2 × 2 × 2 = 16 ; 3³ = 27.</div>`,
+qs:[
+{id:'r6',type:'qcm',pts:.5,prompt:`<p>ABC est rectangle en A. Pour l’angle B, le côté [AC] est :</p>`,opts:['l’hypoténuse','le côté opposé à B','le côté adjacent à B'],ok:1,
+ why:{0:['methode','L’hypoténuse est [BC], en face de l’angle droit A.'],2:['methode','[AC] ne touche pas B : il est opposé à B. L’adjacent à B est [AB].']},sol:'<p>[AC] est en face de B : c’est le <b>côté opposé</b>.</p>'},
+{id:'r7',type:'num',pts:1,prompt:`<p>ABC est rectangle en A, avec BC = 10 cm et l’angle B = 40°. Calcule AC, arrondi au dixième.</p>`,fields:[{label:'AC ≈',ans:6.4,tol:.051,unit:'cm'}],
+ traps:[{v:7.7,tol:.06,cat:'methode',why:'[AC] est OPPOSÉ à B : sinus, pas cosinus (même erreur qu’au test).'},{v:7.5,tol:.06,cat:'methode',why:'Calculatrice en radians : mets-la en degrés.'}],
+ sol:`<p>sin B = ${fr('AC','BC')}, donc AC = 10 × sin 40° ≈ <b>6,4 cm</b>.</p>`},
+{id:'r8',type:'num',pts:1,prompt:`<p>Même triangle (BC = 10 cm, angle B = 40°) : calcule AB, arrondi au dixième.</p>`,fields:[{label:'AB ≈',ans:7.7,tol:.051,unit:'cm'}],
+ traps:[{v:6.4,tol:.06,cat:'methode',why:'[AB] est ADJACENT à B : cosinus.'}],
+ sol:`<p>cos B = ${fr('AB','BC')}, donc AB = 10 × cos 40° ≈ <b>7,7 cm</b>.</p>`},
+{id:'r9',type:'num',pts:1,prompt:`<p>EFG est rectangle en E, avec EF = 7 cm et l’angle F = 50°. Calcule EG, arrondi au dixième.</p>`,fields:[{label:'EG ≈',ans:8.3,tol:.051,unit:'cm'}],
+ traps:[{v:5.9,tol:.06,cat:'inverse',why:'tan F = EG/EF, donc EG = EF × tan F (on multiplie).'},{v:5.4,tol:.06,cat:'methode',why:'On connaît l’adjacent (EF) et on cherche l’opposé (EG) : tangente.'}],
+ sol:`<p>[EG] est opposé à F, [EF] adjacent : tan F = ${fr('EG','EF')}, donc EG = 7 × tan 50° ≈ <b>8,3 cm</b>.</p>`},
+{id:'k1',type:'num',pts:1,prompt:`<p>Calcule : K = ${fr('2⁴ + 4','(3 − 1)²')}</p>`,fields:[{label:'K =',ans:5}],
+ traps:[{v:3,cat:'methode',why:'2⁴ = 2 × 2 × 2 × 2 = 16, pas 8.'},{v:10,cat:'methode',why:'(3 − 1)² = 2² = 4.'}],
+ sol:`<p>Haut : 16 + 4 = 20. Bas : 2² = 4. K = 20 ÷ 4 = <b>5</b>.</p>`},
+{id:'k2',type:'num',pts:1,prompt:`<p>Calcule : L = ${fr('3² + 3³','(5 − 2)²')}</p>`,fields:[{label:'L =',ans:4}],
+ traps:[{v:2,cat:'methode',why:'3³ = 3 × 3 × 3 = 27, pas 9.'}],
+ sol:`<p>Haut : 9 + 27 = 36. Bas : 3² = 9. L = 36 ÷ 9 = <b>4</b>.</p>`}]}
+];
+
+/* ---------- état ---------- */
+const KEY='revision-1h-v1';
+let state={ans:{},self:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)state=s}catch(e){}
+function save(){const n=Date.now();if(!state.t0)state.t0=n;state.t1=n;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------- lecture des réponses ---------- */
+function norm(s){return String(s??'').trim().replace(/[−–—]/g,'-').replace(/[×·*]/g,'*').replace(/[÷:]/g,'/').replace(/²/g,'^2').replace(/³/g,'^3')
+  .replace(/\[/g,'(').replace(/\]/g,')').replace(/X/g,'x').replace(/\s+/g,'').replace(/,/g,'.').replace(/x([23])/g,'x^$1')}
+function parse(str){const s=norm(str);let i=0;if(!s)throw 0;const pk=()=>s[i];
+  function expr(){let n=term();while(pk()==='+'||pk()==='-'){const op=s[i++];n={op,a:n,b:term()}}return n}
+  function term(){let n=unary();for(;;){const c=pk();if(c==='*'||c==='/'){i++;n={op:c,a:n,b:unary()}}else if(c&&/[0-9.x(]/.test(c)){n={op:'*',a:n,b:power()}}else break}return n}
+  function unary(){if(pk()==='-'){i++;return{op:'neg',a:unary()}}if(pk()==='+'){i++;return unary()}return power()}
+  function power(){const b=prim();if(pk()==='^'){i++;return{op:'^',a:b,b:unary()}}return b}
+  function prim(){const c=pk();if(c==='('){i++;const n=expr();if(pk()!==')')throw 0;i++;return n}
+    if(c==='x'){i++;return{op:'x'}}const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(m){i+=m[0].length;return{op:'n',v:parseFloat(m[0])}}throw 0}
+  const n=expr();if(i!==s.length)throw 0;return n}
+function ev(n,x){switch(n.op){case'n':return n.v;case'x':return x;case'neg':return-ev(n.a,x);case'+':return ev(n.a,x)+ev(n.b,x);case'-':return ev(n.a,x)-ev(n.b,x);
+  case'*':return ev(n.a,x)*ev(n.b,x);case'/':return ev(n.a,x)/ev(n.b,x);case'^':return Math.pow(ev(n.a,x),ev(n.b,x))}}
+function val(s){try{return ev(parse(s),NaN)}catch(e){return NaN}}
+const XS=[-2.3,-0.7,0.4,1.9,3.1];
+const near=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
+function terms(n,sign=1,out=[]){if(n.op==='+'){terms(n.a,sign,out);terms(n.b,sign,out)}else if(n.op==='-'){terms(n.a,sign,out);terms(n.b,-sign,out)}else out.push(n);return out}
+function isReduced(tree){const ks=[];for(const t of terms(tree)){const v1=ev(t,1.7),v2=ev(t,3.4);if(!v1)continue;const k=Math.round(Math.log(Math.abs(v2/v1))/Math.log(2));if(ks.includes(k))return false;ks.push(k)}return true}
+function isProduct(tree){let t=tree;while(t.op==='neg')t=t.a;return t.op==='*'}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+
+/* note : share entre 0 et 1, marks[] par champ : 'good' | 'half' | 'bad', msg = remarque */
+function grade(q,A){const a=A||state.ans[q.id]||[];
+  if(q.type==='qcm'){const ok=a[0]!==undefined&&a[0]!==''&&+a[0]===q.ok;return{share:ok?1:0,marks:[ok?'good':'bad']}}
+  if(q.type==='self'){const c=q._self||state.self[q.id]||[];return{share:c.filter(Boolean).length/q.rubric.length,marks:[]}}
+  if(q.type==='num'){const marks=q.fields.map((f,k)=>{const v=val(a[k]);return isFinite(v)&&Math.abs(v-f.ans)<=(f.tol??1e-6)?'good':'bad'});
+    return{share:marks.filter(m=>m==='good').length/marks.length,marks}}
+  if(q.type==='set'){const used=q.ans.map(()=>false);const marks=q.ans.map((_,k)=>{const v=val(a[k]);const j=q.ans.findIndex((t,jj)=>!used[jj]&&isFinite(v)&&Math.abs(v-t)<=1e-6);if(j>=0){used[j]=true;return'good'}return'bad'});
+    return{share:marks.filter(m=>m==='good').length/marks.length,marks}}
+  if(q.type==='frac'){const raw=norm(a[0]);const target=q.ans[0]/q.ans[1];const v=val(a[0]);
+    if(!isFinite(v)||!raw)return{share:0,marks:['bad']};
+    if(near(v,target)){const m=raw.match(/^\(?(-?\d+)\)?\/\(?(-?\d+)\)?$/)||raw.match(/^-\(?(\d+)\)?\/\(?(-?\d+)\)?$/);
+      if(m&&gcd(+m[1],+m[2])!==1)return{share:.5,marks:['half'],msg:'Valeur juste, mais la fraction n’est pas irréductible : simplifie-la.'};
+      if(!m&&!/^-?\d+$/.test(raw)&&!Number.isInteger(target))return{share:1,marks:['good']};
+      return{share:1,marks:['good']}}
+    if(Math.abs(v-target)<0.01)return{share:.5,marks:['half'],msg:'C’est une valeur approchée : on attend la fraction exacte.'};
+    return{share:0,marks:['bad']}}
+  if(q.type==='expr'){let tree,ref;try{tree=parse(a[0]);ref=parse(q.ans)}catch(e){return{share:0,marks:['bad'],msg:a[0]?'Écriture non reconnue (exemple : 3x^2-5x+1).':''}}
+    if(!XS.every(x=>near(ev(tree,x),ev(ref,x))))return{share:0,marks:['bad']};
+    const s=norm(a[0]);
+    if(q.mode==='dev'){if(s.includes('('))return{share:.5,marks:['half'],msg:'Égal, mais pas complètement développé : il reste des parenthèses.'};
+      if(!isReduced(tree))return{share:.5,marks:['half'],msg:'Égal, mais pas réduit : regroupe les termes de même degré.'}}
+    if(q.mode==='fact'&&(!isProduct(tree)||!s.includes('(')))return{share:.5,marks:['half'],msg:'Égal, mais ce n’est pas une forme factorisée (un produit).'};
+    return{share:1,marks:['good']}}
+  return{share:0,marks:[]}}
+
+const secMax=sec=>sec.qs.reduce((t,q)=>t+q.pts,0);
+const secScore=sec=>sec.qs.reduce((t,q)=>t+q.pts*grade(q).share,0);
+const r2=v=>Math.round(v*2)/2;
+const pctStatus=p=>p>=.8?['ok','Maîtrisé']:p>=.55?['mid','Presque']:['ko','À revoir'];
+
+/* ---------- rendu ---------- */
+const app=document.getElementById('app');
+function updProg(){const d=SECTIONS.filter(s=>state.done[s.id]).length;document.getElementById('prog').textContent=`${d}/${SECTIONS.length} parties faites`}
+
+function allDone(){return SECTIONS.every(s=>state.done[s.id])}
+function renderHome(){
+  const tiles=SECTIONS.map((s,k)=>{let st='<span class="pill todo">À faire</span>',sc='';
+    if(state.done[s.id]){const p=secScore(s)/secMax(s);const [c,l]=pctStatus(p);st=`<span class="pill ${c}">${l}</span>`;sc=`<span class="small">${fmt(r2(secScore(s)))} / ${fmt(secMax(s))} pts</span>`}
+    return `<a class="tile" href="#${s.id}"><span class="n">${k+1}</span><span class="t">${s.title}</span><span class="d">${s.short} · ${s.time} min</span><span class="s">${st}${sc}</span></a>`}).join('');
+  app.innerHTML=`
+  <section class="hero"><h1>Révision ciblée <em>1 heure</em></h1>
+  <p class="lead">Ton test : <b>16/20</b>. Bravo ! Ici, on ne travaille que ce qui t’a fait perdre des points. Chaque partie commence par ce que tu as fait au test et la bonne méthode. Calculatrice et feuille de brouillon, comme au DS.</p></section>
+  ${allDone()?`<div class="panel sendbox"><h3>Tu as tout fini 🎉</h3><p>Envoie ton résultat sur WhatsApp, c’est la dernière étape.</p><div class="actions" style="margin:0"><a class="btn primary" href="#bilan">Voir mon bilan et l’envoyer</a></div></div>`:''}
+  <div class="twocol">
+    <div class="panel"><h3>Ce que tu maîtrises</h3><ul>
+      <li>Thalès, triangles semblables, réciproque de Pythagore : 100 %.</li>
+      <li>Additionner et multiplier des fractions, écriture scientifique, factoriser : tout juste.</li></ul></div>
+    <div class="panel"><h3>Ce qu’on travaille</h3><ul>
+      <li><b>Équations avec des fractions</b> (0 point au test) et leur rédaction.</li>
+      <li><b>Les signes</b> : −×−, (−1)², soustraire un négatif.</li>
+      <li><b>Les carrés</b> : (5x − 3)², (4x)².</li>
+      <li>Diviser une fraction, « du reste », image/antécédent, âges, aire, sin/cos.</li></ul></div>
+  </div>
+  <div class="section-title"><h2>Les parties</h2><span class="small">Ordre conseillé · environ 1 h au total</span></div>
+  <div class="parts">${tiles}</div>
+  <div class="actions"><a class="btn primary" href="#${(SECTIONS.find(s=>!state.done[s.id])||SECTIONS[0]).id}">${Object.keys(state.done).length?'Continuer':'Commencer'}</a><a class="btn" href="#bilan">Voir mon bilan</a></div>`;
+}
+
+function fieldHTML(q,k,f,done,mark,expected){
+  const a=(state.ans[q.id]||[])[k]??'';const id=`${q.id}_${k}`;const wide=q.type==='expr'?' wide':'';
+  return `<label class="field ${done?mark:''}" for="${id}"><span class="pre">${f.label||''}</span><input id="${id}" class="${wide}" data-q="${q.id}" data-k="${k}" value="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.type==='expr'?'':'inputmode="text"'} ${done?'disabled':''} placeholder="${q.type==='expr'?'ta réponse':'…'}"><span>${f.unit||''}</span>${done?`<span class="mark ${mark}">${mark==='good'?'✓':'✗'}</span>`:''}${done&&mark!=='good'&&expected!==undefined?`<span class="expected">attendu : ${expected}</span>`:''}</label>`}
+
+function qHTML(sec,q,idx,done){
+  const g=done?grade(q):null;const a=state.ans[q.id]||[];let inner='';
+  if(q.type==='qcm'){inner=`<div class="opts" role="radiogroup">${q.opts.map((o,k)=>{let cls='';if(done){if(k===q.ok)cls='good';else if(+a[0]===k&&a[0]!==undefined&&a[0]!=='')cls='bad'}
+    return `<label class="opt ${cls}" for="${q.id}_o${k}"><input type="radio" name="${q.id}" id="${q.id}_o${k}" value="${k}" data-q="${q.id}" data-k="0" ${a[0]!==undefined&&a[0]!==''&&+a[0]===k?'checked':''} ${done?'disabled':''}><span>${o}</span></label>`}).join('')}</div>`}
+  else if(q.type==='self'){inner=done?'':`<textarea id="${q.id}_0" data-q="${q.id}" data-k="0" placeholder="Brouillon facultatif : tu peux rédiger ici ou sur ta feuille">${esc(a[0]||'')}</textarea>`}
+  else if(q.type==='num'){inner=`<div class="fields">${q.fields.map((f,k)=>fieldHTML(q,k,f,done,g&&g.marks[k],f.show??fmt(f.ans))).join('')}</div>`}
+  else if(q.type==='set'){inner=`<div class="fields">${q.ans.map((t,k)=>fieldHTML(q,k,{label:q.labels[k]},done,g&&g.marks[k])).join('')}</div>${done&&g.share<1?`<span class="expected">attendu : ${q.show}</span>`:''}`}
+  else if(q.type==='frac'){inner=`<div class="fields">${fieldHTML(q,0,{label:q.label},done,g&&g.marks[0],(q.ans[1]===1?fmt(q.ans[0]):fmt(q.ans[0])+'/'+q.ans[1]))}</div><p class="small" style="margin:0">Écris une fraction comme 5/6 ou −5/6.</p>`}
+  else if(q.type==='expr'){inner=`<div class="fields">${fieldHTML(q,0,{label:q.label},done,g&&g.marks[0],q.show)}</div>${done?'':`<div class="keys" data-for="${q.id}_0"><button type="button" data-ins="x">x</button><button type="button" data-ins="²">x²</button><button type="button" data-ins="(">(</button><button type="button" data-ins=")">)</button><button type="button" data-ins="−">−</button></div>`}`}
+  let after='';
+  if(done){
+    if(g.msg)after+=`<p class="note">${g.msg}</p>`;
+    if(q.type==='self'){const c=state.self[q.id]||[];after+=`<div class="rubric"><span class="small">Compare avec la correction ci-dessous, puis coche ce que tu as vraiment fait sur ta feuille :</span>${q.rubric.map((r,k)=>`<label for="${q.id}_r${k}"><input type="checkbox" id="${q.id}_r${k}" data-self="${q.id}" data-k="${k}" ${c[k]?'checked':''}><span>${r}</span></label>`).join('')}</div>`}
+    after+=`<div class="corr"><span class="hand">Correction</span>${q.sol}</div>`}
+  const ptsTxt=done?`${fmt(r2(q.pts*g.share))} / ${fmt(q.pts)} pt`:`${fmt(q.pts)} pt`;
+  return `<article class="q" id="q-${q.id}"><div class="num">${idx+1}</div><div class="body"><div class="pts" data-pts="${q.id}">${ptsTxt}</div><div class="prompt">${q.prompt}</div>${q.figure?q.figure():''}${inner}${after}</div></article>`}
+
+function renderSection(id){
+  const k=SECTIONS.findIndex(s=>s.id===id),sec=SECTIONS[k],done=!!state.done[id];const next=SECTIONS[k+1];
+  let res='';
+  if(done){const sc=secScore(sec),mx=secMax(sec),p=sc/mx;const [c,l]=pctStatus(p);
+    res=`<div class="result"><div class="score" id="secscore">${fmt(r2(sc))}/${fmt(mx)}</div><div class="txt"><p><span class="pill ${c}">${l}</span> &nbsp;${Math.round(p*100)} % des points</p><p>${p<.8?sec.tip:'Très bien, cette notion est en place. Relis quand même les corrections des questions ratées.'}</p>${sec.qs.some(q=>q.type==='self')?'<p class="small">N’oublie pas de cocher ton auto-correction pour les questions « Rédaction » : la note se met à jour.</p>':''}</div></div>`}
+  app.innerHTML=`<a class="crumb" href="#accueil">← Toutes les parties</a>
+  <div class="sechead"><span class="small">Partie ${k+1} sur ${SECTIONS.length}</span><h1>${sec.title}</h1><div class="meta"><span>Temps conseillé : ${sec.time} min</span><span>${sec.qs.length} questions · ${fmt(secMax(sec))} points</span><span>Calculatrice autorisée</span></div></div>
+  ${res}
+  <details class="lesson" id="lesson" ${done&&secScore(sec)/secMax(sec)<.8?'open':''}><summary>Leçon : l’essentiel à savoir ${done?'':'<span class="small" style="font-weight:400">(essaie d’abord sans)</span>'}</summary><div class="lessonbody">${sec.lesson}</div></details>
+  <div class="sheet">${sec.qs.map((q,i)=>qHTML(sec,q,i,done)).join('')}</div>
+  <div class="actions" id="actions">${done?`<button class="btn" id="redo" type="button">Refaire cette partie</button>${next?`<a class="btn primary" href="#${next.id}">Partie suivante : ${next.title}</a>`:`<a class="btn primary" href="#bilan">Voir mon bilan</a>`}`
+   :`<button class="btn primary" id="validate" type="button">Valider et corriger cette partie</button><span class="warn" id="warn" hidden></span>`}</div>`;
+  bindSection(sec);
+}
+
+function bindSection(sec){
+  app.querySelectorAll('[data-q]').forEach(el=>{const h=()=>{const q=el.dataset.q,k=+el.dataset.k;if(el.type==='radio'&&!el.checked)return;(state.ans[q]=state.ans[q]||[])[k]=el.value;save()};el.addEventListener('input',h);el.addEventListener('change',h)});
+  app.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{const inp=document.getElementById(b.parentElement.dataset.for);const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;
+    inp.value=inp.value.slice(0,s)+b.dataset.ins+inp.value.slice(e);inp.focus();const p=s+b.dataset.ins.length;inp.setSelectionRange(p,p);inp.dispatchEvent(new Event('input'))}));
+  app.querySelectorAll('[data-self]').forEach(cb=>cb.addEventListener('change',()=>{const q=cb.dataset.self;(state.self[q]=state.self[q]||[])[+cb.dataset.k]=cb.checked;save();
+    const qq=sec.qs.find(x=>x.id===q);document.querySelector(`[data-pts="${q}"]`).textContent=`${fmt(r2(qq.pts*grade(qq).share))} / ${fmt(qq.pts)} pt`;
+    const s=document.getElementById('secscore');if(s)s.textContent=`${fmt(r2(secScore(sec)))}/${fmt(secMax(sec))}`;updProg()}));
+  const v=document.getElementById('validate');let armed=false;
+  if(v)v.addEventListener('click',()=>{const empty=sec.qs.filter(q=>q.type!=='self').filter(q=>{const a=state.ans[q.id]||[];const n=q.type==='num'?q.fields.length:q.type==='set'?q.ans.length:1;for(let i=0;i<n;i++)if(a[i]===undefined||String(a[i]).trim()==='')return true;return false}).length;
+    if(empty&&!armed){armed=true;const w=document.getElementById('warn');w.hidden=false;w.textContent=`Il reste ${empty} question${empty>1?'s':''} sans réponse. Clique encore une fois pour valider quand même.`;v.textContent='Valider quand même';return}
+    state.done[sec.id]=true;save();renderSection(sec.id);updProg();window.scrollTo({top:0})});
+  const r=document.getElementById('redo');
+  if(r)r.addEventListener('click',()=>{sec.qs.forEach(q=>{delete state.ans[q.id];delete state.self[q.id]});delete state.done[sec.id];save();renderSection(sec.id);updProg();window.scrollTo({top:0})});
+}
+
+/* export détaillé de toutes les réponses, pour analyse par un adulte ou par Claude */
+function plain(h){return String(h??'').replace(/<figure[\s\S]*?<\/figure>/g,' [figure] ').replace(/<span class="fr"><span>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/span>/g,(_,a,b)=>{const w=s=>/^[\w,.⁰-⁹⁻]+$/.test(s.trim())?s.trim():'('+s.trim()+')';return w(a)+'/'+w(b)})
+  .replace(/<br\s*\/?>|<\/p>|<\/li>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
+function exportDetail(){
+  const L=[`EXPORT DÉTAILLÉ — Révision ciblée 1 h — ${new Date().toLocaleString('fr-FR')}`];
+  const done=SECTIONS.filter(s=>state.done[s.id]);const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
+  L.push(mx?`Note : ${fmt(Math.round(tot/mx*40)/2)}/20 sur ${done.length}/${SECTIONS.length} parties validées`:'Aucune partie validée');
+  SECTIONS.forEach(sec=>{const isDone=!!state.done[sec.id];const any=sec.qs.some(q=>(state.ans[q.id]||[]).some(v=>v!==undefined&&v!==''));
+    L.push('',`=== ${sec.title} — ${isDone?`validée : ${fmt(r2(secScore(sec)))}/${fmt(secMax(sec))} pts (${Math.round(secScore(sec)/secMax(sec)*100)} %)`:any?'commencée, pas encore validée':'pas faite'} ===`);
+    if(!isDone&&!any)return;
+    sec.qs.forEach((q,i)=>{const a=state.ans[q.id]||[];const g=grade(q);const rep=v=>v===undefined||v===''?'(vide)':String(v);let r='',e='';
+      if(q.type==='qcm'){r=a[0]===undefined||a[0]===''?'(vide)':plain(q.opts[+a[0]]);e=plain(q.opts[q.ok])}
+      else if(q.type==='num'){r=q.fields.map((f,k)=>`${f.label||''} ${rep(a[k])}`).join(' ; ');e=q.fields.map(f=>`${f.label||''} ${f.show??fmt(f.ans)}`).join(' ; ')}
+      else if(q.type==='set'){r=q.ans.map((_,k)=>rep(a[k])).join(' ; ');e=plain(q.show)}
+      else if(q.type==='frac'){r=rep(a[0]);e=q.ans[1]===1?fmt(q.ans[0]):fmt(q.ans[0])+'/'+q.ans[1]}
+      else if(q.type==='expr'){r=rep(a[0]);e=plain(q.show)}
+      else if(q.type==='self'){const c=state.self[q.id]||[];r=(a[0]?`brouillon : « ${a[0]} » ; `:'')+'auto-évaluation : '+q.rubric.map((x,k)=>`[${c[k]?'x':' '}] ${plain(x)}`).join(' | ');e='rédaction sur papier'}
+      L.push(`Q${i+1} [${q.id}] (${fmt(q.pts)} pt) ${plain(q.prompt).slice(0,260)}`,
+        `   Réponse : ${r}`,`   Attendu : ${e}`,`   ${isDone?`Points : ${fmt(r2(q.pts*g.share))}/${fmt(q.pts)}${g.msg?' — '+g.msg:''}`:'(partie non validée)'}`)})});
+  return L.join('\n')}
+
+function waText(){const done=SECTIONS.filter(s=>state.done[s.id]);const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
+  const note=mx?Math.round(tot/mx*40)/2:0;const d=state.t0?new Date(state.t1):null;const min=state.t0?Math.round((state.t1-state.t0)/60000):0;
+  const L=[`📘 Révision ciblée 1 h — ${done.length===SECTIONS.length?'TERMINÉE':`${done.length}/${SECTIONS.length} parties faites`}`,
+    d?`Le ${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} · temps passé : ${min>=60?Math.floor(min/60)+' h '+String(min%60).padStart(2,'0'):min+' min'}`:'',
+    `Note : ${fmt(note)}/20`,''];
+  SECTIONS.forEach(s=>{if(!state.done[s.id]){L.push(`⬜ ${s.title} : pas fait`);return}const p=secScore(s)/secMax(s);L.push(`${p>=.8?'✅':p>=.55?'🟠':'❌'} ${s.title} : ${Math.round(p*100)} %`)});
+  const {errs:all}=analyze();const errs=all.filter(e=>e.cat!=='vide');const nv=all.length-errs.length;if(nv)L.push('',`Questions sautées : ${nv}`);const cnt={};errs.forEach(e=>{cnt[e.cat]=(cnt[e.cat]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  if(top.length){L.push('','Erreurs qui restent :');top.forEach(([c,n])=>L.push(`• ${CATS[c]} (${n})`));L.push('','Détail :');[...new Set(errs.map(e=>e.where+' : '+e.why))].slice(0,8).forEach(w=>L.push('- '+w))}
+  else if(done.length)L.push('','Aucune erreur 👏');
+  const tr=Object.entries(state.train||{}).filter(([,t])=>t.n);if(tr.length){L.push('','Entraînement en plus :');tr.forEach(([k,t])=>L.push(`• ${SK[k].n} : ${t.ok}/${t.n}`))}
+  return L.join(String.fromCharCode(10))}
+function renderBilan(){
+  const done=SECTIONS.filter(s=>state.done[s.id]);
+  const tot=done.reduce((t,s)=>t+secScore(s),0),mx=done.reduce((t,s)=>t+secMax(s),0);
+  const note=mx?Math.round(tot/mx*20*2)/2:null;
+  const rows=SECTIONS.map((s,k)=>{if(!state.done[s.id])return `<div class="barrow"><span class="nm">${k+1}. ${s.title}</span><div class="bar"><i style="width:0"></i></div><span class="pill todo">Pas encore fait</span><div class="links"><a href="#${s.id}">Faire cette partie</a></div></div>`;
+    const p=secScore(s)/secMax(s);const [c,l]=pctStatus(p);const col=c==='ok'?'var(--green)':c==='mid'?'var(--amber)':'var(--red)';
+    return `<div class="barrow"><span class="nm">${k+1}. ${s.title}</span><div class="bar" role="img" aria-label="${Math.round(p*100)} %"><i style="width:${Math.max(3,p*100)}%;background:${col}"></i></div><span class="pill ${c}">${l} · ${Math.round(p*100)} %</span>${p<.8?`<p class="tip">${s.tip}</p>`:''}<div class="links"><a href="#${s.id}">Revoir la leçon et les corrections</a></div></div>`}).join('');
+  const weak=done.filter(s=>secScore(s)/secMax(s)<.55);
+  app.innerHTML=`<a class="crumb" href="#accueil">← Toutes les parties</a>
+  <div class="sechead"><h1>Mon bilan</h1><p class="lead">${done.length===SECTIONS.length?'Toutes les parties sont faites.':done.length?`${done.length} partie${done.length>1?'s':''} sur ${SECTIONS.length} faite${done.length>1?'s':''}. La note est calculée sur ce que tu as déjà fait.`:'Tu n’as encore validé aucune partie.'}</p></div>
+  ${mx?`<div class="bigscore"><div class="score">${fmt(note)}/20</div><div><p style="margin:0 0 6px"><b>${fmt(r2(tot))} points sur ${fmt(mx)}</b></p><p style="margin:0" class="small">${note>=16?'Excellent travail, tu es prêt pour lundi.':note>=12?'C’est solide. Revois les notions en orange et en rouge ce week-end.':'Il reste du travail : reprends les leçons des notions en rouge, puis refais ces parties.'}</p></div></div>`:''}
+  ${weak.length?`<div class="panel" style="margin-bottom:16px"><h3>À revoir en priorité</h3><ul>${weak.map(s=>`<li><a href="#${s.id}">${s.title}</a> : ${s.tip}</li>`).join('')}</ul></div>`:''}
+  <div class="section-title"><h2>Par partie</h2></div><div class="bars">${rows}</div>
+  ${diagHTML()}
+  ${mx?`<div class="panel sendbox"><h3>Envoyer mon résultat</h3><p>${done.length===SECTIONS.length?'Tout est fini : envoie ton résultat.':`Il te reste ${SECTIONS.length-done.length} partie${SECTIONS.length-done.length>1?'s':''}. Tu peux quand même envoyer où tu en es.`}</p><div class="actions" style="margin:0"><a class="btn primary wa" id="wa" href="https://wa.me/?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div><p class="small" style="margin-top:8px">WhatsApp s’ouvre avec ton résultat déjà écrit : choisis la personne et envoie.</p></div>`:''}
+  <div class="actions">${mx?'<button class="btn" id="copy" type="button">Copier le bilan</button>':''}<button class="btn" id="copyall" type="button">Copier le diagnostic complet (pour l’analyse)</button><a class="btn" href="#accueil">Retour aux parties</a><button class="btn ghost" id="reset" type="button">Tout effacer</button><span class="warn" id="msg" hidden></span></div>`;
+  const c=document.getElementById('copy');
+  if(c)c.addEventListener('click',()=>{const txt=`Bilan révision ciblée 1 h : ${fmt(note)}/20 (${done.length}/${SECTIONS.length} parties)\n`+SECTIONS.map(s=>state.done[s.id]?`- ${s.title} : ${fmt(r2(secScore(s)))}/${fmt(secMax(s))} pts (${Math.round(secScore(s)/secMax(s)*100)} %) ${pctStatus(secScore(s)/secMax(s))[1]}`:`- ${s.title} : pas fait`).join('\n');
+    const m=document.getElementById('msg');const ok=()=>{m.hidden=false;m.style.color='var(--green)';m.textContent='Bilan copié.'};
+    const fb=()=>{m.hidden=false;m.style.color='var(--ink)';m.innerHTML=`<textarea readonly style="min-height:160px">${esc(txt)}</textarea>`;const t=m.querySelector('textarea');t.focus();t.select()};
+    try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}});
+  document.getElementById('copyall').addEventListener('click',()=>{const txt=diagText();const m=document.getElementById('msg');
+    const show=ok=>{m.hidden=false;m.style.color=ok?'var(--green)':'var(--ink)';m.innerHTML=(ok?'Toutes les réponses sont copiées : colle-les dans un message.':'Sélectionne tout le texte ci-dessous et copie-le :')+`<textarea readonly style="min-height:200px;margin-top:8px">${esc(txt)}</textarea>`;if(!ok){const t=m.querySelector('textarea');t.focus();t.select()}};
+    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}});
+  let armed=false;const r=document.getElementById('reset');
+  r.addEventListener('click',()=>{if(!armed){armed=true;r.textContent='Confirmer : tout effacer';const m=document.getElementById('msg');m.hidden=false;m.style.color='var(--red)';m.textContent='Toutes tes réponses seront effacées.';return}
+    state={ans:{},self:{},done:{}};save();updProg();renderBilan()});
+}
+
+/* ================= DIAGNOSTIC PAR COMPÉTENCE + ENTRAÎNEMENT CIBLÉ ================= */
+state.train=state.train||{};
+const SK={
+FR_ADD:{n:'Additionner / soustraire des fractions',sec:'fractions'},
+FR_MUL:{n:'Multiplier des fractions (et priorités)',sec:'fractions'},
+FR_DIV:{n:'Diviser par une fraction',sec:'fractions'},
+FR_SIMP:{n:'Simplifier une fraction (irréductible)',sec:'fractions'},
+FR_PB:{n:'Problème : fraction d’une quantité',sec:'fractions'},
+PU_CALC:{n:'Calculer avec des puissances (signes, exposant négatif)',sec:'puissances'},
+PU_RULES:{n:'Règles de calcul sur les puissances',sec:'puissances'},
+PU_SCI:{n:'Écriture scientifique et décimale',sec:'puissances'},
+LI_DEV:{n:'Développer et réduire (distributivité, signes)',sec:'litteral'},
+LI_IR:{n:'Identités remarquables (développer)',sec:'litteral'},
+LI_FACT:{n:'Factoriser avec un facteur commun',sec:'litteral'},
+LI_FACTIR:{n:'Factoriser a² − b²',sec:'litteral'},
+EQ_1:{n:'Résoudre une équation du 1er degré',sec:'equations'},
+EQ_PROD:{n:'Équation produit nul et x² = a',sec:'equations'},
+EQ_PB:{n:'Mettre un problème en équation',sec:'equations'},
+FN_PROG:{n:'Programme de calcul',sec:'fonctions'},
+FN_IMG:{n:'Calculer une image',sec:'fonctions'},
+FN_ANT:{n:'Antécédent (calcul et vocabulaire)',sec:'fonctions'},
+FN_GRAPH:{n:'Lire une image ou un antécédent sur un graphique',sec:'fonctions'},
+PY_CALC:{n:'Pythagore : calculer une longueur',sec:'pythagore'},
+PY_REC:{n:'Pythagore : prouver rectangle ou non',sec:'pythagore'},
+TH_CALC:{n:'Thalès : calculer une longueur',sec:'thales'},
+TH_REC:{n:'Thalès : prouver parallèles ou non',sec:'thales'},
+SE:{n:'Triangles semblables',sec:'semblables'},
+TR:{n:'Trigonométrie (cos, sin, tan)',sec:'trigo'},
+RED:{n:'Rédiger une solution complète',sec:null}};
+const SKQ={f1:['FR_ADD','FR_MUL'],f2:['FR_ADD','FR_MUL'],f3:['FR_ADD','FR_MUL'],f4:['FR_ADD'],f5:['FR_DIV'],f6:['FR_SIMP'],f7:['FR_MUL'],f8:['FR_PB'],f9:['FR_PB'],
+p1:['PU_CALC'],p7:['PU_CALC'],p2:['PU_RULES'],p3:['PU_RULES'],p4:['PU_SCI'],p5:['PU_SCI'],p6:['PU_SCI'],p8:['PU_SCI'],p9:['PU_SCI'],
+c1:['LI_DEV'],c2:['LI_DEV'],c5:['LI_DEV'],c3:['LI_IR'],c4:['LI_IR'],c9:['LI_IR'],c6:['LI_FACT'],c7:['LI_FACT'],c8:['LI_FACTIR'],
+e1:['EQ_1'],e2:['EQ_1'],e3:['EQ_1'],e4:['EQ_1'],e5:['EQ_PROD'],e6:['LI_FACTIR','EQ_PROD'],e7:['EQ_PROD'],e8:['EQ_PROD'],e9:['EQ_PB'],e10:['EQ_PB'],e11:['RED'],
+g1:['FN_PROG'],g2:['FN_PROG'],g3:['FN_PROG'],g4:['FN_IMG'],g11:['FN_IMG'],g5:['FN_ANT'],g6:['FN_ANT'],g7:['FN_ANT'],g8:['FN_GRAPH'],g9:['FN_GRAPH'],g10:['FN_GRAPH'],
+y1:['PY_CALC'],y2:['PY_CALC'],y3:['PY_CALC'],y7:['PY_CALC'],y4:['PY_REC'],y6:['PY_REC'],y5:['RED'],
+t1:['TH_CALC'],t3:['TH_CALC'],t7:['TH_CALC'],t4:['TH_REC'],t5:['TH_REC'],t6:['TH_REC'],t2:['RED'],
+s1:['SE'],s2:['SE'],s3:['SE'],s4:['SE'],r1:['TR'],r2:['TR'],r3:['TR'],r4:['TR'],r5:['TR']};
+const CATS={signe:'Erreurs de signe',vocab:'Confusion image / antécédent',methode:'Mauvaise méthode ou mauvaise règle',inverse:'Rapport ou calcul à l’envers',carre:'Carrés et identités remarquables',etape:'Étape oubliée, réponse incomplète',irred:'Fraction pas simplifiée',arrondi:'Arrondi / valeur approchée',virgule:'Puissances de 10, place de la virgule',forme:'Résultat pas sous la forme demandée',redaction:'Rédaction incomplète',vide:'Questions sautées (pas de réponse)',calcul:'Erreur de calcul (cause non identifiée)'};
+const TRAPS={
+f2:[{v:-4/3,cat:'methode',why:'Priorités non respectées : on calcule d’abord la parenthèse (15/4 − 3 = 3/4), puis on multiplie.'}],
+f4:[{v:.5,cat:'methode',why:'Tu as soustrait les numérateurs ET les dénominateurs : il faut d’abord un dénominateur commun (24).'}],
+f5:[{v:27/50,cat:'methode',why:'Tu as multiplié par 9/10 au lieu de multiplier par son inverse 10/9.'}],
+f8:[{v:.2,cat:'methode',why:'Flore mange 1/5 du RESTE (7/10), pas du gâteau entier : 1/5 × 7/10 = 7/50.'}],
+f9:[{v:.5,cat:'methode',why:'1 − 3/10 − 1/5 est faux : Flore mange 1/5 du reste. Il reste 7/10 − 7/50 = 14/25.'}],
+p1:[{k:2,v:-25,cat:'methode',why:'Un exposant négatif ne rend pas le nombre négatif : 5⁻² = 1/5² = 0,04.'},{k:2,v:-10,cat:'methode',why:'5⁻² = 1/5² = 0,04 (ce n’est ni −25 ni −10).'}],
+p7:[{v:3,cat:'methode',why:'3³ = 3 × 3 × 3 = 27 (pas 9).'},{v:27.75,cat:'methode',why:'Le trait de fraction regroupe tout le numérateur : (27 + 3) ÷ 4.'}],
+p8:[{v:4.5e13,cat:'methode',why:'Temps = distance ÷ vitesse : il fallait diviser, pas multiplier.'},{v:.002,cat:'inverse',why:'Division à l’envers : c’est 1,5 × 10⁸ ÷ (3 × 10⁵).'}],
+c1:[{e:'10x^2-10x-1',cat:'signe',why:'−(4x − 1) = −4x + 1 : un moins devant une parenthèse change le signe de TOUS les termes.'},{e:'-10x^2-10x+1',cat:'signe',why:'−2x × (−5x) = +10x² : moins par moins donne plus.'},{e:'-10x^2-2x+1',cat:'signe',why:'−2x × (−5x) = +10x² : moins par moins donne plus.'}],
+c3:[{e:'25x^2+9',cat:'carre',why:'Il manque le double produit : (a − b)² = a² − 2ab + b².'},{e:'25x^2-9',cat:'carre',why:'Il manque le double produit et (−3)² = +9 : (5x − 3)² = 25x² − 30x + 9.'},{e:'5x^2-30x+9',cat:'carre',why:'(5x)² = 25x² : le coefficient aussi est au carré.'},{e:'25x^2-15x+9',cat:'carre',why:'Double produit : 2 × 5x × 3 = 30x.'},{e:'25x^2-30x-9',cat:'signe',why:'(−3)² = +9.'}],
+c4:[{e:'4x^2+49',cat:'signe',why:'(a + b)(a − b) = a² − b² : c’est un MOINS.'},{e:'2x^2-49',cat:'carre',why:'(2x)² = 4x².'},{e:'4x^2+28x-49',cat:'carre',why:'(a + b)(a − b) = a² − b² : les termes en x s’annulent.'}],
+c5:[{e:'x^2+9x-17',cat:'signe',why:'Moins devant le 2ᵉ produit : développe-le entre parenthèses, puis change TOUS ses signes.'},{e:'x^2+9x-7',cat:'signe',why:'Moins devant le 2ᵉ produit : change le signe de tous ses termes.'}],
+c8:[{e:'(3x-5)^2',cat:'carre',why:'a² − b² = (a − b)(a + b), pas (a − b)².'}],
+e3:[{v:2.25,cat:'carre',why:'(x + 3)² = x² + 6x + 9 : tu as oublié le double produit 6x.'}],
+g1:[{k:0,v:9,cat:'etape',why:'Tu as oublié la dernière étape : soustraire le carré du nombre de départ (9 − 25 = −16).'},{k:1,v:9,cat:'etape',why:'Dernière étape oubliée : 9 − (−1)² = 9 − 1 = 8.'}],
+g2:[{e:'0',cat:'methode',why:'Il faut écrire (x − 2)² − x², pas x² − x² (erreur de ton DS 2).'},{e:'-4',cat:'carre',why:'(x − 2)² = x² − 4x + 4 : tu as oublié le double produit.'},{e:'4',cat:'carre',why:'(x − 2)² = x² − 4x + 4 : tu as oublié le double produit.'},{e:'4x+4',cat:'signe',why:'(x − 2)² = x² − 4x + 4 : le double produit est négatif.'}],
+g4:[{v:-11,cat:'signe',why:'(−2)² = 4 : f(−2) = 2 × 4 − 3 = 5. Mets toujours un nombre négatif entre parenthèses.'},{v:13,cat:'carre',why:'2x² = 2 × x², pas (2x)².'}],
+g6:[{v:27,cat:'vocab',why:'Tu as calculé l’IMAGE de −5. On demandait l’antécédent : on résout −4x + 7 = −5.'}],
+g8:[{k:0,v:-1,cat:'vocab',why:'f(0) : on part de x = 0 sur l’axe horizontal et on lit la hauteur de la courbe.'},{k:0,v:3,cat:'vocab',why:'f(0) : on part de x = 0 sur l’axe horizontal et on lit la hauteur de la courbe.'}],
+g9:[{v:-3,cat:'vocab',why:'Antécédents de 0 : on part de 0 sur l’axe VERTICAL et on lit les abscisses des points de la courbe.'}],
+y1:[{v:6.96,tol:.05,cat:'methode',why:'L’échelle est l’hypoténuse : hauteur² = 6,5² − 2,5² (on soustrait).'}],
+y2:[{v:4.6,cat:'methode',why:'Il faut additionner les CARRÉS : 1,6² + 3² = 11,56, puis prendre la racine.'}],
+y3:[{v:10.3,tol:.06,cat:'methode',why:'RT est l’hypoténuse : ST² = RT² − RS² (on soustrait).'}],
+y7:[{k:2,v:3.6,cat:'methode',why:'Aire = AB × CH ÷ 2, donc CH = 2 × aire ÷ AB.'},{k:1,v:108,cat:'methode',why:'Aire d’un triangle rectangle = côté × côté ÷ 2.'}],
+t1:[{k:0,v:.96,cat:'inverse',why:'Rapport à l’envers : AM/AB = AN/AC donc AC = AN × AB ÷ AM.'},{k:1,v:15,cat:'inverse',why:'Rapport à l’envers : MN/BC = AM/AB.'},{k:2,v:6,cat:'etape',why:'Tu as donné AC, mais on demandait NC = AC − AN : lis la question jusqu’au bout (comme BF/FE dans ton cahier).'}],
+t3:[{k:0,v:10/3,tol:.01,cat:'inverse',why:'Rapport à l’envers : CD/AB = OC/OA.'},{k:1,v:13.5,cat:'inverse',why:'Rapport à l’envers : OB/OD = OA/OC.'}],
+t7:[{v:16,cat:'inverse',why:'Rapport à l’envers : hauteur/ombre est le même pour le bâton et l’arbre : h = 12 × 1,8 ÷ 2,4.'}],
+r2:[{v:4.6,tol:.06,cat:'methode',why:'AB est ADJACENT à B : cos B = AB/BC (CAH), pas sinus.'},{v:-7.3,tol:.06,cat:'methode',why:'Ta calculatrice est en radians : mets-la en degrés.'}],
+r3:[{v:6.6,tol:.06,cat:'methode',why:'AC est OPPOSÉ à B : sin B = AC/BC (SOH).'}],
+r4:[{v:23,tol:.6,cat:'inverse',why:'Opposé et adjacent inversés : tan E = DF/DE = 12/5.'}]};
+const QWHY={
+f7:{0:['methode','Pour MULTIPLIER, pas de dénominateur commun : numérateurs entre eux, dénominateurs entre eux (erreur de ton DS 1).'],2:['methode','On multiplie aussi les numérateurs (on n’additionne pas).']},
+p9:{0:['virgule','0,24 n’est pas entre 1 et 10.'],1:['virgule','25,7 n’est pas entre 1 et 10.'],3:['virgule','L’écriture scientifique utilise une puissance de 10.']},
+c9:{0:['carre','(4x)² = 4x × 4x = 16x² : le 4 aussi est au carré (comme (8x)² dans ton cahier).'],1:['carre','Mettre au carré, ce n’est pas multiplier par 2 : (4x)² = 16x².']},
+e7:{0:['signe','Un carré n’est jamais négatif : x² = −16 n’a aucune solution.'],1:['signe','Un carré n’est jamais négatif : aucune solution.']},
+g7:{0:['vocab','h(3) = −2 : 3 est le nombre de départ (antécédent), −2 est son image.'],2:['vocab','−2 est l’IMAGE de 3 ; c’est 3 qui est un antécédent de −2.']},
+g11:{1:['calcul','k(−3) = (−3)² + 1 = 10 : le point est bien sur la courbe.']},
+y4:{0:['methode','L’angle droit est en face du plus grand côté [EG], donc en F.'],2:['methode','L’angle droit est en face du plus grand côté [EG], donc en F.'],3:['methode','EG² = 156,25 et EF² + FG² = 156,25 : égalité, donc rectangle (réciproque).']},
+y6:{0:['methode','9² = 81 mais 5² + 7² = 74 : pas égal, donc pas rectangle (contraposée).'],2:['methode','Le calcul suffit : la contraposée prouve qu’il n’est pas rectangle.']},
+t4:{1:['methode','2,8/7 = 0,4 et 3,6/9 = 0,4 : rapports égaux → parallèles (réciproque).']},
+t5:{0:['methode','3/8 = 0,375 et 4/10 = 0,4 : rapports différents → pas parallèles (contraposée).']},
+t6:{0:['methode','Deux arrondis égaux ne prouvent rien : compare des valeurs exactes (produit en croix).']},
+s1:{1:['methode','3ᵉ angle de ABC : 180 − 47 − 68 = 65°. Mêmes angles → semblables.'],2:['methode','On peut calculer le 3ᵉ angle : 180 − 47 − 68 = 65°.']},
+s3:{0:['methode','4,5/3 = 1,5 ; 6/4 = 1,5 mais 8/6 ≈ 1,33 : rapports pas tous égaux.']},
+r1:{1:['methode','AC est OPPOSÉ à B : AC/BC = sin B. Le cosinus, c’est adjacent/hypoténuse = AB/BC.'],2:['methode','AC/AB = tan B (opposé/adjacent).']},
+r5:{1:['methode','sin B = 0,7 est possible (un sinus est entre 0 et 1).'],2:['methode','Une tangente peut dépasser 1. C’est le cosinus qui est toujours entre 0 et 1.']}};
+Object.assign(SKQ,{h1:['EQ_1'],h2:['EQ_1'],h3:['EQ_1'],h4:['EQ_1'],h5:['RED'],n1:['LI_DEV'],n2:['LI_DEV'],n3:['PU_CALC'],n4:['FN_PROG'],n5:['PU_RULES'],n6:['PU_RULES'],n7:['EQ_PROD'],n8:['EQ_PROD'],
+ i1:['LI_IR'],i2:['LI_IR'],i3:['LI_IR'],i4:['LI_IR'],i5:['LI_IR'],i6:['LI_IR'],d1:['FR_DIV'],d2:['FR_DIV'],d3:['FR_DIV'],d4:['FR_PB'],d5:['FR_PB'],d6:['FR_PB'],d7:['FR_PB'],
+ a1:['FN_ANT'],a2:['FN_ANT'],a3:['FN_ANT'],a4:['FN_GRAPH'],a5:['FN_GRAPH'],a6:['FN_GRAPH'],b1:['EQ_PB'],b2:['EQ_PB'],b3:['PY_CALC'],b4:['PY_CALC'],r6:['TR'],r7:['TR'],r8:['TR'],r9:['TR'],k1:['PU_CALC'],k2:['PU_CALC']});
+SECTIONS.forEach(s=>s.qs.forEach(q=>{if(TRAPS[q.id])q.traps=TRAPS[q.id];if(QWHY[q.id])q.why=QWHY[q.id]}));
+
+/* --- détection du type d'erreur --- */
+function trapMatch(q,k,s){for(const t of q.traps||[]){if((t.k??0)!==k)continue;
+  if(t.e!==undefined){try{const a=parse(s),b=parse(t.e);if(XS.every(x=>near(ev(a,x),ev(b,x))))return t}catch(e){}}
+  else{const v=val(s);if(isFinite(v)&&Math.abs(v-t.v)<=(t.tol??1e-6*Math.max(1,Math.abs(t.v))))return t}}return null}
+function numWhy(v,e){
+  if(e!==0&&near(v,-e))return['signe',`Bon nombre mais mauvais signe : ${fmt(v)} au lieu de ${fmt(e)}.`];
+  if(e!==0&&v!==0){const lg=Math.log10(Math.abs(v/e));if(Math.abs(lg-Math.round(lg))<1e-6&&Math.round(lg)!==0)return['virgule',`Les chiffres sont bons mais la virgule est mal placée : ${fmt(v)} au lieu de ${fmt(e)}.`]}
+  if(e!==0&&Math.abs(v-e)<=.03*Math.abs(e))return['arrondi',`Très proche (${fmt(v)} au lieu de ${fmt(e)}) : arrondi mal fait ou arrondi trop tôt dans le calcul.`];
+  if(e!==0&&v!==0&&near(v,1/e))return['inverse',`Tu as trouvé l’inverse du résultat (${fmt(v)} au lieu de ${fmt(e)}) : division ou rapport à l’envers.`];
+  return['calcul',`${fmt(v)} au lieu de ${fmt(e)}.`]}
+function diagQ(q,A){const a=A||state.ans[q.id]||[];const g=grade(q,A);if(g.share>=1)return[];const out=[];const add=(c,w)=>out.push({cat:c,why:w});
+  const empty=s=>s===undefined||s===null||String(s).trim()==='';
+  if(q.type==='qcm'){if(empty(a[0]))add('vide','Pas de réponse.');else{const w=(q.why||{})[+a[0]];add(w?w[0]:'methode',w?w[1]:`Réponse choisie : « ${plain(q.opts[+a[0]])} ».`)}return out}
+  if(q.type==='self'){const c=q._self||state.self[q.id]||[];q.rubric.forEach((r,k)=>{if(!c[k])add('redaction','Oublié : '+plain(r))});return out}
+  if(q.type==='expr'){const s=a[0];if(empty(s)){add('vide','Pas de réponse.');return out}
+    if(g.share===.5){add('forme',g.msg);return out}
+    const t=trapMatch(q,0,s);if(t){add(t.cat,t.why);return out}
+    let tr;try{tr=parse(s)}catch(e){add('forme','Écriture non reconnue : « '+s+' ».');return out}
+    const rf=parse(q.ans),d=XS.map(x=>ev(tr,x)-ev(rf,x));
+    if(XS.every(x=>near(ev(tr,x),-ev(rf,x))))add('signe','Tout a le signe opposé.');
+    else if(d.every(v=>Math.abs(v-d[0])<1e-6))add('signe',`Seul le nombre sans x est faux (« ${s} » au lieu de ${q.show}) : souvent un signe ou un carré oublié.`);
+    else{const sl=(d[1]-d[0])/(XS[1]-XS[0]);const lin=XS.every((x,i)=>Math.abs(d[0]+sl*(x-XS[0])-d[i])<1e-6);
+      add(lin?'signe':'carre',lin?`Le terme en x est faux (« ${s} » au lieu de ${q.show}) : vérifie les signes en développant.`:`Le terme en x² est faux (« ${s} » au lieu de ${q.show}) : revois (ax)² = a²x² et la double distributivité.`)}
+    return out}
+  if(q.type==='frac'){if(empty(a[0])){add('vide','Pas de réponse.');return out}
+    if(g.msg){add(g.msg.includes('irréductible')?'irred':'arrondi',g.msg);return out}
+    const t=trapMatch(q,0,a[0]);if(t){add(t.cat,t.why);return out}
+    const v=val(a[0]);if(!isFinite(v)){add('forme','Écriture non reconnue : « '+a[0]+' ».');return out}
+    const [c,w]=numWhy(v,q.ans[0]/q.ans[1]);add(c,w);return out}
+  if(q.type==='num'){if(q.fields.every((_,k)=>empty(a[k]))){add('vide','Pas de réponse.');return out}
+    q.fields.forEach((f,k)=>{if(g.marks[k]==='good')return;const nm=plain(f.label||'').replace(/[=:≈]\s*$/,'').trim();const lab=nm&&q.fields.length>1?`[${nm}] `:'';
+    if(empty(a[k])){add('vide',`${lab}pas de réponse.`);return}
+    const t=trapMatch(q,k,a[k]);if(t){add(t.cat,lab+t.why);return}
+    const v=val(a[k]);if(!isFinite(v)){add('forme',`${lab}écriture non reconnue : « ${a[k]} ».`);return}
+    const [c,w]=numWhy(v,f.ans);add(c,lab+w)});return out}
+  if(q.type==='set'){const filled=q.ans.map((_,k)=>a[k]).filter(s=>!empty(s));
+    if(!filled.length){add('vide','Pas de réponse.');return out}
+    if(filled.length<q.ans.length&&g.marks.filter(m=>m==='good').length===filled.length){add('etape',`Il manque une solution : il y en a ${q.ans.length} (${plain(q.show)}).`);return out}
+    q.ans.forEach((_,k)=>{if(g.marks[k]==='good'||empty(a[k]))return;const t=trapMatch(q,0,a[k]);if(t){add(t.cat,t.why);return}const v=val(a[k]);
+      if(q.ans.some(e=>e!==0&&near(v,-e)))add('signe',`${fmt(v)} : erreur de signe (attendu ${plain(q.show)}).`);else add('calcul',`${fmt(v)} n’est pas une solution (attendu ${plain(q.show)}).`)});
+    if(filled.length<q.ans.length)add('etape','Il manque une solution.');return out}
+  return out}
+
+/* --- analyse globale --- */
+function analyze(){const S={};for(const k in SK)S[k]={e:0,m:0,items:[]};const errs=[];
+  SECTIONS.forEach(sec=>{if(!state.done[sec.id])return;sec.qs.forEach((q,i)=>{const g=grade(q);const iss=g.share<1?diagQ(q):[];
+    iss.forEach(x=>errs.push({...x,where:`${sec.title} – Q${i+1}`,sk:(SKQ[q.id]||[])[0]}));
+    (SKQ[q.id]||[]).forEach(k=>{S[k].e+=q.pts*g.share;S[k].m+=q.pts;S[k].items.push({q,sec,i,share:g.share,iss})})})});
+  return{S,errs}}
+function skStatus(k,s){const tr=state.train[k];if(tr&&tr.streak>=3&&(!s.m||s.e/s.m<.8))return['ok','Acquis (entraînement)'];
+  if(!s.m)return tr&&tr.n?['mid','En entraînement']:['todo','Pas encore évalué'];const p=s.e/s.m;return p>=.8?['ok','Acquis']:p>=.5?['mid','Fragile']:['ko','Non acquis']}
+function trTxt(k){const t=state.train[k];return t&&t.n?`Entraînement : ${t.ok}/${t.n} réussis, série en cours ${t.streak}`:''}
+
+function diagHTML(){const {S,errs}=analyze();const nd=SECTIONS.filter(s=>state.done[s.id]).length;
+  if(!nd)return `<div class="panel"><h3>Diagnostic par compétence</h3><p>Valide au moins une partie pour obtenir le diagnostic.</p></div>`;
+  const cnt={};errs.forEach(e=>{(cnt[e.cat]=cnt[e.cat]||[]).push(e)});
+  const cats=Object.entries(cnt).sort((a,b)=>b[1].length-a[1].length);
+  const counts={ok:0,mid:0,ko:0,todo:0};for(const k in SK)counts[skStatus(k,S[k])[0]]++;
+  const errBlock=cats.length?`<div class="panel diag-err"><h3>Erreurs qui reviennent</h3>${cats.map(([c,l])=>`<details><summary><b>${CATS[c]}</b> <span class="pill ${l.length>=3?'ko':l.length===2?'mid':'todo'}">${l.length} fois</span></summary><ul>${l.map(e=>`<li><span class="small">${e.where}</span> — ${e.why}</li>`).join('')}</ul></details>`).join('')}</div>`:'';
+  const groups=Object.keys(SK).filter(k=>S[k].m||state.train[k]).map(k=>skRow(k,S[k])).join('');
+  return `<div class="section-title"><h2>Diagnostic par compétence</h2><span class="small">${counts.ok} acquises · ${counts.mid} fragiles · ${counts.ko} non acquises · ${counts.todo} pas évaluées</span></div>
+  <div class="actions" style="margin-top:0"><a class="btn primary" href="#entrainement">S’entraîner sur ce qui n’est pas acquis</a></div>
+  ${errBlock}<div class="diag">${groups}</div>`}
+function skRow(k,s){const [c,l]=skStatus(k,s);const p=s.m?Math.round(s.e/s.m*100):null;
+  const qs=s.items.map(it=>`<span class="qd ${it.share>=1?'g':it.share>0?'h':'b'}" title="${esc(it.sec.title)} Q${it.i+1}">Q${it.i+1}${it.share>=1?' ✓':it.share>0?' ½':' ✗'}</span>`).join('');
+  const why=[...new Set(s.items.flatMap(it=>it.iss.map(x=>x.why)))];
+  return `<div class="skrow"><div class="sk-top"><span class="sk-n">${SK[k].n}</span><span class="pill ${c}">${l}${p!==null?' · '+p+' %':''}</span></div>
+  ${qs?`<div class="sk-q">${qs}</div>`:''}${why.length?`<ul class="sk-why">${why.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+  <div class="sk-act">${trTxt(k)?`<span class="small">${trTxt(k)}</span>`:''}<a href="#entrainement-${k}">${c==='ok'?'S’entraîner quand même':'S’entraîner sur cette compétence'} →</a></div></div>`}
+function diagText(){const {S,errs}=analyze();const L=['DIAGNOSTIC PAR COMPÉTENCE'];
+  for(const k in SK){const s=S[k];const [,l]=skStatus(k,s);L.push(`- ${SK[k].n} : ${l}${s.m?` (${Math.round(s.e/s.m*100)} %, ${s.items.map(it=>`Q${it.i+1}${it.share>=1?'✓':it.share>0?'½':'✗'}`).join(' ')})`:''}${trTxt(k)?' | '+trTxt(k):''}`);
+    [...new Set(s.items.flatMap(it=>it.iss.map(x=>x.why)))].forEach(w=>L.push('    · '+w))}
+  const cnt={};errs.forEach(e=>{cnt[e.cat]=(cnt[e.cat]||0)+1});
+  L.push('','ERREURS RÉCURRENTES');Object.entries(cnt).sort((a,b)=>b[1]-a[1]).forEach(([c,n])=>L.push(`- ${CATS[c]} : ${n} fois`));
+  return L.join('\n')+'\n\n'+exportDetail()}
+
+/* --- outils pour les exercices générés --- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],nzR=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=v=>typeof v==='number'?fmt(v):String(v).replace(/-/g,'−');
+const SUP=n=>String(n).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+function red(n,d){const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return[n,d]}
+const lcm=(a,b)=>a*b/gcd(a,b);
+const F=(n,d)=>{[n,d]=red(n,d);return d===1?M(n):(n<0?'−':'')+fr(Math.abs(n),d)};
+const FT=(n,d)=>{[n,d]=red(n,d);return d===1?M(n):M(n)+'/'+d};
+function P(c2,c1,c0,ascii){const out=[];[[c2,ascii?'x^2':'x²'],[c1,'x'],[c0,'']].forEach(([c,v])=>{if(!c)return;const ab=Math.abs(c);const s=ab===1&&v?v:ab+v;
+  out.push(out.length?(c<0?(ascii?'-':' − '):(ascii?'+':' + '))+s:(c<0?(ascii?'-':'−'):'')+s)});return out.join('')||'0'}
+const L1=(a,b,ascii)=>P(0,a,b,ascii);
+const Rr=(v,s)=>Math.round(v/s)*s;
+const cos=d=>Math.cos(d*Math.PI/180),sin=d=>Math.sin(d*Math.PI/180),tan=d=>Math.tan(d*Math.PI/180);
+const OPT_TH=['Oui, d’après la réciproque du théorème de Thalès','Non, d’après la contraposée du théorème de Thalès'];
+
+const GEN={
+FR_ADD(){const [b,d]=pick([[4,6],[6,8],[12,8],[10,15],[9,6],[3,4],[5,6],[12,18],[8,12],[4,10]]);const a=nzR(1,2*b-1),c=nzR(1,2*d-1),pl=Math.random()<.5;const L=lcm(b,d);
+  const n=a*(L/b)+(pl?1:-1)*c*(L/d);const [N,D]=red(n,L);const tv=(pl?a+c:a-c)/(pl?b+d:b-d);
+  return{type:'frac',label:'=',ans:[N,D],prompt:`<p>Calcule et donne le résultat sous forme irréductible :</p><p>${fr(a,b)} ${pl?'+':'−'} ${fr(c,d)}</p>`,
+  traps:isFinite(tv)?[{v:tv,cat:'methode',why:'Tu as additionné (ou soustrait) les numérateurs ET les dénominateurs : il faut d’abord un dénominateur commun.'}]:[],
+  sol:`<p>Dénominateur commun : ${L}.</p><p>${fr(a,b)} ${pl?'+':'−'} ${fr(c,d)} = ${fr(a*L/b,L)} ${pl?'+':'−'} ${fr(c*L/d,L)} = ${F(n,L)}${D!==L?` = <b>${F(N,D)}</b>`:''}</p>`}},
+FR_MUL(){if(Math.random()<.5){const a=R(1,9),b=R(2,9),c=R(1,9),d=R(2,12),s=pick([1,-1]);const [N,D]=red(s*a*c,b*d);
+    return{type:'frac',label:'=',ans:[N,D],prompt:`<p>Calcule et donne le résultat sous forme irréductible :</p><p>${s<0?'−':''}${fr(a,b)} × ${fr(c,d)}</p>`,
+    sol:`<p>Pour multiplier : numérateur × numérateur et dénominateur × dénominateur, <b>sans</b> dénominateur commun.</p><p>${s<0?'−':''}${fr(a,b)} × ${fr(c,d)} = ${s<0?'−':''}${fr(a+' × '+c,b+' × '+d)} = ${F(s*a*c,b*d)} = <b>${F(N,D)}</b></p>`}}
+  const a=R(1,9),b=R(2,9),d=pick([3,4,5,6,8]),c=R(1,12),e=R(1,12);if(c===e)return GEN.FR_MUL();const [N,D]=red(a*(c-e),b*d);
+  return{type:'frac',label:'=',ans:[N,D],prompt:`<p>Calcule et donne le résultat sous forme irréductible :</p><p>${fr(a,b)} × ( ${fr(c,d)} − ${fr(e,d)} )</p>`,
+    traps:[{v:a/b*c/d-e/d,cat:'methode',why:'Priorités : on calcule d’abord la parenthèse, puis on multiplie.'}],
+    sol:`<p>D’abord la parenthèse : ${fr(c,d)} − ${fr(e,d)} = ${F(c-e,d)}.</p><p>Puis ${fr(a,b)} × ${F(c-e,d)} = ${F(a*(c-e),b*d)} = <b>${F(N,D)}</b></p>`}},
+FR_DIV(){const a=R(1,9),b=R(2,9),c=R(1,9),d=R(2,10);const [N,D]=red(a*d,b*c);
+  return{type:'frac',label:'=',ans:[N,D],prompt:`<p>Calcule et donne le résultat sous forme irréductible :</p><p>${fr(a,b)} ÷ ${fr(c,d)}</p>`,
+    traps:[{v:a*c/(b*d),cat:'methode',why:'Diviser par une fraction, c’est multiplier par son INVERSE : on retourne la 2ᵉ fraction.'}],
+    sol:`<p>Diviser par ${fr(c,d)}, c’est multiplier par son inverse ${fr(d,c)}.</p><p>${fr(a,b)} × ${fr(d,c)} = ${F(a*d,b*c)} = <b>${F(N,D)}</b></p>`}},
+FR_SIMP(){const [p,q]=pick([[2,3],[3,4],[5,6],[4,7],[3,5],[5,8],[7,9],[2,9],[4,9],[5,7],[7,12]]),k=pick([6,7,8,9,12,14,15,18]);
+  return{type:'frac',label:'=',ans:[p,q],prompt:`<p>Donne la forme irréductible de ${fr(k*p,k*q)}.</p>`,sol:`<p>${k*p} = ${k} × ${p} et ${k*q} = ${k} × ${q}. On divise en haut et en bas par ${k} : <b>${fr(p,q)}</b>.</p><p>Astuce : divise par 2, 3, 5… jusqu’à ne plus pouvoir.</p>`}},
+FR_PB(){const [a,b]=pick([[1,4],[3,10],[2,5],[3,8],[1,3]]),[c,d]=pick([[1,5],[1,3],[2,3],[1,4],[3,4]]);const who=pick(['Léa','Hugo','Inès','Tom']);
+  const intro=`<p>${who} dépense ${fr(a,b)} de son argent de poche, puis ${fr(c,d)} de ce qui lui reste.</p>`;
+  if(Math.random()<.5){const [N,D]=red((b-a)*c,b*d);return{type:'frac',label:'=',ans:[N,D],prompt:intro+'<p>Quelle fraction de son argent de départ a-t-il (elle) dépensée la 2ᵉ fois ?</p>',
+    traps:[{v:c/d,cat:'methode',why:`C’est ${FT(c,d)} du RESTE, pas de la somme de départ : il faut multiplier par le reste.`}],
+    sol:`<p>Reste après la 1ʳᵉ dépense : 1 − ${fr(a,b)} = ${F(b-a,b)}.</p><p>2ᵉ dépense : ${fr(c,d)} × ${F(b-a,b)} = <b>${F(N,D)}</b>.</p>`}}
+  const [N,D]=red((b-a)*(d-c),b*d);return{type:'frac',label:'=',ans:[N,D],prompt:intro+'<p>Quelle fraction de son argent de départ lui reste-t-il à la fin ?</p>',
+    traps:[{v:1-a/b-c/d,cat:'methode',why:`On ne peut pas faire 1 − ${FT(a,b)} − ${FT(c,d)} : la 2ᵉ fraction porte sur le reste.`}],
+    sol:`<p>Reste après la 1ʳᵉ dépense : ${F(b-a,b)}. Il dépense ${fr(c,d)} de ce reste, donc il en garde ${F(d-c,d)}.</p><p>${F(d-c,d)} × ${F(b-a,b)} = <b>${F(N,D)}</b>.</p>`}},
+PU_CALC(){const a=R(2,5),n=R(2,4),n2=R(2,4),[b,m]=pick([[2,2],[2,3],[5,2],[10,3],[4,2],[10,2],[2,1],[5,1]]);
+  return{type:'num',prompt:'<p>Calcule (valeur exacte, décimale ou fraction) :</p>',fields:[{label:`(−${a})${SUP(n)} =`,ans:(-a)**n},{label:`−${a}${SUP(n2)} =`,ans:-(a**n2)},{label:`${b}${SUP(-m)} =`,ans:b**-m,show:`${fmt(b**-m)} (ou 1/${b**m})`}],
+    traps:[{k:2,v:-(b**m),cat:'methode',why:`Un exposant négatif ne rend pas le nombre négatif : ${b}${SUP(-m)} = 1/${b}${SUP(m)}.`},{k:2,v:-b*m,cat:'methode',why:`${b}${SUP(-m)} = 1/${b}${SUP(m)}, ce n’est pas ${b} × (−${m}).`},{k:0,v:a*n,cat:'methode',why:'Une puissance n’est pas une multiplication par l’exposant.'},{k:1,v:a**n2,cat:'signe',why:`Sans parenthèses, le moins n’est pas au carré : −${a}${SUP(n2)} = −(${a}${SUP(n2)}).`}],
+    sol:`<p>(−${a})${SUP(n)} = ${(-a)**n} (exposant ${n%2?'impair : négatif':'pair : positif'}).</p><p>−${a}${SUP(n2)} = −(${a}${SUP(n2)}) = ${M(-(a**n2))} : seul ${a} est à la puissance.</p><p>${b}${SUP(-m)} = 1/${b}${SUP(m)} = 1/${b**m} = ${fmt(b**-m)}.</p>`}},
+PU_RULES(){const v=R(0,2);if(v===0){const a=nzR(-9,9),b=nzR(-9,9),c=nzR(-9,9);return{type:'num',prompt:`<p>Écris sous la forme 10ⁿ : ${fr('10'+SUP(a)+' × 10'+SUP(b),'10'+SUP(c))}</p>`,fields:[{label:'n =',ans:a+b-c}],
+    traps:[{v:a+b+c,cat:'signe',why:`Diviser par 10${SUP(c)}, c’est SOUSTRAIRE l’exposant : n = ${a} + ${M(b)} − (${M(c)}).`}],sol:`<p>On ajoute les exposants en haut et on soustrait celui du bas : ${M(a)} + (${M(b)}) − (${M(c)}) = <b>${M(a+b-c)}</b>.</p>`}}
+  if(v===1){const a=nzR(-5,5),b=R(2,4),c=nzR(-6,6);return{type:'num',prompt:`<p>Écris sous la forme 10ⁿ : (10${SUP(a)})${SUP(b)} × 10${SUP(c)}</p>`,fields:[{label:'n =',ans:a*b+c}],
+    traps:[{v:a+b+c,cat:'methode',why:`(10ᵃ)ᵇ = 10ᵃˣᵇ : on MULTIPLIE les exposants (${M(a)} × ${b}).`}],sol:`<p>(10${SUP(a)})${SUP(b)} = 10${SUP(a*b)} (on multiplie). Puis ${M(a*b)} + (${M(c)}) = <b>${M(a*b+c)}</b>.</p>`}}
+  const a=R(2,5),b=R(2,3),c=R(1,6),d=R(1,6),e=R(1,6);return{type:'num',prompt:`<p>Écris sous la forme 2ⁿ : ${fr('(2'+SUP(a)+')'+SUP(b)+' × 2'+SUP(c),'2'+SUP(d)+' × 2'+SUP(e))}</p>`,fields:[{label:'n =',ans:a*b+c-d-e}],
+    traps:[{v:a+b+c-d-e,cat:'methode',why:'(2ᵃ)ᵇ = 2ᵃˣᵇ : on multiplie les exposants.'}],sol:`<p>En haut : 2${SUP(a*b)} × 2${SUP(c)} = 2${SUP(a*b+c)}. En bas : 2${SUP(d+e)}. Donc n = ${a*b+c} − ${d+e} = <b>${a*b+c-d-e}</b>.</p>`}},
+PU_SCI(){const v=R(0,2);
+  if(v===0){let dg=String(R(101,999));if(dg[2]==='0')dg=dg.slice(0,2)+'7';const n=pick([-7,-6,-5,-4,-3,4,5,6,7,8]);const a=+dg/100;
+    const pos=1+n;let s=pos<=0?'0,'+'0'.repeat(-pos)+dg:pos>=3?dg+'0'.repeat(pos-3):dg.slice(0,pos)+','+dg.slice(pos);s=s.replace(/^(\d+)(?=,|$)/,m=>m.replace(/\B(?=(\d{3})+$)/g,' '));
+    return{type:'num',prompt:`<p>Donne l’écriture scientifique de ${s} sous la forme a × 10ⁿ.</p>`,fields:[{label:'a =',ans:a},{label:'n =',ans:n}],
+      sol:`<p>On place la virgule après le 1ᵉʳ chiffre non nul : a = ${fmt(a)} (entre 1 et 10). On a décalé la virgule de ${Math.abs(n)} rangs ${n<0?'vers la droite, donc n est négatif':'vers la gauche, donc n est positif'} : n = <b>${M(n)}</b>.</p>`}}
+  if(v===1){const a=R(11,99)/10,n=R(3,6);return{type:'num',prompt:`<p>Donne l’écriture décimale de ${fmt(a)} × 10${SUP(n)}.</p>`,fields:[{label:'',ans:Math.round(a*10**n)}],
+    sol:`<p>× 10${SUP(n)} : on décale la virgule de ${n} rangs vers la droite, en ajoutant des zéros : <b>${fmt(Math.round(a*10**n))}</b>. (Ajouter des zéros APRÈS la virgule ne change rien : 25,10000 = 25,1.)</p>`}}
+  const a=R(2,9),b=R(2,9),m=R(-9,9),k=R(-9,9);let p=a*b,e=m+k;let man=p,ex=e;if(p>=10){man=p/10;ex=e+1}
+  return{type:'num',prompt:`<p>Donne l’écriture scientifique de ${a} × 10${SUP(m)} × ${b} × 10${SUP(k)}.</p>`,fields:[{label:'a =',ans:man},{label:'n =',ans:ex}],
+    sol:`<p>${a} × ${b} = ${p} et 10${SUP(m)} × 10${SUP(k)} = 10${SUP(e)}.</p><p>${p} × 10${SUP(e)}${p>=10?` = ${fmt(man)} × 10 × 10${SUP(e)}`:''} = <b>${fmt(man)} × 10${SUP(ex)}</b></p>`}},
+LI_DEV(){if(Math.random()<.5){const a=nzR(-4,5),b=nzR(-9,9),c=nzR(-4,5),d=nzR(-9,9);if(a*d+b*c===0)return GEN.LI_DEV();
+    return{type:'expr',mode:'dev',label:'A =',ans:P(a*c,a*d+b*c,b*d,1),show:P(a*c,a*d+b*c,b*d),prompt:`<p>Développe et réduis : A = (${L1(a,b)})(${L1(c,d)})</p>`,
+      traps:[{e:P(a*c,0,b*d,1),cat:'methode',why:'Double distributivité : il y a 4 produits, tu as oublié les termes en x.'}],
+      sol:`<p>(${L1(a,b)})(${L1(c,d)}) = ${P(a*c,0,0)} ${a*d<0?'−':'+'} ${Math.abs(a*d)}x ${b*c<0?'−':'+'} ${Math.abs(b*c)}x ${b*d<0?'−':'+'} ${Math.abs(b*d)} = <b>${P(a*c,a*d+b*c,b*d)}</b></p>`}}
+  const k=nzR(-5,5),a=nzR(-5,5),b=nzR(-9,9),c=nzR(-6,6),d=nzR(-9,9);const c2=k*a,c1=k*b-c,c0=-d;if(!c1)return GEN.LI_DEV();
+  return{type:'expr',mode:'dev',label:'B =',ans:P(c2,c1,c0,1),show:P(c2,c1,c0),prompt:`<p>Développe et réduis : B = ${k===1?'':k===-1?'−':M(k)}x(${L1(a,b)}) − (${L1(c,d)})</p>`,
+    traps:[{e:P(c2,k*b-c,d,1),cat:'signe',why:'Un moins devant une parenthèse change le signe de TOUS les termes, y compris le dernier.'},{e:P(c2,k*b+c,-d,1),cat:'signe',why:'Un moins devant une parenthèse change le signe de TOUS les termes.'},{e:P(-c2,c1,c0,1),cat:'signe',why:'Attention au signe du produit en x² (moins par moins = plus).'}],
+    sol:`<p>${M(k)}x × (${L1(a,b)}) = ${P(c2,k*b,0)} ; −(${L1(c,d)}) = ${L1(-c,-d)} (tous les signes changent).</p><p>B = ${P(c2,k*b,0)} ${-c<0?'−':'+'} ${Math.abs(c)}x ${-d<0?'−':'+'} ${Math.abs(d)} = <b>${P(c2,c1,c0)}</b></p>`}},
+LI_IR(){const a=R(1,7),b=R(1,9),v=R(0,2);
+  if(v===0)return{type:'expr',mode:'dev',label:'A =',ans:P(a*a,2*a*b,b*b,1),show:P(a*a,2*a*b,b*b),prompt:`<p>Développe : A = (${L1(a,b)})²</p>`,
+    traps:[{e:P(a*a,0,b*b,1),cat:'carre',why:'Il manque le double produit : (a + b)² = a² + 2ab + b².'},{e:P(a,2*a*b,b*b,1),cat:'carre',why:`(${a}x)² = ${a*a}x² : le coefficient aussi est au carré.`},{e:P(a*a,a*b,b*b,1),cat:'carre',why:`Double produit : 2 × ${a===1?'':a}x × ${b} = ${2*a*b}x.`}],
+    sol:`<p>(a + b)² = a² + 2ab + b² avec a = ${a===1?'':a}x et b = ${b} :</p><p>${P(a*a,0,0)} + 2 × ${a===1?'':a}x × ${b} + ${b}² = <b>${P(a*a,2*a*b,b*b)}</b></p>`};
+  if(v===1)return{type:'expr',mode:'dev',label:'B =',ans:P(a*a,-2*a*b,b*b,1),show:P(a*a,-2*a*b,b*b),prompt:`<p>Développe : B = (${L1(a,-b)})²</p>`,
+    traps:[{e:P(a*a,0,-b*b,1),cat:'carre',why:'(a − b)² = a² − 2ab + b² : il manque le double produit, et b² est positif.'},{e:P(a*a,0,b*b,1),cat:'carre',why:'Il manque le double produit −2ab.'},{e:P(a*a,-2*a*b,-b*b,1),cat:'signe',why:`(−${b})² = +${b*b} : le dernier terme est positif.`},{e:P(a,-2*a*b,b*b,1),cat:'carre',why:`(${a}x)² = ${a*a}x².`}],
+    sol:`<p>(a − b)² = a² − 2ab + b² :</p><p>${P(a*a,0,0)} − 2 × ${a===1?'':a}x × ${b} + ${b}² = <b>${P(a*a,-2*a*b,b*b)}</b></p>`};
+  return{type:'expr',mode:'dev',label:'C =',ans:P(a*a,0,-b*b,1),show:P(a*a,0,-b*b),prompt:`<p>Développe : C = (${L1(a,b)})(${L1(a,-b)})</p>`,
+    traps:[{e:P(a*a,0,b*b,1),cat:'signe',why:'(a + b)(a − b) = a² − b² : c’est un MOINS.'},{e:P(a,0,-b*b,1),cat:'carre',why:`(${a}x)² = ${a*a}x².`}],
+    sol:`<p>(a + b)(a − b) = a² − b² : <b>${P(a*a,0,-b*b)}</b></p>`}},
+LI_FACT(){if(Math.random()<.45){let k=R(2,6),a=R(1,5),b=nzR(-9,9);if(gcd(a,Math.abs(b))!==1)return GEN.LI_FACT();
+    return{type:'expr',mode:'fact',label:'F =',ans:`${k}x(${L1(a,b,1)})`,show:`${k}x(${L1(a,b)})`,prompt:`<p>Factorise le plus possible : F = ${P(k*a,k*b,0)}</p>`,
+      sol:`<p>Facteur commun : ${k}x (${P(k*a,0,0)} = ${k}x × ${a===1?'':a}x et ${M(k*b)}x = ${k}x × ${M(b)}).</p><p>F = <b>${k}x(${L1(a,b)})</b></p>`}}
+  const a=R(1,4),b=nzR(-7,7),c=nzR(-5,5),d=nzR(-9,9),e=nzR(-5,5),f=nzR(-9,9),mn=Math.random()<.5;const g1=mn?c-e:c+e,g0=mn?d-f:d+f;if(!g1)return GEN.LI_FACT();
+  return{type:'expr',mode:'fact',label:'G =',ans:`(${L1(a,b,1)})(${L1(g1,g0,1)})`,show:`(${L1(a,b)})(${L1(g1,g0)})`,prompt:`<p>Factorise : G = (${L1(a,b)})(${L1(c,d)}) ${mn?'−':'+'} (${L1(a,b)})(${L1(e,f)})</p>`,
+    traps:mn?[{e:`(${L1(a,b,1)})(${L1(c+e,d+f,1)})`,cat:'signe',why:'Avec un moins devant le 2ᵉ produit, la 2ᵉ parenthèse change de signe : (cx + d) − (ex + f).'},{e:`(${L1(a,b,1)})(${L1(c-e,d+f,1)})`,cat:'signe',why:'Le moins s’applique à TOUS les termes de la 2ᵉ parenthèse.'}]:[],
+    sol:`<p>Facteur commun : (${L1(a,b)}).</p><p>G = (${L1(a,b)})[(${L1(c,d)}) ${mn?'−':'+'} (${L1(e,f)})] = <b>(${L1(a,b)})(${L1(g1,g0)})</b></p>`}},
+LI_FACTIR(){if(Math.random()<.55){const a=R(1,9),b=R(1,12);return{type:'expr',mode:'fact',label:'H =',ans:`(${L1(a,-b,1)})(${L1(a,b,1)})`,show:`(${L1(a,-b)})(${L1(a,b)})`,prompt:`<p>Factorise : H = ${P(a*a,0,-b*b)}</p>`,
+    traps:[{e:`(${L1(a,-b,1)})^2`,cat:'carre',why:'a² − b² = (a − b)(a + b), pas (a − b)².'}],sol:`<p>${P(a*a,0,0)} = (${a===1?'':a}x)² et ${b*b} = ${b}². a² − b² = (a − b)(a + b) :</p><p>H = <b>(${L1(a,-b)})(${L1(a,b)})</b></p>`}}
+  const a=R(1,3),b=nzR(-5,5),c=R(1,7);return{type:'expr',mode:'fact',label:'K =',ans:`(${L1(a,b-c,1)})(${L1(a,b+c,1)})`,show:`(${L1(a,b-c)})(${L1(a,b+c)})`,prompt:`<p>Factorise : K = (${L1(a,b)})² − ${c*c}</p>`,
+    traps:[{e:`(${L1(a,b-c,1)})^2`,cat:'carre',why:'a² − b² = (a − b)(a + b).'}],sol:`<p>${c*c} = ${c}². Avec A = ${L1(a,b)} et B = ${c} : A² − B² = (A − B)(A + B)</p><p>K = (${L1(a,b)} − ${c})(${L1(a,b)} + ${c}) = <b>(${L1(a,b-c)})(${L1(a,b+c)})</b></p>`}},
+EQ_1(){const v=R(0,2);
+  if(v===0){const x0=nzR(-9,9),a=nzR(-6,6);let c;do c=nzR(-6,6);while(c===a);const b=nzR(-15,15),d=a*x0+b-c*x0;
+    return{type:'num',prompt:`<p>Résous : ${L1(a,b)} = ${L1(c,d)}</p>`,fields:[{label:'x =',ans:x0}],
+      sol:`<p>${L1(a,b)} = ${L1(c,d)}</p><p>${M(a)}x − (${M(c)}x) = ${M(d)} − (${M(b)})</p><p>${M(a-c)}x = ${M(d-b)}</p><p>x = ${M(d-b)} ÷ (${M(a-c)}) = <b>${M(x0)}</b>. ${a-c<0?'Attention : on divise par un nombre NÉGATIF, le signe change (erreur de ton DS 2).':''}</p><p>La solution de l’équation est ${M(x0)}.</p>`}}
+  if(v===1){const x0=nzR(-8,8),k=nzR(-5,5),a=R(1,4),b=nzR(-7,7);let c;do c=nzR(-6,6);while(c===k*a);const d=k*(a*x0+b)-c*x0;
+    return{type:'num',prompt:`<p>Résous : ${M(k)}(${L1(a,b)}) = ${L1(c,d)}</p>`,fields:[{label:'x =',ans:x0}],
+      traps:[{v:(d-k*a*0-b)/(k*a-c),cat:'methode',why:'Distribue le facteur sur TOUS les termes de la parenthèse.'}],
+      sol:`<p>On développe : ${L1(k*a,k*b)} = ${L1(c,d)}</p><p>${M(k*a-c)}x = ${M(d-k*b)}</p><p>x = <b>${M(x0)}</b>. La solution de l’équation est ${M(x0)}.</p>`}}
+  let a,b,x;do{a=nzR(-6,6);b=nzR(-8,8);x=2*a-b?-a*a/(2*a-b):NaN}while(!isFinite(x)||Math.abs(x*2-Math.round(x*2))>1e-9||Math.abs(x)>12);
+  return{type:'num',prompt:`<p>Résous : (${L1(1,a)})² = x(${L1(1,b)})</p>`,fields:[{label:'x =',ans:x}],
+    traps:[{v:(a*a)/(b),cat:'carre',why:`(x ${a<0?'−':'+'} ${Math.abs(a)})² = x² ${a<0?'−':'+'} ${Math.abs(2*a)}x + ${a*a} : il manque le double produit.`}],
+    sol:`<p>x² ${2*a<0?'−':'+'} ${Math.abs(2*a)}x + ${a*a} = x² ${b<0?'−':'+'} ${Math.abs(b)}x. Les x² s’éliminent :</p><p>${M(2*a-b)}x = ${M(-a*a)}, donc x = <b>${fmt(x)}</b>.</p>`}},
+EQ_PROD(){if(Math.random()<.7){const mk=()=>{const a=pick([1,2,4,5]),m=nzR(-9,9);return[a,m]};const [a,b]=mk(),[c,d]=mk();const r1=-b/a,r2=-d/c;if(near(r1,r2))return GEN.EQ_PROD();
+    return{type:'set',labels:['x =','x ='],ans:[r1,r2],show:`x = ${fmt(r1)} ou x = ${fmt(r2)}`,prompt:`<p>Résous : (${L1(a,b)})(${L1(c,d)}) = 0</p>`,
+      sol:`<p>Un produit est nul si l’un de ses facteurs est nul :</p><p>${L1(a,b)} = 0 → x = ${fmt(r1)} &nbsp; ou &nbsp; ${L1(c,d)} = 0 → x = ${fmt(r2)}.</p><p>Les solutions sont <b>${fmt(r1)} et ${fmt(r2)}</b>.</p>`}}
+  const r=R(2,12);if(Math.random()<.7)return{type:'set',labels:['x =','x ='],ans:[r,-r],show:`x = ${r} ou x = −${r}`,prompt:`<p>Résous : x² = ${r*r}</p>`,
+    sol:`<p>x² = ${r*r} a deux solutions : <b>${r} et −${r}</b> (car (−${r})² = ${r*r} aussi).</p>`};
+  return{type:'qcm',prompt:`<p>L’équation x² = −${r*r} a :</p>`,opts:[`deux solutions, ${r} et −${r}`,`une seule solution, −${r}`,'aucune solution'],ok:2,why:{0:['signe','Un carré n’est jamais négatif.'],1:['signe','Un carré n’est jamais négatif.']},sol:'<p>Un carré est toujours positif ou nul : <b>aucune solution</b>.</p>'}},
+EQ_PB(){if(Math.random()<.5){const n=R(4,15),q=R(5,15),dlt=pick([2,2.5,3,4,5]),p=q+dlt,s=dlt*n;
+    return{type:'num',prompt:`<p>Club A : ${fmt(p)} € la séance. Club B : abonnement de ${fmt(s)} € puis ${fmt(q)} € la séance. Pour combien de séances les deux clubs coûtent-ils le même prix ?</p>`,fields:[{label:'',ans:n,unit:'séances'}],
+      sol:`<p>Soit x le nombre de séances : ${fmt(p)}x = ${fmt(s)} + ${fmt(q)}x</p><p>${fmt(dlt)}x = ${fmt(s)}, donc x = <b>${n}</b>. Les deux clubs coûtent le même prix pour ${n} séances.</p>`}}
+  const k=R(2,4),t=R(2,15),a=R(5,14),b=k*(a+t)-t;
+  return{type:'num',prompt:`<p>Sami a ${a} ans et sa mère ${b} ans. Dans combien d’années sa mère aura-t-elle ${k===2?'le double':k===3?'le triple':'le quadruple'} de l’âge de Sami ?</p>`,fields:[{label:'',ans:t,unit:'ans'}],
+    traps:[{v:b/k-a,cat:'methode',why:'Les DEUX âges augmentent : (mère + x) = k × (Sami + x).'}],
+    sol:`<p>Dans x années : ${b} + x = ${k}(${a} + x)</p><p>${b} + x = ${k*a} + ${k}x → ${b-k*a} = ${k-1}x → x = <b>${t}</b>. Dans ${t} ans.</p>`}},
+FN_PROG(){const a=R(1,6),pl=Math.random()<.5,v=R(0,2);const prog=`<div class="pgm"><p>• Choisir un nombre.</p><p>• ${pl?'Lui ajouter':'Lui soustraire'} ${a}.</p><p>• Élever le résultat au carré.</p><p>• Soustraire le carré du nombre de départ.</p></div>`;
+  const s1=pl?2*a:-2*a,c0=a*a,f=x=>(pl?x+a:x-a)**2-x*x;
+  if(v===0){const s=nzR(-6,7);return{type:'num',prompt:`<p>Voici un programme de calcul :</p>${prog}<p>Quel résultat obtient-on en partant de ${M(s)} ?</p>`,fields:[{label:'',ans:f(s)}],
+    traps:[{v:(pl?s+a:s-a)**2,cat:'etape',why:'Tu as oublié la dernière étape : soustraire le carré du nombre de départ.'},{v:(pl?s+a:s-a)**2+s*s,cat:'signe',why:'On SOUSTRAIT le carré du départ.'}],
+    sol:`<p>${M(s)} → ${M(pl?s+a:s-a)} → ${(pl?s+a:s-a)**2} → ${(pl?s+a:s-a)**2} − (${M(s)})² = ${(pl?s+a:s-a)**2} − ${s*s} = <b>${M(f(s))}</b></p>`}}
+  if(v===1)return{type:'expr',mode:'dev',label:'P =',ans:P(0,s1,c0,1),show:P(0,s1,c0),prompt:`<p>Voici un programme de calcul :</p>${prog}<p>On part de x. Écris le résultat P en fonction de x, développe et réduis.</p>`,
+    traps:[{e:'0',cat:'methode',why:`Il faut écrire (x ${pl?'+':'−'} ${a})² − x², pas x² − x² (erreur de ton DS 2).`},{e:String(pl?a*a:-a*a),cat:'carre',why:`(x ${pl?'+':'−'} ${a})² ≠ x² ${pl?'+':'−'} ${a*a} : il manque le double produit.`},{e:String(a*a),cat:'carre',why:'Il manque le double produit 2ab.'},{e:P(0,-s1,c0,1),cat:'signe',why:'Attention au signe du double produit.'}],
+    sol:`<p>P = (x ${pl?'+':'−'} ${a})² − x² = x² ${pl?'+':'−'} ${2*a}x + ${a*a} − x² = <b>${P(0,s1,c0)}</b></p>`};
+  let s;do s=nzR(-6,6);while(!s1);const r=f(s);return{type:'num',prompt:`<p>Voici un programme de calcul :</p>${prog}<p>Le résultat se simplifie en ${P(0,s1,c0)}. Quel nombre de départ faut-il choisir pour obtenir ${M(r)} ?</p>`,fields:[{label:'',ans:s}],
+    sol:`<p>On résout ${P(0,s1,c0)} = ${M(r)} : ${M(s1)}x = ${M(r-c0)}, donc x = <b>${M(s)}</b>.</p>`}},
+FN_IMG(){const a=nzR(-3,3),b=R(-5,5),c=R(-9,9),x0=R(-4,-1);const f=x=>a*x*x+b*x+c;
+  if(Math.random()<.75)return{type:'num',prompt:`<p>f est la fonction définie par f(x) = ${P(a,b,c)}. Calcule l’image de ${M(x0)}.</p>`,fields:[{label:`f(${M(x0)}) =`,ans:f(x0)}],
+    traps:[{v:-a*x0*x0+b*x0+c,cat:'signe',why:`(${M(x0)})² = ${x0*x0} (positif) : mets le nombre négatif entre parenthèses.`},{v:(a*x0)**2+b*x0+c,cat:'carre',why:`${a}x² = ${a} × x², pas (${a}x)².`}],
+    sol:`<p>f(${M(x0)}) = ${M(a)} × (${M(x0)})² ${b?`${b<0?'−':'+'} ${Math.abs(b)} × (${M(x0)})`:''} ${c?`${c<0?'−':'+'} ${Math.abs(c)}`:''} = ${M(a)} × ${x0*x0} ${b?`${-b*x0<0?'−':'+'} ${Math.abs(b*x0)}`:''} ${c?`${c<0?'−':'+'} ${Math.abs(c)}`:''} = <b>${M(f(x0))}</b></p>`};
+  const on=Math.random()<.5,y=on?f(x0):f(x0)+pick([-2,2,1]);
+  return{type:'qcm',prompt:`<p>Le point A(${M(x0)} ; ${M(y)}) est-il sur la courbe de f(x) = ${P(a,b,c)} ?</p>`,opts:['Oui','Non'],ok:on?0:1,why:{[on?1:0]:['calcul',`f(${M(x0)}) = ${M(f(x0))}.`]},sol:`<p>f(${M(x0)}) = ${M(f(x0))} ${on?'=':'≠'} ${M(y)} : <b>${on?'oui':'non'}</b>.</p>`}},
+FN_ANT(){const v=R(0,2);
+  if(v===0){const a=nzR(-6,6),b=nzR(-9,9),x0=nzR(-8,8),y=a*x0+b;return{type:'num',prompt:`<p>g(x) = ${L1(a,b)}. Trouve l’antécédent de ${M(y)} par g.</p>`,fields:[{label:'x =',ans:x0}],
+    traps:[{v:a*y+b,cat:'vocab',why:`Tu as calculé l’IMAGE de ${M(y)}. Antécédent : on résout g(x) = ${M(y)}.`}],
+    sol:`<p>On résout ${L1(a,b)} = ${M(y)} : ${M(a)}x = ${M(y-b)}, x = <b>${M(x0)}</b>.</p>`}}
+  if(v===1){const a=R(1,3),b=R(-9,9),r=R(1,5),y=a*r*r+b;return{type:'set',labels:['x =','x ='],ans:[r,-r],show:`${r} et −${r}`,prompt:`<p>f(x) = ${P(a,0,b)}. Trouve les antécédents de ${M(y)} par f.</p>`,
+    sol:`<p>${P(a,0,b)} = ${M(y)} → ${a===1?'':a}x² = ${a*r*r} → x² = ${r*r} → x = <b>${r} ou −${r}</b> (deux antécédents).</p>`}}
+  const a=nzR(-6,9),b=nzR(-9,9),h=pick(['f','g','h']);const opts=shuffle([[`${M(b)} est l’image de ${M(a)} par ${h}`,1],[`${M(a)} est l’image de ${M(b)} par ${h}`,0],[`${M(b)} est un antécédent de ${M(a)} par ${h}`,0],[`${h}(${M(b)}) = ${M(a)}`,0]]);
+  const why={};opts.forEach((o,i)=>{if(!o[1])why[i]=['vocab',`${h}(${M(a)}) = ${M(b)} : ${M(a)} est le départ (antécédent), ${M(b)} est l’arrivée (image).`]});
+  return{type:'qcm',prompt:`<p>On sait que ${h}(${M(a)}) = ${M(b)}. Quelle phrase est juste ?</p>`,opts:opts.map(o=>o[0]),ok:opts.findIndex(o=>o[1]),why,sol:`<p>${h}(${M(a)}) = ${M(b)} se lit « l’image de ${M(a)} est ${M(b)} » et « ${M(a)} est un antécédent de ${M(b)} ».</p>`}},
+FN_GRAPH(){const r1=R(-3,-1),r2=R(1,4-(r1===-3?1:0)),f=x=>(x-r1)*(x-r2);const mn=f((r1+r2)/2),top=f(r1-1);
+  const o={xmin:r1-2,xmax:r2+2,ymin:Math.floor(mn)-1,ymax:Math.ceil(top)+1,dom:[r1-1,r2+1]};const fig=()=>graph(f,o);const v=R(0,2);
+  if(v===0){const k=pick([r1+1,r2-1,r2+1,r1-1].filter(x=>x!==0));return{type:'num',prompt:'<p>Voici la courbe d’une fonction f. Lis sur le graphique :</p>',figure:fig,fields:[{label:'f(0) =',ans:f(0)},{label:`f(${M(k)}) =`,ans:f(k)}],
+    traps:[{k:0,v:r1,cat:'vocab',why:'f(0) : on part de x = 0 sur l’axe horizontal et on lit la hauteur.'},{k:0,v:r2,cat:'vocab',why:'f(0) : on part de x = 0 sur l’axe horizontal et on lit la hauteur.'}],
+    sol:`<p>Image : on part de l’axe horizontal (x), on monte ou descend jusqu’à la courbe, on lit sur l’axe vertical. f(0) = <b>${M(f(0))}</b> et f(${M(k)}) = <b>${M(f(k))}</b>.</p>`}}
+  if(v===1)return{type:'set',labels:['x =','x ='],ans:[r1,r2],show:`${M(r1)} et ${M(r2)}`,prompt:'<p>Voici la courbe d’une fonction f. Lis les antécédents de 0.</p>',figure:fig,
+    traps:[{v:f(0),cat:'vocab',why:'Tu as lu f(0), l’image de 0. Antécédents de 0 : on part de 0 sur l’axe VERTICAL.'}],sol:`<p>Antécédents : on part de l’axe vertical (y = 0) et on lit les abscisses des points de la courbe : <b>${M(r1)} et ${M(r2)}</b>.</p>`};
+  const y=f(r1-1);return{type:'set',labels:['x =','x ='],ans:[r1-1,r2+1],show:`${M(r1-1)} et ${M(r2+1)}`,prompt:`<p>Voici la courbe d’une fonction f. Lis les antécédents de ${M(y)}.</p>`,figure:fig,
+    traps:[{v:f(y),cat:'vocab',why:`Tu as cherché l’image de ${M(y)}. Antécédents : on part de ${M(y)} sur l’axe vertical.`}],sol:`<p>On trace la droite horizontale y = ${M(y)} ; elle coupe la courbe en x = <b>${M(r1-1)} et x = ${M(r2+1)}</b>.</p>`}},
+PY_CALC(){const [p,q,h]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[20,21,29],[9,12,15]]),k=pick([1,2,.5,1.5,.3,3]);const A=p*k,B=q*k,H=h*k;const v=R(0,2);
+  if(v===0)return{type:'num',prompt:`<p>ABC est rectangle en A, avec AB = ${fmt(A)} cm et AC = ${fmt(B)} cm. Calcule BC.</p>`,fields:[{label:'BC =',ans:H,unit:'cm'}],
+    traps:[{v:A+B,cat:'methode',why:'On additionne les CARRÉS, puis on prend la racine.'}],sol:`<p>[BC] est l’hypoténuse : BC² = AB² + AC² = ${fmt(A*A)} + ${fmt(B*B)} = ${fmt(H*H)}, donc BC = √${fmt(H*H)} = <b>${fmt(H)} cm</b>.</p><p>Écris bien « BC² = » puis « BC = » (erreur de ton DS 2 : AC = 36 au lieu de AC² = 36).</p>`};
+  if(v===1)return{type:'num',prompt:`<p>ABC est rectangle en A, avec BC = ${fmt(H)} cm et AB = ${fmt(A)} cm. Calcule AC.</p>`,fields:[{label:'AC =',ans:B,unit:'cm'}],
+    traps:[{v:Math.sqrt(H*H+A*A),tol:.05,cat:'methode',why:'BC est l’hypoténuse : AC² = BC² − AB² (on SOUSTRAIT).'},{v:H-A,cat:'methode',why:'On soustrait les CARRÉS, puis on prend la racine.'}],sol:`<p>AC² = BC² − AB² = ${fmt(H*H)} − ${fmt(A*A)} = ${fmt(B*B)}, donc AC = <b>${fmt(B)} cm</b>.</p>`};
+  const a=R(2,12),b=R(2,12),hh=Math.sqrt(a*a+b*b);if(Number.isInteger(hh))return GEN.PY_CALC();
+  return{type:'num',prompt:`<p>EFG est rectangle en E, avec EF = ${a} cm et EG = ${b} cm. Calcule FG, arrondi au dixième.</p>`,fields:[{label:'FG ≈',ans:Rr(hh,.1),tol:.051,unit:'cm',show:fmt(Rr(hh,.1))}],
+    traps:[{v:a+b,cat:'methode',why:'On additionne les CARRÉS puis on prend la racine.'}],sol:`<p>FG² = ${a}² + ${b}² = ${a*a+b*b}, FG = √${a*a+b*b} ≈ <b>${fmt(Rr(hh,.1))} cm</b>.</p>`}},
+PY_REC(){const [p,q,h]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25]]),k=pick([1,.5,1.5,2]),rect=Math.random()<.55;const L=pick(['ABC','RST','EFG','MNP','IJK']);
+  const sides=[p*k,q*k,rect?h*k:h*k+pick([.5,1])];const nm=[L[0]+L[1],L[1]+L[2],L[0]+L[2]];const ord=shuffle([0,1,2]);
+  const long=nm[ord[2]];const right=L.split('').find(c=>!long.includes(c));
+  const opts=[...L.split('').map(c=>`Oui, rectangle en ${c}`),'Non, il n’est pas rectangle'];const ok=rect?L.indexOf(right):3;const why={};
+  opts.forEach((o,i)=>{if(i===ok)return;why[i]=['methode',rect?(i===3?`${long}² = somme des deux autres carrés : il est rectangle (réciproque).`:`L’angle droit est en face du plus grand côté [${long}], donc en ${right}.`):`${long}² ≠ somme des deux autres carrés : pas rectangle (contraposée).`]});
+  const sq=sides.map(s=>s*s);
+  return{type:'qcm',prompt:`<p>Le triangle ${L} a pour côtés ${nm[ord[0]]} = ${fmt(sides[0])} cm, ${nm[ord[1]]} = ${fmt(sides[1])} cm et ${long} = ${fmt(sides[2])} cm. Est-il rectangle ?</p>`,opts,ok,why,
+    sol:`<p>Plus grand côté : [${long}]. ${long}² = ${fmt(sq[2])} et ${nm[ord[0]]}² + ${nm[ord[1]]}² = ${fmt(sq[0])} + ${fmt(sq[1])} = ${fmt(sq[0]+sq[1])}.</p><p>${rect?`Égalité : d’après la <b>réciproque</b> du théorème de Pythagore, ${L} est rectangle en ${right}.`:`Pas d’égalité : d’après la <b>contraposée</b> du théorème de Pythagore, ${L} n’est pas rectangle.`}</p>`}},
+TH_CALC(){const [p,q]=pick([[2,5],[3,4],[2,3],[3,5],[1,4],[3,8],[1,3]]),t=pick([1,1.5,2,2.5,3]),u=pick([1,1.2,1.5,2,2.5]),w=pick([1,1.5,2,3,4]);
+  if(Math.random()<.6){const AM=p*t,AB=q*t,AN=p*u,AC=q*u,BC=q*w,MN=p*w;
+    return{type:'num',prompt:`<p>Sur la figure, M ∈ [AB], N ∈ [AC] et (MN) // (BC). On donne AM = ${fmt(AM)} cm, AB = ${fmt(AB)} cm, AN = ${fmt(AN)} cm et BC = ${fmt(BC)} cm. Calcule AC, MN puis NC.</p>`,figure:figThalesEmb,
+      fields:[{label:'AC =',ans:AC,unit:'cm'},{label:'MN =',ans:MN,unit:'cm'},{label:'NC =',ans:AC-AN,unit:'cm'}],
+      traps:[{k:0,v:AN*AM/AB,cat:'inverse',why:'Rapport à l’envers : AM/AB = AN/AC, donc AC = AN × AB ÷ AM.'},{k:1,v:BC*AB/AM,cat:'inverse',why:'Rapport à l’envers : MN/BC = AM/AB.'},{k:2,v:AC,cat:'etape',why:'Tu as donné AC : on demandait NC = AC − AN. Lis la question jusqu’au bout.'}],
+      sol:`<p>D’après le théorème de Thalès : ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}, soit ${fr(fmt(AM),fmt(AB))} = ${fr(fmt(AN),'AC')} = ${fr('MN',fmt(BC))}.</p><p>AC = ${fmt(AN)} × ${fmt(AB)} ÷ ${fmt(AM)} = <b>${fmt(AC)} cm</b> ; MN = ${fmt(BC)} × ${fmt(AM)} ÷ ${fmt(AB)} = <b>${fmt(MN)} cm</b> ; NC = ${fmt(AC)} − ${fmt(AN)} = <b>${fmt(AC-AN)} cm</b>.</p>`}}
+  const OA=p*t,OC=q*t,AB=p*w,CD=q*w,OB=p*u,OD=q*u;
+  return{type:'num',prompt:`<p>Les droites (AC) et (BD) se coupent en O et (AB) // (CD). On donne OA = ${fmt(OA)} cm, OC = ${fmt(OC)} cm, AB = ${fmt(AB)} cm et OD = ${fmt(OD)} cm. Calcule CD et OB.</p>`,figure:figThalesPap,
+    fields:[{label:'CD =',ans:CD,unit:'cm'},{label:'OB =',ans:OB,unit:'cm'}],traps:[{k:0,v:AB*OA/OC,cat:'inverse',why:'Rapport à l’envers : CD/AB = OC/OA.'},{k:1,v:OD*OC/OA,cat:'inverse',why:'Rapport à l’envers : OB/OD = OA/OC.'}],
+    sol:`<p>D’après Thalès : ${fr('OA','OC')} = ${fr('OB','OD')} = ${fr('AB','CD')}, soit ${fr(fmt(OA),fmt(OC))} = ${fr('OB',fmt(OD))} = ${fr(fmt(AB),'CD')}.</p><p>CD = ${fmt(AB)} × ${fmt(OC)} ÷ ${fmt(OA)} = <b>${fmt(CD)} cm</b> ; OB = ${fmt(OD)} × ${fmt(OA)} ÷ ${fmt(OC)} = <b>${fmt(OB)} cm</b>.</p>`}},
+TH_REC(){const [p,q]=pick([[2,5],[3,4],[2,3],[3,5],[3,8],[2,7]]),t=pick([1,1.4,1.5,2]),u=pick([1.2,1.8,2.5,3]),par=Math.random()<.5;
+  const OM=p*t,OA=q*t,OB=q*u,ON=par?p*u:Rr(p*u+pick([-.4,-.3,.3,.4]),.1);const r1=OM/OA,r2=ON/OB;
+  return{type:'qcm',prompt:`<p>Les points O, M, A sont alignés dans cet ordre, ainsi que O, N, B. OM = ${fmt(OM)} cm, OA = ${fmt(OA)} cm, ON = ${fmt(ON)} cm et OB = ${fmt(OB)} cm. Les droites (MN) et (AB) sont-elles parallèles ?</p>`,opts:OPT_TH,ok:par?0:1,
+    why:{[par?1:0]:['methode',`OM × OB = ${fmt(OM*OB)} et ON × OA = ${fmt(ON*OA)} : ${par?'égaux, donc rapports égaux → parallèles (réciproque).':'différents → pas parallèles (contraposée).'}`]},
+    sol:`<p>On compare ${fr('OM','OA')} et ${fr('ON','OB')} par le produit en croix : OM × OB = ${fmt(OM*OB)} et ON × OA = ${fmt(ON*OA)}.</p><p>${par?`Égaux : les rapports sont égaux et les points sont alignés dans le même ordre, donc d’après la <b>réciproque</b> de Thalès, (MN) // (AB).`:`Différents : d’après la <b>contraposée</b> de Thalès, (MN) et (AB) ne sont pas parallèles.`}</p>`}},
+SE(){const v=R(0,2),s=[R(3,6),R(5,8),R(7,10)].map((x,i)=>x+i),k=pick([1.5,2,2.5,.5,3]);
+  if(v===0)return{type:'num',prompt:`<p>Un triangle a pour côtés ${s.join(' cm, ')} cm et un autre ${s.map(x=>fmt(x*k)).join(' cm, ')} cm. Ils sont semblables. Quel est le coefficient k qui fait passer du 1ᵉʳ au 2ᵉ ?</p>`,fields:[{label:'k =',ans:k}],
+    sol:`<p>k = côté du 2ᵉ ÷ côté correspondant du 1ᵉʳ = ${fmt(s[0]*k)} ÷ ${s[0]} = <b>${fmt(k)}</b>.</p>`};
+  if(v===1){const kk=pick([.4,.5,1.5,2.5,.6]);return{type:'num',prompt:`<p>Le triangle ABC a pour côtés ${s.join(' cm, ')} cm. Le triangle DEF est ${kk<1?'une réduction':'un agrandissement'} de ABC de rapport k = ${fmt(kk)}. Calcule les côtés de DEF (dans le même ordre).</p>`,fields:s.map(x=>({label:'',ans:x*kk,unit:'cm'})),
+    sol:`<p>On multiplie chaque côté par ${fmt(kk)} : <b>${s.map(x=>fmt(x*kk)).join(' cm, ')} cm</b>.</p>`}}
+  const a=R(30,80),b=R(30,80);if(a+b>=170)return GEN.SE();const c=180-a-b,ok=Math.random()<.5,d=ok?c:c+pick([-5,5,8]);
+  return{type:'qcm',prompt:`<p>Un triangle a deux angles de ${a}° et ${b}°. Un autre a deux angles de ${b}° et ${d}°. Sont-ils semblables ?</p>`,opts:['Oui','Non'],ok:ok?0:1,why:{[ok?1:0]:['methode',`3ᵉ angle du 1ᵉʳ : 180 − ${a} − ${b} = ${c}°.`]},
+    sol:`<p>3ᵉ angle du 1ᵉʳ triangle : 180 − ${a} − ${b} = ${c}°. ${ok?'Les deux triangles ont les mêmes angles : <b>semblables</b>.':`Le 2ᵉ a un angle de ${d}° ≠ ${c}° : <b>pas semblables</b>.`}</p>`}},
+TR(){const v=R(0,3),B=R(20,70),h=R(4,15);
+  if(v===0){const ans=h*cos(B);return{type:'num',prompt:`<p>ABC est rectangle en A, avec BC = ${h} cm et l’angle ABC = ${B}°. Calcule AB, arrondi au dixième.</p>`,fields:[{label:'AB ≈',ans:Rr(ans,.1),tol:.051,unit:'cm',show:fmt(Rr(ans,.1))}],
+    traps:[{v:Rr(h*sin(B),.1),tol:.051,cat:'methode',why:'AB est ADJACENT à l’angle B : on utilise le cosinus (CAH).'},{v:Rr(h*Math.cos(B),.1),tol:.051,cat:'methode',why:'Calculatrice en radians : mets-la en degrés.'},{v:Rr(h/cos(B),.1),tol:.051,cat:'inverse',why:'cos B = AB/BC donc AB = BC × cos B (pas ÷).'}],
+    sol:`<p>[BC] est l’hypoténuse, [AB] est adjacent à B : cos B = ${fr('AB','BC')}, donc AB = ${h} × cos ${B}° ≈ <b>${fmt(Rr(ans,.1))} cm</b>.</p>`}}
+  if(v===1){const ans=h*sin(B);return{type:'num',prompt:`<p>ABC est rectangle en A, avec BC = ${h} cm et l’angle ABC = ${B}°. Calcule AC, arrondi au dixième.</p>`,fields:[{label:'AC ≈',ans:Rr(ans,.1),tol:.051,unit:'cm',show:fmt(Rr(ans,.1))}],
+    traps:[{v:Rr(h*cos(B),.1),tol:.051,cat:'methode',why:'AC est OPPOSÉ à l’angle B : on utilise le sinus (SOH).'},{v:Rr(h*Math.sin(B),.1),tol:.051,cat:'methode',why:'Calculatrice en radians : mets-la en degrés.'}],
+    sol:`<p>[AC] est opposé à B : sin B = ${fr('AC','BC')}, donc AC = ${h} × sin ${B}° ≈ <b>${fmt(Rr(ans,.1))} cm</b>.</p>`}}
+  if(v===2){const ans=h*tan(B);return{type:'num',prompt:`<p>ABC est rectangle en A, avec AB = ${h} cm et l’angle ABC = ${B}°. Calcule AC, arrondi au dixième.</p>`,fields:[{label:'AC ≈',ans:Rr(ans,.1),tol:.051,unit:'cm',show:fmt(Rr(ans,.1))}],
+    traps:[{v:Rr(h/tan(B),.1),tol:.051,cat:'inverse',why:'tan B = AC/AB donc AC = AB × tan B.'},{v:Rr(h*sin(B),.1),tol:.051,cat:'methode',why:'On connaît l’adjacent et on cherche l’opposé : tangente (TOA).'}],
+    sol:`<p>tan B = ${fr('AC','AB')} (opposé/adjacent), donc AC = ${h} × tan ${B}° ≈ <b>${fmt(Rr(ans,.1))} cm</b>.</p>`}}
+  const a=R(3,12),b=R(3,15),ang=Math.atan(b/a)*180/Math.PI;return{type:'num',prompt:`<p>DEF est rectangle en D, avec DE = ${a} cm et DF = ${b} cm. Calcule l’angle DEF, arrondi au degré.</p>`,fields:[{label:'angle ≈',ans:Math.round(ang),tol:.51,unit:'°'}],
+    traps:[{v:Math.round(90-ang),tol:.51,cat:'inverse',why:'Côtés inversés : pour l’angle E, l’opposé est DF et l’adjacent est DE.'}],
+    sol:`<p>tan E = ${fr('DF','DE')} = ${fr(b,a)}, donc E = arctan(${b} ÷ ${a}) ≈ <b>${Math.round(ang)}°</b> (touche tan⁻¹, calculatrice en degrés).</p>`}},
+RED(){if(Math.random()<.5){const x0=nzR(-8,8),k=nzR(-4,-2),a=R(1,3),b=nzR(-6,6),c=nzR(-5,5);const d=k*(a*x0+b)-c*x0;
+    return{type:'self',prompt:`<p><b>Rédaction sur ta feuille</b>, comme au DS : résous ${M(k)}(${L1(a,b)}) = ${L1(c,d)}. Puis clique sur « Voir la correction » et coche honnêtement.</p>`,
+      rubric:['J’ai développé sans erreur de signe (le facteur négatif multiplie les deux termes)','J’ai regroupé les x d’un côté et les nombres de l’autre, étape par étape',`J’ai trouvé x = ${M(x0)}`,`J’ai écrit la phrase « La solution de l’équation est ${M(x0)} »`],
+      sol:`<p>${L1(k*a,k*b)} = ${L1(c,d)}</p><p>${L1(k*a,0)} − (${M(c)}x) = ${M(d)} − (${M(k*b)})</p><p>${M(k*a-c)}x = ${M(d-k*b)}</p><p>x = ${M(x0)}</p><p><b>La solution de l’équation est ${M(x0)}.</b></p>`}}
+  const [p,q,h]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]),k=pick([1,1.5,2]);
+  return{type:'self',prompt:`<p><b>Rédaction sur ta feuille</b> : le triangle KLM a pour côtés KL = ${fmt(p*k)} cm, LM = ${fmt(q*k)} cm et KM = ${fmt(h*k)} cm. Démontre qu’il est rectangle. Puis vois la correction et coche.</p>`,
+    rubric:['J’ai dit que [KM] est le plus grand côté','J’ai calculé KM² d’un côté, KL² + LM² de l’autre, séparément','J’ai cité « d’après la réciproque du théorème de Pythagore »','J’ai conclu « KLM est rectangle en L » (avec la lettre)'],
+    sol:`<p>[KM] est le plus grand côté.</p><p>KM² = ${fmt(h*k)}² = ${fmt(h*h*k*k)}</p><p>KL² + LM² = ${fmt(p*k)}² + ${fmt(q*k)}² = ${fmt(p*p*k*k)} + ${fmt(q*q*k*k)} = ${fmt(h*h*k*k)}</p><p>Donc KM² = KL² + LM². <b>D’après la réciproque du théorème de Pythagore, KLM est rectangle en L.</b></p>`}}};
+
+/* --- mini-leçons de l'entraînement --- */
+const LESS={
+FR_ADD:'<p><b>Règle :</b> pour additionner ou soustraire, il faut le <b>même dénominateur</b>. On multiplie en haut et en bas pour y arriver, puis on ajoute les numérateurs. On ne touche jamais au dénominateur commun.</p><p><b>Exemple :</b> 7/12 − 5/8 = 14/24 − 15/24 = −1/24.</p>',
+FR_MUL:'<p><b>Règle :</b> pour multiplier, <b>pas de dénominateur commun</b> (c’était l’erreur de ton DS 1) : numérateur × numérateur, dénominateur × dénominateur. Simplifie à la fin (ou avant).</p><p><b>Priorités :</b> parenthèses d’abord, puis × et ÷, puis + et −.</p><p><b>Exemple :</b> 5/6 × (2/5 − 7/5) = 5/6 × (−5/5) = 5/6 × (−1) = −5/6.</p>',
+FR_DIV:'<p><b>Règle :</b> diviser par une fraction = multiplier par son <b>inverse</b> (on la retourne).</p><p><b>Exemple :</b> 3/5 ÷ 9/10 = 3/5 × 10/9 = 30/45 = 2/3.</p>',
+FR_SIMP:'<p><b>Règle :</b> on divise le numérateur et le dénominateur par le même nombre, jusqu’à ce qu’il n’y ait plus de diviseur commun. Teste 2, 3, 5, 7…</p><p><b>Exemple :</b> 84/126 → ÷2 → 42/63 → ÷3 → 14/21 → ÷7 → 2/3.</p>',
+FR_PB:'<p><b>Règle :</b> « une fraction <b>du reste</b> », c’est une fraction × le reste.</p><p><b>Exemple :</b> on mange 3/10, il reste 7/10. On mange 1/5 du reste : 1/5 × 7/10 = 7/50. Il reste 7/10 − 7/50 = 28/50 = 14/25.</p>',
+PU_CALC:'<p>(−2)⁴ = 16 (exposant pair → positif) ; −2⁴ = −16 (seul le 2 est à la puissance).</p><p>Exposant négatif = inverse : 5⁻² = 1/5² = 1/25 = 0,04. <b>Ce n’est pas un nombre négatif.</b></p>',
+PU_RULES:'<p>10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ &nbsp;·&nbsp; 10ᵃ ÷ 10ᵇ = 10ᵃ⁻ᵇ &nbsp;·&nbsp; (10ᵃ)ᵇ = 10ᵃˣᵇ. Pareil avec 2, 3…</p><p>Attention aux signes : 10⁵ ÷ 10⁻² = 10⁵⁻⁽⁻²⁾ = 10⁷.</p>',
+PU_SCI:'<p><b>Écriture scientifique :</b> a × 10ⁿ avec 1 ≤ a < 10 (un seul chiffre non nul avant la virgule).</p><p>× 10ⁿ (n positif) : la virgule va de n rangs à droite. × 10⁻ⁿ : n rangs à gauche.</p><p>25,1 × 10⁵ = 2 510 000 (et pas « 25,10000 », qui vaut 25,1).</p>',
+LI_DEV:'<p><b>Double distributivité :</b> (a + b)(c + d) = ac + ad + bc + bd (4 produits).</p><p><b>Moins devant une parenthèse :</b> −(4x − 1) = −4x + 1. Tous les signes changent.</p><p><b>Moins par moins = plus :</b> −3m × (−4m) = +12m² (erreur de ton DS 1).</p>',
+LI_IR:'<p>(a + b)² = a² + 2ab + b² &nbsp;·&nbsp; (a − b)² = a² − 2ab + b² &nbsp;·&nbsp; (a + b)(a − b) = a² − b².</p><p>(5x)² = 25x² : le coefficient est aussi au carré (pas 5x², comme (8x)² dans ton cahier).</p>',
+LI_FACT:'<p><b>Factoriser :</b> repérer le facteur commun et le mettre devant : ka + kb = k(a + b).</p><p>6x² − 15x = 3x × 2x − 3x × 5 = 3x(2x − 5).</p><p>(2x + 1)(x − 3) − (2x + 1)(4x + 5) = (2x + 1)[(x − 3) − (4x + 5)] = (2x + 1)(−3x − 8) : attention au moins !</p>',
+LI_FACTIR:'<p>a² − b² = (a − b)(a + b). Repère les deux carrés : 9x² = (3x)², 25 = 5².</p><p>9x² − 25 = (3x − 5)(3x + 5). Avec une parenthèse : (2x + 1)² − 25 = (2x + 1 − 5)(2x + 1 + 5) = (2x − 4)(2x + 6).</p>',
+EQ_1:'<p><b>Méthode :</b> 1) développer ; 2) les x à gauche, les nombres à droite (en changeant de signe quand ça change de côté) ; 3) diviser par le nombre devant x ; 4) <b>phrase de conclusion</b>.</p><p>Si on divise par un nombre négatif, le signe change : −2x = −19 → x = 9,5 (pas −9,5 comme au DS 2).</p>',
+EQ_PROD:'<p><b>Produit nul :</b> A × B = 0 ⟺ A = 0 ou B = 0. Deux petites équations, deux solutions.</p><p><b>x² = a :</b> si a > 0, deux solutions √a et −√a ; si a = 0, une seule (0) ; si a < 0, aucune.</p>',
+EQ_PB:'<p><b>Méthode :</b> 1) choisir l’inconnue (« soit x le nombre de… ») ; 2) écrire les deux quantités en fonction de x ; 3) écrire l’équation ; 4) résoudre ; 5) répondre par une phrase.</p><p>Âges : dans x années, <b>tout le monde</b> a x ans de plus.</p>',
+FN_PROG:'<p>On suit chaque ligne avec x, <b>en gardant les parenthèses</b> : x → x − 2 → (x − 2)² → (x − 2)² − x².</p><p>Puis on développe : x² − 4x + 4 − x² = −4x + 4. Ne pas écrire x² − x² (erreur de ton DS 2).</p>',
+FN_IMG:'<p><b>Image de a :</b> on remplace x par a, entre parenthèses. f(x) = 2x² − 3 : f(−2) = 2 × (−2)² − 3 = 2 × 4 − 3 = 5.</p><p>2x² veut dire 2 × x² : on met au carré <b>avant</b> de multiplier.</p>',
+FN_ANT:'<p><b>Phrase-clé :</b> f(3) = −2 ⟺ « −2 est l’image de 3 » ⟺ « 3 est un antécédent de −2 ».</p><p><b>Image :</b> je remplace x. <b>Antécédent :</b> je résous f(x) = nombre (il peut y en avoir plusieurs).</p>',
+FN_GRAPH:'<p><b>Image de a :</b> je pars de a sur l’axe horizontal, je vais à la courbe, je lis sur l’axe vertical.</p><p><b>Antécédents de b :</b> je pars de b sur l’axe vertical, je trace une horizontale, je lis les abscisses de TOUS les points de rencontre.</p>',
+PY_CALC:'<p>Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.</p><p>On cherche l’hypoténuse → on <b>additionne</b> les carrés. On cherche un côté de l’angle droit → on <b>soustrait</b>.</p><p>Écris « BC² = … » puis « BC = √… » (pas « AC = 36 »).</p>',
+PY_REC:'<p>1) Repère le plus grand côté. 2) Calcule son carré <b>séparément</b> de la somme des deux autres carrés. 3) Égaux → <b>réciproque</b> : rectangle (l’angle droit est en face du plus grand côté). Différents → <b>contraposée</b> : pas rectangle.</p>',
+TH_CALC:`<p>Conditions : points alignés + droites parallèles. Puis ${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')} : les <b>petits</b> côtés en haut, les <b>grands</b> en bas, chacun dans le même triangle.</p><p>Produit en croix pour finir. Et relis la question : si on demande NC, c’est AC − AN.</p>`,
+TH_REC:`<p>On compare ${fr('OM','OA')} et ${fr('ON','OB')} avec des valeurs exactes ou un produit en croix (jamais des arrondis).</p><p>Égaux + points alignés dans le même ordre → <b>réciproque</b> : parallèles. Différents → <b>contraposée</b> : pas parallèles.</p>`,
+SE:'<p>Deux triangles sont semblables s’ils ont les mêmes angles (2 suffisent : le 3ᵉ vaut 180° moins les deux autres), ou si leurs côtés sont proportionnels.</p><p>Coefficient k = grand côté ÷ petit côté correspondant. Agrandissement : k > 1 ; réduction : k < 1.</p>',
+TR:'<p><b>SOH CAH TOA</b> (triangle rectangle, angle aigu) : sin = opposé/hypoténuse, cos = adjacent/hypoténuse, tan = opposé/adjacent.</p><p>Calculatrice en <b>degrés</b>. Pour trouver un angle : touches cos⁻¹, sin⁻¹, tan⁻¹.</p>',
+RED:'<p>Au DS, la rédaction rapporte autant que le calcul. <b>Équation :</b> les étapes une par une, puis « La solution de l’équation est … ». <b>Pythagore / Thalès :</b> données, théorème cité par son nom, calcul, conclusion avec les lettres.</p>'};
+
+/* --- page entraînement --- */
+let CUR=null;
+function trainList(){const {S}=analyze();const ks=Object.keys(SK);const rank={ko:0,mid:1,todo:2,ok:3};
+  const sorted=ks.slice().sort((a,b)=>{const sa=skStatus(a,S[a]),sb=skStatus(b,S[b]);return rank[sa[0]]-rank[sb[0]]||((S[a].m?S[a].e/S[a].m:1)-(S[b].m?S[b].e/S[b].m:1))});
+  const prio=sorted.filter(k=>['ko','mid'].includes(skStatus(k,S[k])[0]));
+  const card=k=>{const [c,l]=skStatus(k,S[k]);return `<a class="tile" href="#entrainement-${k}"><span class="n">${c==='ok'?'✓':c==='ko'?'!':'•'}</span><span class="t">${SK[k].n}</span><span class="d">${trTxt(k)||'Exercices nouveaux à chaque fois'}</span><span class="s"><span class="pill ${c}">${l}</span></span></a>`};
+  app.innerHTML=`<a class="crumb" href="#bilan">← Bilan</a>
+  <div class="sechead"><h1>Entraînement ciblé</h1><p class="lead">Des exercices nouveaux à chaque fois sur une seule compétence, avec correction et explication de l’erreur. Une compétence est validée après <b>3 réussites d’affilée</b>.</p></div>
+  ${prio.length?`<div class="section-title"><h2>À travailler en priorité</h2><span class="small">D’après tes réponses</span></div><div class="parts">${prio.map(card).join('')}</div>`:`<div class="panel"><p>${SECTIONS.some(s=>state.done[s.id])?'Aucune compétence non acquise pour l’instant dans les parties faites. Tu peux t’entraîner sur ce que tu veux ci-dessous.':'Fais d’abord les parties pour que le site trouve tes points faibles. Tu peux aussi t’entraîner directement ci-dessous.'}</p></div>`}
+  <div class="section-title"><h2>Toutes les compétences</h2></div><div class="parts">${sorted.filter(k=>!prio.includes(k)).map(card).join('')}</div>`}
+function newEx(k){const q=GEN[k]();q.id='T_'+k;q.pts=1;CUR={k,q,A:[],self:[],checked:false};return CUR}
+function trainSkill(k){if(!SK[k])return trainList();if(!CUR||CUR.k!==k)newEx(k);const {S}=analyze();const [c,l]=skStatus(k,S[k]);const t=state.train[k]||{n:0,ok:0,streak:0};
+  const sec=SECTIONS.find(s=>s.id===SK[k].sec);
+  app.innerHTML=`<a class="crumb" href="#entrainement">← Toutes les compétences</a>
+  <div class="sechead"><span class="small">Entraînement ciblé</span><h1>${SK[k].n}</h1><div class="meta"><span class="pill ${c}">${l}</span><span>Réussis : ${t.ok}/${t.n}</span><span>Série : ${t.streak}/3 ${t.streak>=3?'✓ validé':''}</span></div></div>
+  <details class="lesson" ${c==='ok'?'':'open'}><summary>Mini-leçon</summary><div class="lessonbody"><div class="rule">${LESS[k]}</div>${sec?`<p class="small"><a href="#${sec.id}">Revoir la partie « ${sec.title} » et ses corrections</a></p>`:''}</div></details>
+  <div class="sheet" id="tsheet"></div><div class="actions" id="tact"></div>`;
+  drawEx()}
+function exInputs(q,A,dis){const fld=(k,lab,unit,mk,exp)=>`<label class="field ${mk||''}"><span class="pre">${lab||''}</span><input class="${q.type==='expr'?'wide':''}" data-t="${k}" value="${esc(A[k]??'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis?'disabled':''} placeholder="${q.type==='expr'?'ta réponse':'…'}"><span>${unit||''}</span>${mk?`<span class="mark ${mk}">${mk==='good'?'✓':'✗'}</span>`:''}${mk&&mk!=='good'&&exp!==undefined?`<span class="expected">attendu : ${exp}</span>`:''}</label>`;
+  const g=dis?grade(q,A):null;
+  if(q.type==='qcm')return `<div class="opts">${q.opts.map((o,k)=>`<label class="opt ${dis?(k===q.ok?'good':+A[0]===k&&A[0]!==undefined?'bad':''):''}"><input type="radio" name="tq" value="${k}" data-t="0" ${A[0]!==undefined&&+A[0]===k?'checked':''} ${dis?'disabled':''}><span>${o}</span></label>`).join('')}</div>`;
+  if(q.type==='self')return dis?'':`<textarea data-t="0" placeholder="Brouillon facultatif">${esc(A[0]||'')}</textarea>`;
+  if(q.type==='num')return `<div class="fields">${q.fields.map((f,k)=>fld(k,f.label,f.unit,g&&g.marks[k],f.show??fmt(f.ans))).join('')}</div>`;
+  if(q.type==='set')return `<div class="fields">${q.ans.map((_,k)=>fld(k,q.labels[k],'',g&&g.marks[k])).join('')}</div>${g&&g.share<1?`<span class="expected">attendu : ${q.show}</span>`:''}`;
+  if(q.type==='frac')return `<div class="fields">${fld(0,q.label,'',g&&g.marks[0],FT(q.ans[0],q.ans[1]))}</div><p class="small" style="margin:0">Écris une fraction comme 5/6 ou −5/6.</p>`;
+  if(q.type==='expr')return `<div class="fields">${fld(0,q.label,'',g&&g.marks[0],q.show)}</div>${dis?'':'<div class="keys" data-for="t0"><button type="button" data-ins="x">x</button><button type="button" data-ins="²">x²</button><button type="button" data-ins="(">(</button><button type="button" data-ins=")">)</button><button type="button" data-ins="−">−</button></div>'}`;
+  return ''}
+function drawEx(){const {q,A,checked}=CUR;const sh=document.getElementById('tsheet'),ac=document.getElementById('tact');const t=state.train[CUR.k]||{n:0};
+  let after='';
+  if(checked){const g=grade(q,A);const iss=diagQ(q,A);
+    if(q.type==='self'){after+=`<div class="rubric"><span class="small">Compare avec la correction, puis coche ce que tu as vraiment fait :</span>${q.rubric.map((r,k)=>`<label><input type="checkbox" data-r="${k}" ${CUR.self[k]?'checked':''} ${CUR.scored?'disabled':''}><span>${r}</span></label>`).join('')}</div>`}
+    else after+=`<p class="tres ${g.share>=1?'ok':'ko'}">${g.share>=1?'✓ Réussi !':g.share>0?'½ Presque…':'✗ Raté'}</p>${iss.length?`<ul class="sk-why">${iss.map(x=>`<li><b>${CATS[x.cat]} :</b> ${x.why}</li>`).join('')}</ul>`:''}`;
+    after+=`<div class="corr"><span class="hand">Correction</span>${q.sol}</div>`}
+  sh.innerHTML=`<article class="q"><div class="num">${t.n+(checked&&CUR.scored?0:1)}</div><div class="body"><div class="prompt">${q.prompt}</div>${q.figure?q.figure():''}${exInputs(q,A,checked)}${after}</div></article>`;
+  ac.innerHTML=!checked?`<button class="btn primary" id="tcheck" type="button">${q.type==='self'?'Voir la correction':'Vérifier'}</button>`
+    :q.type==='self'&&!CUR.scored?`<button class="btn primary" id="tself" type="button">Valider mon auto-correction</button>`
+    :`<button class="btn primary" id="tnext" type="button">Exercice suivant</button><a class="btn" href="#entrainement">Autre compétence</a><a class="btn ghost" href="#bilan">Bilan</a>`;
+  sh.querySelectorAll('[data-t]').forEach(el=>{const h=()=>{if(el.type==='radio'&&!el.checked)return;A[+el.dataset.t]=el.value};el.addEventListener('input',h);el.addEventListener('change',h);
+    if(el.tagName==='INPUT'&&el.type!=='radio')el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('tcheck')?.click()}})});
+  sh.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{const inp=sh.querySelector('input[data-t="0"]');const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;
+    inp.value=inp.value.slice(0,s)+b.dataset.ins+inp.value.slice(e);inp.focus();const p=s+b.dataset.ins.length;inp.setSelectionRange(p,p);inp.dispatchEvent(new Event('input'))}));
+  sh.querySelectorAll('[data-r]').forEach(cb=>cb.addEventListener('change',()=>{CUR.self[+cb.dataset.r]=cb.checked}));
+  const score=share=>{const t=state.train[CUR.k]=state.train[CUR.k]||{n:0,ok:0,streak:0};t.n++;if(share>=1){t.ok++;t.streak++}else t.streak=0;
+    (t.log=t.log||[]).push({r:share>=1?1:share>0?.5:0,e:diagQ(CUR.q,CUR.A).map(x=>x.cat)});if(t.log.length>30)t.log.shift();CUR.scored=true;save()};
+  document.getElementById('tcheck')?.addEventListener('click',()=>{CUR.checked=true;if(q.type!=='self')score(grade(q,A).share);trainSkill(CUR.k)});
+  document.getElementById('tself')?.addEventListener('click',()=>{q._self=CUR.self;score(grade(q,A).share);trainSkill(CUR.k)});
+  document.getElementById('tnext')?.addEventListener('click',()=>{newEx(CUR.k);trainSkill(CUR.k);window.scrollTo(0,0)})}
+
+function route(){const h=location.hash.slice(1);
+  if(h==='bilan')renderBilan();else if(h==='entrainement')trainList();else if(h.startsWith('entrainement-'))trainSkill(h.slice(13));else if(SECTIONS.some(s=>s.id===h))renderSection(h);else renderHome();
+  updProg();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+</script>
