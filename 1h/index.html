@@ -572,7 +572,7 @@ function renderSection(id){
   app.innerHTML=`<a class="crumb" href="#accueil">← Toutes les parties</a>
   <div class="sechead"><span class="small">Partie ${k+1} sur ${SECTIONS.length}</span><h1>${sec.title}</h1><div class="meta"><span>Temps conseillé : ${sec.time} min</span><span>${sec.qs.length} questions · ${fmt(secMax(sec))} points</span><span>Calculatrice autorisée</span></div></div>
   ${res}
-  <details class="lesson" id="lesson" ${done&&secScore(sec)/secMax(sec)<.8?'open':''}><summary>Leçon : l’essentiel à savoir ${done?'':'<span class="small" style="font-weight:400">(essaie d’abord sans)</span>'}</summary><div class="lessonbody">${sec.lesson}</div></details>
+  <details class="lesson" id="lesson" ${done&&secScore(sec)/secMax(sec)>=.8?'':'open'}><summary>Ton erreur au test et la méthode ${done?'':'<span class="small" style="font-weight:400">(lis-la avant de commencer)</span>'}</summary><div class="lessonbody">${sec.lesson}</div></details>
   <div class="sheet">${sec.qs.map((q,i)=>qHTML(sec,q,i,done)).join('')}</div>
   <div class="actions" id="actions">${done?`<button class="btn" id="redo" type="button">Refaire cette partie</button>${next?`<a class="btn primary" href="#${next.id}">Partie suivante : ${next.title}</a>`:`<a class="btn primary" href="#bilan">Voir mon bilan</a>`}`
    :`<button class="btn primary" id="validate" type="button">Valider et corriger cette partie</button><span class="warn" id="warn" hidden></span>`}</div>`;
