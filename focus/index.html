@@ -289,7 +289,7 @@ fg:()=>graph(x=>x*x-2*x-3,{xmin:-3,xmax:5,ymin:-5,ymax:6,dom:[-2,4]}),
 gg:()=>graph(x=>2*x-1,{xmin:-2,xmax:4,ymin:-4,ymax:6,dom:[-1.5,3.5]})};
 
 const SECTIONS=[
-{id:'sgn',title:'Les signes « moins »',time:15,short:'Fractions, développer, factoriser : là où le moins piège',
+{id:'sgn',title:'Les signes « moins »',time:9,short:'Fractions, développer, factoriser : là où le moins piège',
 tip:'Moins par moins = plus. Un moins devant une parenthèse change TOUS les signes à l’intérieur.',
 lesson:`
 <div class="rule"><b>Règle des signes</b>(+) × (−) = (−) · (−) × (−) = (+). Pour une fraction : décide le signe d’abord, calcule ensuite, simplifie à la fin.<br>−${fr(5,6)} × ${fr(9,10)} = −${fr(45,60)} = −${fr(3,4)}.</div>
@@ -334,7 +334,7 @@ qs:[
  traps:[{e:'(x-2)(-2x-1)',cat:'signe',why:'−(3x + 1) = −3x − 1, donc −2 − 1 = −3.'},{e:'(x-2)(4x-1)',cat:'signe',why:'Le moins change le signe de 3x : x − 3x = −2x.'},{e:'(x-2)(4x-3)',cat:'signe',why:'Le moins change le signe de 3x : x − 3x = −2x.'}],
  sol:'<p>(x − 2)² = (x − 2)(x − 2). M = (x − 2)[(x − 2) − (3x + 1)] = (x − 2)(x − 2 − 3x − 1) = <b>(x − 2)(−2x − 3)</b></p>'}]},
 
-{id:'reste',title:'Une fraction « du reste »',time:10,short:'Problèmes en plusieurs étapes : bien lire ce qu’on demande',
+{id:'reste',title:'Une fraction « du reste »',time:6,short:'Problèmes en plusieurs étapes : bien lire ce qu’on demande',
 tip:'Fais le tableau : 1ʳᵉ partie, reste, 2ᵉ partie, reste final. Puis relis la question et choisis la bonne case.',
 lesson:`
 <div class="rule"><b>La méthode en 3 étapes</b>Léa dépense ${fr(1,3)} de son argent, puis ${fr(1,4)} <b>du reste</b>.<br>1) Reste après la 1ʳᵉ dépense : 1 − ${fr(1,3)} = ${fr(2,3)}.<br>2) 2ᵉ dépense : ${fr(1,4)} × ${fr(2,3)} = ${fr(2,12)} = ${fr(1,6)}.<br>3) Reste final : ${fr(2,3)} − ${fr(1,6)} = ${fr(4,6)} − ${fr(1,6)} = ${fr(3,6)} = ${fr(1,2)}.</div>
@@ -365,7 +365,7 @@ qs:[
  why:{1:['methode','« 3/4 du reste » = 3/4 × le reste. « De » veut dire « multiplié par ».'],2:['methode','1 − 3/4 donne ce qui reste après, pas ce qu’il mange.']},
  sol:`<p>« Une fraction <b>de</b> quelque chose » = fraction <b>×</b> cette chose : ${fr(3,4)} × le reste.</p>`}]},
 
-{id:'graph',title:'Lire un graphique',time:10,short:'Image et antécédents sans confondre les axes',
+{id:'graph',title:'Lire un graphique',time:7,short:'Image et antécédents sans confondre les axes',
 tip:'Image f(a) : je pars de a sur l’axe horizontal. Antécédents de b : je pars de b sur l’axe vertical et je trace une ligne horizontale.',
 lesson:`
 <div class="rule"><b>Lire une image f(a)</b>1) Je pars de <b>a sur l’axe horizontal</b> (les x).<br>2) Je monte ou je descends jusqu’à la courbe.<br>3) Je lis la <b>hauteur</b> sur l’axe vertical : c’est f(a). Il n’y a qu’une seule réponse.</div>
@@ -397,7 +397,7 @@ qs:[
  traps:[{k:0,v:1.5,cat:'vocab',why:'1,5 est l’antécédent de 2 : tu es parti de l’axe vertical. g(2) : on part de x = 2 sur l’axe horizontal.'}],
  sol:'<p>Au-dessus de x = 2, la droite est à 3 : g(2) = <b>3</b>. À la hauteur −3, la droite passe à x = <b>−1</b>.</p>'}]},
 
-{id:'thx',title:'Thalès : prouver avec des valeurs exactes',time:12,short:'Réciproque, contraposée, jamais d’arrondi',
+{id:'thx',title:'Thalès : prouver avec des valeurs exactes',time:8,short:'Réciproque, contraposée, jamais d’arrondi',
 tip:'Compare avec des valeurs exactes, des fractions simplifiées ou le produit en croix. Jamais avec des arrondis.',
 lesson:`
 <div class="rule"><b>Trois façons justes de comparer ${fr('OM','OA')} et ${fr('ON','OB')}</b>1) La division tombe juste : ${fr('2,5',4)} = 0,625. Écris <b>toute</b> la valeur, pas 0,6.<br>2) Fractions simplifiées : ${fr(12,20)} = ${fr(3,5)} et ${fr(15,24)} = ${fr(5,8)}, donc différentes.<br>3) Produit en croix : OM × OB et ON × OA. Égaux → rapports égaux.</div>
@@ -437,6 +437,7 @@ qs:[
  rubric:['J’ai écrit que E, O, B et F, O, A sont alignés','J’ai calculé les deux produits en croix avec les valeurs exactes (30 et 30,1)','J’ai écrit 30 ≠ 30,1, donc les rapports sont différents','J’ai cité « d’après la contraposée du théorème de Thalès » et conclu « pas parallèles »'],
  sol:`<p>E, O, B et F, O, A sont alignés.</p><p>OF × OB = 3 × 10 = 30 et OE × OA = 4,3 × 7 = 30,1.</p><p>30 ≠ 30,1 donc ${fr('OF','OA')} ≠ ${fr('OE','OB')}.</p><p><b>D’après la contraposée du théorème de Thalès, (EF) et (AB) ne sont pas parallèles.</b></p>`}]}
 ];
+const DROP=['zs3','zs5','zs8','zs10','zs12','zr5','zr6','zr7','zg5','zg6','zt6','zt7','zt8','zt9'];SECTIONS.forEach(x=>x.qs=x.qs.filter(q=>!DROP.includes(q.id)));
 
 /* ---------- état ---------- */
 const KEY='focus-bb-v1';
@@ -519,7 +520,7 @@ function renderHome(){
       <li>Envoie ton résultat sur WhatsApp avec le bouton vert.</li>
       <li>« S’entraîner » propose des exercices en plus sur ce qui n’est pas acquis.</li></ul></div>
   </div>
-  <div class="section-title"><h2>Les parties</h2><span class="small">Environ 45 min au total, en plusieurs fois si besoin</span></div>
+  <div class="section-title"><h2>Les parties</h2><span class="small">Environ 30 min au total, en plusieurs fois si besoin</span></div>
   <div class="parts">${tiles}</div>
   <div class="actions"><a class="btn primary" href="#${(SECTIONS.find(s=>!state.done[s.id])||SECTIONS[0]).id}">${Object.keys(state.done).length?'Continuer':'Commencer'}</a><a class="btn" href="#bilan">Voir mon bilan</a></div>`;
 }
